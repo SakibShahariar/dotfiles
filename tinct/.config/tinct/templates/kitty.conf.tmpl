@@ -19,13 +19,15 @@ color5                {{ (get . "accent3Muted").Hex }}
 color6                {{ (get . "accent2Muted").Hex }}
 color7                {{ (get . "onSurface").Hex }}
 
-color8                {{ (get . "surfaceVariant").Hex }}
-color9                {{ (get . "surfaceContainerHigh").Hex }}
-color10               {{ (get . "accent3Muted").Hex }}
-color11               {{ (get . "accent2Muted").Hex }}
-color12               {{ (get . "accent1Muted").Hex }}
-color13               {{ (get . "onAccent3").Hex }}
-color14               {{ (get . "onAccent4").Hex }}
+# Bright/bold slots must stay light enough to read on a dark background.
+# onAccent* roles are black in dark schemes, so use the light accent roles.
+color8                {{ (get . "onSurfaceVariant").Hex }}
+color9                {{ (get . "danger").Hex }}
+color10               {{ (get . "accent3").Hex }}
+color11               {{ (get . "accent2").Hex }}
+color12               {{ (get . "accent1").Hex }}
+color13               {{ (get . "accent2").Hex }}
+color14               {{ (get . "accent3").Hex }}
 color15               {{ (get . "onSurfaceVariant").Hex }}
 
 # --- Starship Prompt Bubbles ---
