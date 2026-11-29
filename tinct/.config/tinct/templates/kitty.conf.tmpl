@@ -62,6 +62,11 @@ active_tab_background   {{ (get . "accent1").Hex }}
 inactive_tab_foreground {{ (get . "onSurface").Hex }}
 inactive_tab_background {{ (get . "surfaceContainerHigh").Hex }}
 
+# Concrete colors here: kitty's tab bar color table is not refreshed on config
+# reload, so fmt.fg.colorN / fmt.bg.colorN stay stale until a full restart.
+tab_title_template        "{fmt.bg.default}{fmt.fg._{{ (get . "accent1").HexNoHash }}}{fmt.fg.default}{fmt.bg._{{ (get . "surfaceContainerHighest").HexNoHash }}}{fmt.fg._{{ (get . "accent2").HexNoHash }}} {title} {fmt.fg.default}{fmt.bg.default}{fmt.fg._{{ (get . "accent1").HexNoHash }}}{fmt.fg.default}"
+active_tab_title_template "{fmt.bg.default}{fmt.fg._{{ (get . "accent1").HexNoHash }}}{fmt.fg.default}{fmt.bg._{{ (get . "accent1").HexNoHash }}}{fmt.fg._{{ (get . "onAccent1").HexNoHash }}} {title} {fmt.fg.default}{fmt.bg.default}{fmt.fg._{{ (get . "accent1").HexNoHash }}}{fmt.fg.default}"
+
 active_border_color     {{ (get . "accent1").Hex }}
 inactive_border_color   {{ (get . "outline").Hex }}
 
