@@ -4,6 +4,9 @@ fish/.config/fish/fish_variables
 # Kitty: ignore custom color theme file
 kitty/.config/kitty/colors.conf
 
+# Backup files created by tools such as the kitty themes kitten
+*.bak
+
 # Micro editor: ignore temp data and personal color scheme
 micro/.config/micro/backups/
 micro/.config/micro/buffers/
