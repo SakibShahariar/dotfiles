@@ -4,141 +4,141 @@
 */
 
 :root {
-  --primary: #95ccff;
-  --on_primary: #003352;
-  --primary_container: #004a75;
-  --on_primary_container: #cde5ff;
-  --inverse_primary: #006399;
-  --primary_fixed: #cde5ff;
-  --primary_fixed_dim: #95ccff;
-  --on_primary_fixed: #001d32;
-  --on_primary_fixed_variant: #004a75;
+  --primary: #83d5c6;
+  --on_primary: #003730;
+  --primary_container: #005047;
+  --on_primary_container: #9ff2e2;
+  --inverse_primary: #006b5e;
+  --primary_fixed: #9ff2e2;
+  --primary_fixed_dim: #83d5c6;
+  --on_primary_fixed: #00201b;
+  --on_primary_fixed_variant: #005047;
 
-  --secondary: #b8c6ea;
-  --on_secondary: #21304c;
-  --secondary_container: #384764;
-  --on_secondary_container: #d7e2ff;
-  --secondary_fixed: #d7e2ff;
-  --secondary_fixed_dim: #b8c6ea;
-  --on_secondary_fixed: #0b1b36;
-  --on_secondary_fixed_variant: #384764;
+  --secondary: #b1ccc5;
+  --on_secondary: #1c3530;
+  --secondary_container: #334b46;
+  --on_secondary_container: #cde8e1;
+  --secondary_fixed: #cde8e1;
+  --secondary_fixed_dim: #b1ccc5;
+  --on_secondary_fixed: #06201b;
+  --on_secondary_fixed_variant: #334b46;
 
-  --tertiary: #bfc2fa;
-  --on_tertiary: #282c5a;
-  --tertiary_container: #3f4372;
-  --on_tertiary_container: #e0e0ff;
-  --tertiary_fixed: #e0e0ff;
-  --tertiary_fixed_dim: #bfc2fa;
-  --on_tertiary_fixed: #121644;
-  --on_tertiary_fixed_variant: #3f4372;
+  --tertiary: #accae5;
+  --on_tertiary: #133348;
+  --tertiary_container: #2c4a60;
+  --on_tertiary_container: #cae6ff;
+  --tertiary_fixed: #cae6ff;
+  --tertiary_fixed_dim: #accae5;
+  --on_tertiary_fixed: #001e30;
+  --on_tertiary_fixed_variant: #2c4a60;
 
   --error: #ffb4ab;
   --on_error: #690005;
   --error_container: #93000a;
   --on_error_container: #ffdad6;
 
-  --surface_dim: #0d141b;
-  --surface: #0d141b;
-  --surface_tint: #95ccff;
-  --surface_bright: #323a42;
-  --surface_container_lowest: #070f16;
-  --surface_container_low: #151c24;
-  --surface_container: #192028;
-  --surface_container_high: #232b32;
-  --surface_container_highest: #2e363d;
-  --surface_variant: #404850;
-  --on_surface: #dce3ee;
-  --on_surface_variant: #c0c7d1;
+  --surface_dim: #0e1513;
+  --surface: #0e1513;
+  --surface_tint: #83d5c6;
+  --surface_bright: #343b39;
+  --surface_container_lowest: #090f0e;
+  --surface_container_low: #171d1b;
+  --surface_container: #1b211f;
+  --surface_container_high: #252b2a;
+  --surface_container_highest: #303634;
+  --surface_variant: #3f4946;
+  --on_surface: #dde4e1;
+  --on_surface_variant: #bec9c5;
 
-  --outline: #8a919b;
-  --outline_variant: #404850;
+  --outline: #899390;
+  --outline_variant: #3f4946;
 
-  --inverse_surface: #dce3ee;
-  --inverse_on_surface: #2a3139;
+  --inverse_surface: #dde4e1;
+  --inverse_on_surface: #2b3230;
 
-  --background: #0d141b;
-  --on_background: #dce3ee;
+  --background: #0e1513;
+  --on_background: #dde4e1;
 
   --shadow: #000000;
   --scrim: #000000;
-  --source_color: #30aafb;
+  --source_color: #0b443c;
   
-  --shade-color: rgb(13 20 27 / 25%);
+  --shade-color: rgb(14 21 19 / 25%);
 }
 
 /* Core Theme Colors */
-@define-color theme_fg_color #dce3ee;
-@define-color theme_text_color #dce3ee;
-@define-color theme_bg_color #0d141b;
-@define-color theme_base_color #192028;
-@define-color theme_selected_bg_color #95ccff;
-@define-color theme_selected_fg_color #003352;
-@define-color insensitive_bg_color #151c24;
-@define-color insensitive_fg_color #c0c7d1;
-@define-color insensitive_base_color #0d141b;
+@define-color theme_fg_color #dde4e1;
+@define-color theme_text_color #dde4e1;
+@define-color theme_bg_color #0e1513;
+@define-color theme_base_color #1b211f;
+@define-color theme_selected_bg_color #83d5c6;
+@define-color theme_selected_fg_color #003730;
+@define-color insensitive_bg_color #171d1b;
+@define-color insensitive_fg_color #bec9c5;
+@define-color insensitive_base_color #0e1513;
 
 /* Backdrop / Unfocused Windows */
-@define-color theme_unfocused_fg_color #c0c7d1;
-@define-color theme_unfocused_text_color #c0c7d1;
-@define-color theme_unfocused_bg_color #0d141b;
-@define-color theme_unfocused_base_color #151c24;
-@define-color theme_unfocused_selected_bg_color #384764;
-@define-color theme_unfocused_selected_fg_color #d7e2ff;
-@define-color unfocused_insensitive_color #c0c7d1;
-@define-color borders #404850;
-@define-color unfocused_borders #404850;
+@define-color theme_unfocused_fg_color #bec9c5;
+@define-color theme_unfocused_text_color #bec9c5;
+@define-color theme_unfocused_bg_color #0e1513;
+@define-color theme_unfocused_base_color #171d1b;
+@define-color theme_unfocused_selected_bg_color #334b46;
+@define-color theme_unfocused_selected_fg_color #cde8e1;
+@define-color unfocused_insensitive_color #bec9c5;
+@define-color borders #3f4946;
+@define-color unfocused_borders #3f4946;
 
 /* Window Manager */
-@define-color wm_focused_title #95ccff;
-@define-color wm_unfocused_title #c0c7d1;
-@define-color wm_highlight #95ccff;
+@define-color wm_focused_title #83d5c6;
+@define-color wm_unfocused_title #bec9c5;
+@define-color wm_highlight #83d5c6;
 @define-color wm_border #000000;
-@define-color wm_focused_bg #0d141b;
-@define-color wm_unfocused_bg #0d141b;
-@define-color wm_button_icon #dce3ee;
-@define-color wm_button_focused_bg #192028;
-@define-color wm_button_unfocused_bg #151c24;
-@define-color wm_button_hover_fg #cde5ff;
-@define-color wm_button_active_fg #cde5ff;
-@define-color wm_button_hover_bg #004a75;
-@define-color wm_button_active_bg #004a75;
+@define-color wm_focused_bg #0e1513;
+@define-color wm_unfocused_bg #0e1513;
+@define-color wm_button_icon #dde4e1;
+@define-color wm_button_focused_bg #1b211f;
+@define-color wm_button_unfocused_bg #171d1b;
+@define-color wm_button_hover_fg #9ff2e2;
+@define-color wm_button_active_fg #9ff2e2;
+@define-color wm_button_hover_bg #005047;
+@define-color wm_button_active_bg #005047;
 
 /* Content & Text Views */
-@define-color content_view_bg #192028;
-@define-color placeholder_text_color #95ccff;
-@define-color text_view_bg #192028;
+@define-color content_view_bg #1b211f;
+@define-color placeholder_text_color #83d5c6;
+@define-color text_view_bg #1b211f;
 
 /* GTK4 / Libadwaita Named Colors */
-@define-color accent_bg_color #004a75;
-@define-color accent_fg_color #cde5ff;
-@define-color accent_color #95ccff;
+@define-color accent_bg_color #005047;
+@define-color accent_fg_color #9ff2e2;
+@define-color accent_color #83d5c6;
 @define-color destructive_bg_color #93000a;
 @define-color destructive_fg_color #ffdad6;
 @define-color destructive_color #ffb4ab;
-@define-color success_bg_color #384764;
-@define-color success_fg_color #d7e2ff;
-@define-color success_color #b8c6ea;
-@define-color warning_bg_color #3f4372;
-@define-color warning_fg_color #e0e0ff;
-@define-color warning_color #bfc2fa;
+@define-color success_bg_color #334b46;
+@define-color success_fg_color #cde8e1;
+@define-color success_color #b1ccc5;
+@define-color warning_bg_color #2c4a60;
+@define-color warning_fg_color #cae6ff;
+@define-color warning_color #accae5;
 @define-color error_bg_color #93000a;
 @define-color error_fg_color #ffdad6;
 @define-color error_color #ffb4ab;
-@define-color window_bg_color #0d141b;
-@define-color window_fg_color #dce3ee;
-@define-color view_bg_color #192028;
-@define-color view_fg_color #dce3ee;
-@define-color headerbar_bg_color #0d141b;
-@define-color headerbar_fg_color #95ccff;
-@define-color headerbar_border_color #404850;
-@define-color headerbar_backdrop_color #0d141b;
+@define-color window_bg_color #0e1513;
+@define-color window_fg_color #dde4e1;
+@define-color view_bg_color #1b211f;
+@define-color view_fg_color #dde4e1;
+@define-color headerbar_bg_color #0e1513;
+@define-color headerbar_fg_color #83d5c6;
+@define-color headerbar_border_color #3f4946;
+@define-color headerbar_backdrop_color #0e1513;
 @define-color headerbar_shade_color #000000;
-@define-color card_bg_color #192028;
-@define-color card_fg_color #dce3ee;
+@define-color card_bg_color #1b211f;
+@define-color card_fg_color #dde4e1;
 @define-color card_shade_color #000000;
-@define-color dialog_bg_color #232b32;
-@define-color dialog_fg_color #dce3ee;
-@define-color popover_bg_color #232b32;
-@define-color popover_fg_color #dce3ee;
+@define-color dialog_bg_color #252b2a;
+@define-color dialog_fg_color #dde4e1;
+@define-color popover_bg_color #252b2a;
+@define-color popover_fg_color #dde4e1;
 @define-color shade_color #000000;
-@define-color scrollbar_outline_color #404850;
+@define-color scrollbar_outline_color #3f4946;

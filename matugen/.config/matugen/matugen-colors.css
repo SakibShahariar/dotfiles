@@ -1,205 +1,205 @@
 :root {
 
-    --background: #0d141b;
+    --background: #0e1513;
 
     --error: #ffb4ab;
 
     --error_container: #93000a;
 
-    --inverse_on_surface: #2a3139;
+    --inverse_on_surface: #2b3230;
 
-    --inverse_primary: #006399;
+    --inverse_primary: #006b5e;
 
-    --inverse_surface: #dce3ee;
+    --inverse_surface: #dde4e1;
 
-    --on_background: #dce3ee;
+    --on_background: #dde4e1;
 
     --on_error: #690005;
 
     --on_error_container: #ffdad6;
 
-    --on_primary: #003352;
+    --on_primary: #003730;
 
-    --on_primary_container: #cde5ff;
+    --on_primary_container: #9ff2e2;
 
-    --on_primary_fixed: #001d32;
+    --on_primary_fixed: #00201b;
 
-    --on_primary_fixed_variant: #004a75;
+    --on_primary_fixed_variant: #005047;
 
-    --on_secondary: #21304c;
+    --on_secondary: #1c3530;
 
-    --on_secondary_container: #d7e2ff;
+    --on_secondary_container: #cde8e1;
 
-    --on_secondary_fixed: #0b1b36;
+    --on_secondary_fixed: #06201b;
 
-    --on_secondary_fixed_variant: #384764;
+    --on_secondary_fixed_variant: #334b46;
 
-    --on_surface: #dce3ee;
+    --on_surface: #dde4e1;
 
-    --on_surface_variant: #c0c7d1;
+    --on_surface_variant: #bec9c5;
 
-    --on_tertiary: #282c5a;
+    --on_tertiary: #133348;
 
-    --on_tertiary_container: #e0e0ff;
+    --on_tertiary_container: #cae6ff;
 
-    --on_tertiary_fixed: #121644;
+    --on_tertiary_fixed: #001e30;
 
-    --on_tertiary_fixed_variant: #3f4372;
+    --on_tertiary_fixed_variant: #2c4a60;
 
-    --outline: #8a919b;
+    --outline: #899390;
 
-    --outline_variant: #404850;
+    --outline_variant: #3f4946;
 
-    --primary: #95ccff;
+    --primary: #83d5c6;
 
-    --primary_container: #004a75;
+    --primary_container: #005047;
 
-    --primary_fixed: #cde5ff;
+    --primary_fixed: #9ff2e2;
 
-    --primary_fixed_dim: #95ccff;
+    --primary_fixed_dim: #83d5c6;
 
     --scrim: #000000;
 
-    --secondary: #b8c6ea;
+    --secondary: #b1ccc5;
 
-    --secondary_container: #384764;
+    --secondary_container: #334b46;
 
-    --secondary_fixed: #d7e2ff;
+    --secondary_fixed: #cde8e1;
 
-    --secondary_fixed_dim: #b8c6ea;
+    --secondary_fixed_dim: #b1ccc5;
 
     --shadow: #000000;
 
-    --source_color: #30aafb;
+    --source_color: #0b443c;
 
-    --surface: #0d141b;
+    --surface: #0e1513;
 
-    --surface_bright: #323a42;
+    --surface_bright: #343b39;
 
-    --surface_container: #192028;
+    --surface_container: #1b211f;
 
-    --surface_container_high: #232b32;
+    --surface_container_high: #252b2a;
 
-    --surface_container_highest: #2e363d;
+    --surface_container_highest: #303634;
 
-    --surface_container_low: #151c24;
+    --surface_container_low: #171d1b;
 
-    --surface_container_lowest: #070f16;
+    --surface_container_lowest: #090f0e;
 
-    --surface_dim: #0d141b;
+    --surface_dim: #0e1513;
 
-    --surface_tint: #95ccff;
+    --surface_tint: #83d5c6;
 
-    --surface_variant: #404850;
+    --surface_variant: #3f4946;
 
-    --tertiary: #bfc2fa;
+    --tertiary: #accae5;
 
-    --tertiary_container: #3f4372;
+    --tertiary_container: #2c4a60;
 
-    --tertiary_fixed: #e0e0ff;
+    --tertiary_fixed: #cae6ff;
 
-    --tertiary_fixed_dim: #bfc2fa;
+    --tertiary_fixed_dim: #accae5;
 
 
 
-    --background_rgb: 13 20 27;
+    --background_rgb: 14 21 19;
 
     --error_rgb: 255 180 171;
 
     --error_container_rgb: 147 0 10;
 
-    --inverse_on_surface_rgb: 42 49 57;
+    --inverse_on_surface_rgb: 43 50 48;
 
-    --inverse_primary_rgb: 0 99 153;
+    --inverse_primary_rgb: 0 107 94;
 
-    --inverse_surface_rgb: 220 227 238;
+    --inverse_surface_rgb: 221 228 225;
 
-    --on_background_rgb: 220 227 238;
+    --on_background_rgb: 221 228 225;
 
     --on_error_rgb: 105 0 5;
 
     --on_error_container_rgb: 255 218 214;
 
-    --on_primary_rgb: 0 51 82;
+    --on_primary_rgb: 0 55 48;
 
-    --on_primary_container_rgb: 205 229 255;
+    --on_primary_container_rgb: 159 242 226;
 
-    --on_primary_fixed_rgb: 0 29 50;
+    --on_primary_fixed_rgb: 0 32 27;
 
-    --on_primary_fixed_variant_rgb: 0 74 117;
+    --on_primary_fixed_variant_rgb: 0 80 71;
 
-    --on_secondary_rgb: 33 48 76;
+    --on_secondary_rgb: 28 53 48;
 
-    --on_secondary_container_rgb: 215 226 255;
+    --on_secondary_container_rgb: 205 232 225;
 
-    --on_secondary_fixed_rgb: 11 27 54;
+    --on_secondary_fixed_rgb: 6 32 27;
 
-    --on_secondary_fixed_variant_rgb: 56 71 100;
+    --on_secondary_fixed_variant_rgb: 51 75 70;
 
-    --on_surface_rgb: 220 227 238;
+    --on_surface_rgb: 221 228 225;
 
-    --on_surface_variant_rgb: 192 199 209;
+    --on_surface_variant_rgb: 190 201 197;
 
-    --on_tertiary_rgb: 40 44 90;
+    --on_tertiary_rgb: 19 51 72;
 
-    --on_tertiary_container_rgb: 224 224 255;
+    --on_tertiary_container_rgb: 202 230 255;
 
-    --on_tertiary_fixed_rgb: 18 22 68;
+    --on_tertiary_fixed_rgb: 0 30 48;
 
-    --on_tertiary_fixed_variant_rgb: 63 67 114;
+    --on_tertiary_fixed_variant_rgb: 44 74 96;
 
-    --outline_rgb: 138 145 155;
+    --outline_rgb: 137 147 144;
 
-    --outline_variant_rgb: 64 72 80;
+    --outline_variant_rgb: 63 73 70;
 
-    --primary_rgb: 149 204 255;
+    --primary_rgb: 131 213 198;
 
-    --primary_container_rgb: 0 74 117;
+    --primary_container_rgb: 0 80 71;
 
-    --primary_fixed_rgb: 205 229 255;
+    --primary_fixed_rgb: 159 242 226;
 
-    --primary_fixed_dim_rgb: 149 204 255;
+    --primary_fixed_dim_rgb: 131 213 198;
 
     --scrim_rgb: 0 0 0;
 
-    --secondary_rgb: 184 198 234;
+    --secondary_rgb: 177 204 197;
 
-    --secondary_container_rgb: 56 71 100;
+    --secondary_container_rgb: 51 75 70;
 
-    --secondary_fixed_rgb: 215 226 255;
+    --secondary_fixed_rgb: 205 232 225;
 
-    --secondary_fixed_dim_rgb: 184 198 234;
+    --secondary_fixed_dim_rgb: 177 204 197;
 
     --shadow_rgb: 0 0 0;
 
-    --source_color_rgb: 48 170 251;
+    --source_color_rgb: 11 68 60;
 
-    --surface_rgb: 13 20 27;
+    --surface_rgb: 14 21 19;
 
-    --surface_bright_rgb: 50 58 66;
+    --surface_bright_rgb: 52 59 57;
 
-    --surface_container_rgb: 25 32 40;
+    --surface_container_rgb: 27 33 31;
 
-    --surface_container_high_rgb: 35 43 50;
+    --surface_container_high_rgb: 37 43 42;
 
-    --surface_container_highest_rgb: 46 54 61;
+    --surface_container_highest_rgb: 48 54 52;
 
-    --surface_container_low_rgb: 21 28 36;
+    --surface_container_low_rgb: 23 29 27;
 
-    --surface_container_lowest_rgb: 7 15 22;
+    --surface_container_lowest_rgb: 9 15 14;
 
-    --surface_dim_rgb: 13 20 27;
+    --surface_dim_rgb: 14 21 19;
 
-    --surface_tint_rgb: 149 204 255;
+    --surface_tint_rgb: 131 213 198;
 
-    --surface_variant_rgb: 64 72 80;
+    --surface_variant_rgb: 63 73 70;
 
-    --tertiary_rgb: 191 194 250;
+    --tertiary_rgb: 172 202 229;
 
-    --tertiary_container_rgb: 63 67 114;
+    --tertiary_container_rgb: 44 74 96;
 
-    --tertiary_fixed_rgb: 224 224 255;
+    --tertiary_fixed_rgb: 202 230 255;
 
-    --tertiary_fixed_dim_rgb: 191 194 250;
+    --tertiary_fixed_dim_rgb: 172 202 229;
 
 }
