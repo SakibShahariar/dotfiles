@@ -4,6 +4,10 @@ fish/.config/fish/fish_variables
 # Kitty: ignore custom color theme file
 kitty/.config/kitty/colors.conf
 
+# Fresh: auto-generated API typings and logs
+fresh/.config/fresh/types/
+fresh/.config/fresh/logs/
+
 # Backup files created by tools such as the kitty themes kitten
 *.bak
 
