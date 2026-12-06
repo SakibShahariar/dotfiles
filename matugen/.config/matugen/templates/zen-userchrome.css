@@ -7,6 +7,7 @@
   --toolbar-color: {{colors.on_background.default.hex}} !important;
   --arrowpanel-color: {{colors.on_background.default.hex}} !important;
   --arrowpanel-background: {{colors.surface_container.default.hex}} !important;
+  --panel-color: {{colors.on_background.default.hex}} !important;
   --sidebar-text-color: {{colors.on_background.default.hex}} !important;
   --zen-main-browser-background: {{colors.background.default.hex}} !important;
   --zen-main-browser-background-toolbar: {{colors.background.default.hex}} !important;
@@ -88,4 +89,10 @@ toolbar .toolbarbutton-1 > .toolbarbutton-icon {
 #contentAreaContextMenu menu:hover {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup,
+panel {
+  --panel-text-color: {{colors.on_background.default.hex}} !important;
+  --panel-background-color: {{colors.surface_container.default.hex}} !important;
 }
