@@ -21,6 +21,10 @@
 #     theme files installed dereferenced under /usr/share/{themes,icons} —
 #     a system copy that merely symlinks back into $HOME is unreadable by
 #     `gdm` and gets reinstalled from its source.
+#   - the shell theme (user-theme extension name + enabled-extensions) in
+#     99-shell-theme, installing the extension system-wide if needed: the
+#     greeter loads system extensions only, so a home-installed user-theme
+#     extension never affects its (compiled-in, stock) shell theme.
 # Every privileged write is preceded by a root-side up-to-date check,
 # so bursts of dconf writes converge in a single sync and repeat runs
 # are no-ops. Takes effect at the next greeter start (logout/reboot).
@@ -310,8 +314,121 @@ update_gdm_themes() {
     fi
 }
 
+update_gdm_shell_theme() {
+    local shell_theme="$1" ext_source="$2" greeter_enabled="$3" changed
+
+    if ! command -v doas >/dev/null 2>&1 || ! command -v dconf >/dev/null 2>&1; then
+        echo "Warning: doas/dconf not found; GDM shell theme not synced" >&2
+        log "Warning: doas/dconf not found; GDM shell theme not synced"
+        return 1
+    fi
+
+    changed=$(doas bash -c '
+        name="$1"; ext_src="$2"; enabled_arg="$3"
+        uuid="user-theme@gnome-shell-extensions.gcampax.github.com"
+        ext_sys="/usr/share/gnome-shell/extensions/$uuid"
+        q=$(printf "\047")
+
+        compile_dbs() {
+            local db
+            for db in local gdm; do
+                dconf compile "/etc/dconf/db/$db.new" "/etc/dconf/db/$db.d" \
+                    && chown root:root "/etc/dconf/db/$db.new" \
+                    && chmod 644 "/etc/dconf/db/$db.new" \
+                    && { command -v restorecon >/dev/null 2>&1 && restorecon "/etc/dconf/db/$db.new" || true; } \
+                    && mv -f "/etc/dconf/db/$db.new" "/etc/dconf/db/$db" \
+                    || return 1
+            done
+        }
+
+        if [[ -z "$name" ]]; then
+            removed=0
+            for db in local gdm; do
+                f="/etc/dconf/db/$db.d/99-shell-theme"
+                if [[ -f "$f" ]]; then
+                    rm -f "$f" || exit 1
+                    removed=1
+                fi
+            done
+            if [[ "$removed" == 1 ]]; then
+                compile_dbs || exit 1
+                echo changed
+            fi
+            exit 0
+        fi
+
+        changed=0
+        if [[ ! -d "$ext_sys" ]]; then
+            if [[ -n "$ext_src" && -d "$ext_src" ]]; then
+                mkdir -p "$(dirname "$ext_sys")" || exit 1
+                rm -rf "$ext_sys.new" || exit 1
+                cp -aL "$ext_src" "$ext_sys.new" || exit 1
+                chown -R root:root "$ext_sys.new" || exit 1
+                chmod -R a+rX "$ext_sys.new" || exit 1
+                if command -v restorecon >/dev/null 2>&1; then
+                    restorecon -R "$ext_sys.new" || true
+                fi
+                mv "$ext_sys.new" "$ext_sys" || exit 1
+                if [[ -d "$ext_sys/schemas" ]] && command -v glib-compile-schemas >/dev/null 2>&1; then
+                    glib-compile-schemas "$ext_sys/schemas" || true
+                fi
+                changed=1
+            else
+                echo "Warning: user-theme extension not installed system-wide and no source found; GDM shell theme not synced" >&2
+                exit 0
+            fi
+        fi
+
+        desired_enabled=""
+        if [[ "$enabled_arg" == "@as []" ]]; then
+            desired_enabled="[$q$uuid$q]"
+        elif [[ "$enabled_arg" =~ ^\[.*\]$ ]]; then
+            inner="${enabled_arg#\[}"; inner="${inner%\]}"
+            if [[ -z "$inner" ]]; then
+                desired_enabled="[$q$uuid$q]"
+            elif [[ "$inner" == *"$uuid"* ]]; then
+                desired_enabled="$enabled_arg"
+            else
+                desired_enabled="[$inner, $q$uuid$q]"
+            fi
+        fi
+
+        expected=$(printf "[org/gnome/shell/extensions/user-theme]\nname=\047%s\047\n" "$name")
+        if [[ -n "$desired_enabled" ]]; then
+            expected=$(printf "%s\n[org/gnome/shell]\nenabled-extensions=%s\n" "$expected" "$desired_enabled")
+        fi
+
+        for db in local gdm; do
+            f="/etc/dconf/db/$db.d/99-shell-theme"
+            if [[ ! -f "$f" ]] || [[ "$(cat "$f")" != "$expected" ]]; then
+                changed=1
+            fi
+        done
+        if [[ "$changed" == 0 ]]; then
+            exit 0
+        fi
+
+        for db in local gdm; do
+            mkdir -p "/etc/dconf/db/$db.d" || exit 1
+            printf "%s\n" "$expected" | tee "/etc/dconf/db/$db.d/99-shell-theme" >/dev/null || exit 1
+            chmod 644 "/etc/dconf/db/$db.d/99-shell-theme" || exit 1
+        done
+
+        compile_dbs || exit 1
+        echo changed
+    ' _ "$shell_theme" "$ext_source" "$greeter_enabled") || return 1
+
+    if [[ -n "$changed" ]]; then
+        if [[ -n "$shell_theme" ]]; then
+            log "GDM: Updated shell theme to $shell_theme"
+        else
+            log "GDM: Cleared shell theme"
+        fi
+    fi
+}
+
 main() {
-    local theme size source_dir gtk_theme icon_theme gtk_source icon_source
+    local theme size source_dir gtk_theme icon_theme gtk_source icon_source shell_theme ext_source greeter_enabled
 
     theme=$(gsettings get org.gnome.desktop.interface cursor-theme | tr -d "'")
     size=$(gsettings get org.gnome.desktop.interface cursor-size)
@@ -348,6 +465,35 @@ main() {
         "${gtk_source:+$gtk_source/$gtk_theme}" \
         "${icon_source:+$icon_source/$icon_theme}" \
         || echo "Warning: could not sync GDM gtk/icon themes $gtk_theme/$icon_theme" >&2
+
+    # The greeter's look is its gnome-shell theme, not the gtk theme: it
+    # only loads system extensions, so mirror the session user-theme name
+    # (and install the extension system-wide if needed). An empty session
+    # name clears the greeter shell theme again.
+    shell_theme=$(dconf read /org/gnome/shell/extensions/user-theme/name 2>/dev/null | tr -d "'")
+    if [[ -n "$shell_theme" && ! "$shell_theme" =~ ^[A-Za-z0-9._-]+$ ]]; then
+        echo "Warning: unexpected shell theme '$shell_theme'; GDM shell theme sync skipped" >&2
+        log "Warning: unexpected shell theme '$shell_theme'; GDM shell theme sync skipped"
+        return 0
+    fi
+
+    ext_source=""
+    if [[ ! -d "/usr/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com" \
+       && -d "$HOME/.local/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com" ]]; then
+        ext_source="$HOME/.local/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com"
+    fi
+    greeter_enabled=""
+    if [[ -n "$shell_theme" ]]; then
+        greeter_enabled=$(doas -u gdm env DCONF_PROFILE=gdm XDG_CONFIG_HOME=/var/lib/gdm/seat0/config HOME=/var/lib/gdm \
+            gsettings get org.gnome.shell enabled-extensions 2>/dev/null || true)
+        case "$greeter_enabled" in
+            "@as []") ;;
+            "["*"]") ;;
+            *) greeter_enabled="" ;;
+        esac
+    fi
+    update_gdm_shell_theme "$shell_theme" "$ext_source" "$greeter_enabled" \
+        || echo "Warning: could not sync GDM shell theme '$shell_theme'" >&2
 }
 
 main "$@"

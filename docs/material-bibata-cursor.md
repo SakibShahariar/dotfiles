@@ -100,6 +100,19 @@ has no `/usr/share/themes/Adwaita`. Like the cursor, these are snapshots
 taken at the moment the theme *name* changes: a matugen colour-only update
 that keeps the same gtk/icon theme name does not refresh the system copy.
 
+The login screen's actual look is the greeter *shell* theme, which the
+gtk/icon keys do not drive. `cursor-watch.sh` therefore also mirrors the
+session's `user-theme` extension name (`dconf read
+/org/gnome/shell/extensions/user-theme/name`) into
+`/etc/dconf/db/{local,gdm}.d/99-shell-theme`, together with
+`enabled-extensions` (the greeter's existing list, e.g.
+`background-logo@fedorahosted.org`, plus the user-theme uuid), and installs
+the user-theme extension under `/usr/share/gnome-shell/extensions/` from
+`~/.local/share/gnome-shell/extensions/` if it is not installed system-wide
+(the greeter loads system extensions only). An empty session name removes
+the keyfiles again. Note the lock screen is the session shell, not the
+greeter — log out fully to see the result.
+
 ## Why GDM showed Adwaita
 
 Two independent causes:
@@ -222,6 +235,7 @@ logged in takes effect at the **next login**; log out/in (or reboot) to see it.
 | GDM still Adwaita after login | GDM `gsettings` value, Xcursor default `Inherits`, then `test -r` on the system theme file | Re-run the setup commands above; remember to log out/in |
 | Manual (Tweaks/`gsettings`) cursor change not in GDM | Session value vs `/etc/dconf/db/{local,gdm}.d/99-cursor-theme`; `~/.cursor-watch.log` for a `GDM: Updated` line | Run `~/.config/scripts/cursor-watch.sh` directly (check `systemctl --user status cursor-watch.path`); log out/in |
 | GDM gtk/icon theme still Adwaita or unstyled | GDM `gsettings get gtk-theme`/`icon-theme`; `test -r` on the system theme's CSS/`index.theme`; `find /usr/share/themes/<gtk> -type l` for links into `$HOME` | Run `~/.config/scripts/cursor-watch.sh` (it reinstalls `$HOME`-linking system copies dereferenced); log out/in |
+| Login screen still stock despite matching gtk theme | Greeter-profile `dconf read /org/gnome/shell/extensions/user-theme/name` and `enabled-extensions`; `/usr/share/gnome-shell/extensions/user-theme@…` present | Run `~/.config/scripts/cursor-watch.sh`; log out fully (lock screen ≠ greeter) |
 | GDM accent still blue | GDM `gsettings get accent-color`, then `/etc/dconf/db/{local,gdm}.d/99-gdm-accent` | Run `choose-accent.sh` with a matching hex or re-seed and run `rebuild_gdm_dconf`; log out/in |
 | Shell crashes right after a theme change | `coredumpctl info gnome-shell` — look for `update_clock` in the stack | Never use `dconf update` from a live session; scripts use atomic `dconf compile` + `mv` instead |
 | Session cursor wrong, GDM correct | Session `gsettings`, both `default/index.theme` files | Run `bash ~/Scripts/cursor_matugen.sh` directly |
@@ -254,3 +268,6 @@ logged in takes effect at the **next login**; log out/in (or reboot) to see it.
 - `cursor-watch.sh` also syncs `gtk-theme`/`icon-theme` to GDM
   (`99-{gtk,icon}-theme`, dereferenced system-wide installs), including
   reinstalling system theme copies that symlink back into `$HOME`.
+- `cursor-watch.sh` also mirrors the session shell (`user-theme`) theme to
+  the greeter (`99-shell-theme`), installing the extension system-wide if
+  needed — the greeter's stock look otherwise ignores the gtk theme.
