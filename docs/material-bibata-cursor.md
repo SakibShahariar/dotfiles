@@ -22,6 +22,7 @@ files to be readable by a different user.
 | Legacy default cursor | `~/.icons/default/index.theme` -> `icons/.icons/default/index.theme` | yes |
 | GDM system cursor default | `/etc/dconf/db/{local,gdm}.d/99-cursor-theme` | no (system config) |
 | GDM system accent default | `/etc/dconf/db/{local,gdm}.d/99-gdm-accent` | no (system config) |
+| GDM system gtk/icon defaults | `/etc/dconf/db/{local,gdm}.d/99-{gtk,icon}-theme` | no (system config; written by `cursor-watch.sh`) |
 | GDM Xcursor default fallback | `/var/lib/gdm/.icons/default/index.theme` | no (system config) |
 | System Xcursor default fallback | `/usr/share/icons/default/index.theme` (backup at `.bak`) | no (system config) |
 | Accent picker | `Scripts/Scripts/choose-accent.sh` | yes |
@@ -56,7 +57,8 @@ files to be readable by a different user.
    system dconf keyfiles with atomic recompile, Xcursor defaults) — the same
    steps as `cursor_matugen.sh` above, guarded by a root-side up-to-date check
    so repeat runs are no-ops. This is what makes manual Tweaks/`gsettings`
-   cursor changes reach GDM; the AccountsService file alone never did.
+   cursor changes reach GDM; the AccountsService file alone never did. The
+   same run also syncs `gtk-theme`/`icon-theme` (see GDM gtk/icon themes).
 
 Callers launch the matcher with `&>/dev/null &`, so failures are silent in the
 theme-switcher output. Run it manually when troubleshooting.
@@ -83,6 +85,20 @@ that name into `/etc/dconf/db/{local,gdm}.d/99-gdm-accent` and rebuilds both
 compiled dbs atomically.
 GDM accepts named accents only, not arbitrary hex values, so this is a match to
 the nearest named colour rather than an exact copy of the matugen accent.
+
+## GDM gtk/icon themes
+
+`cursor-watch.sh` also mirrors the session `gtk-theme` and `icon-theme` into
+`/etc/dconf/db/{local,gdm}.d/99-{gtk,icon}-theme` (both databases recompiled
+atomically, as for the cursor) and installs dereferenced copies under
+`/usr/share/themes/` and `/usr/share/icons/` when a theme is only installed
+user-locally — or when the existing system copy merely symlinks back into
+`$HOME` (the previous `/usr/share/themes/Material-Gnome` did this for its
+CSS, which `gdm` cannot read; it is reinstalled with `cp -aL` on the next
+sync). `gtk-theme='Adwaita'` is written without an on-disk theme, as Fedora
+has no `/usr/share/themes/Adwaita`. Like the cursor, these are snapshots
+taken at the moment the theme *name* changes: a matugen colour-only update
+that keeps the same gtk/icon theme name does not refresh the system copy.
 
 ## Why GDM showed Adwaita
 
@@ -205,6 +221,7 @@ logged in takes effect at the **next login**; log out/in (or reboot) to see it.
 |---|---|---|
 | GDM still Adwaita after login | GDM `gsettings` value, Xcursor default `Inherits`, then `test -r` on the system theme file | Re-run the setup commands above; remember to log out/in |
 | Manual (Tweaks/`gsettings`) cursor change not in GDM | Session value vs `/etc/dconf/db/{local,gdm}.d/99-cursor-theme`; `~/.cursor-watch.log` for a `GDM: Updated` line | Run `~/.config/scripts/cursor-watch.sh` directly (check `systemctl --user status cursor-watch.path`); log out/in |
+| GDM gtk/icon theme still Adwaita or unstyled | GDM `gsettings get gtk-theme`/`icon-theme`; `test -r` on the system theme's CSS/`index.theme`; `find /usr/share/themes/<gtk> -type l` for links into `$HOME` | Run `~/.config/scripts/cursor-watch.sh` (it reinstalls `$HOME`-linking system copies dereferenced); log out/in |
 | GDM accent still blue | GDM `gsettings get accent-color`, then `/etc/dconf/db/{local,gdm}.d/99-gdm-accent` | Run `choose-accent.sh` with a matching hex or re-seed and run `rebuild_gdm_dconf`; log out/in |
 | Shell crashes right after a theme change | `coredumpctl info gnome-shell` — look for `update_clock` in the stack | Never use `dconf update` from a live session; scripts use atomic `dconf compile` + `mv` instead |
 | Session cursor wrong, GDM correct | Session `gsettings`, both `default/index.theme` files | Run `bash ~/Scripts/cursor_matugen.sh` directly |
@@ -234,3 +251,6 @@ logged in takes effect at the **next login**; log out/in (or reboot) to see it.
   The script is tracked at `Scripts/Scripts/cursor-watch.sh` and symlinked
   from `~/.config/scripts/cursor-watch.sh`; the systemd units remain
   machine-local under `~/.config/systemd/user/`.
+- `cursor-watch.sh` also syncs `gtk-theme`/`icon-theme` to GDM
+  (`99-{gtk,icon}-theme`, dereferenced system-wide installs), including
+  reinstalling system theme copies that symlink back into `$HOME`.
