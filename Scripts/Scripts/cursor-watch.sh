@@ -25,6 +25,9 @@
 #     99-shell-theme, installing the extension system-wide if needed: the
 #     greeter loads system extensions only, so a home-installed user-theme
 #     extension never affects its (compiled-in, stock) shell theme.
+#   - stale theme keys stripped from the greeter seat user db
+#     (/var/lib/gdm/seat0/config/dconf/user), which outranks the system
+#     databases (see cleanup_seat_dconf).
 # Every privileged write is preceded by a root-side up-to-date check,
 # so bursts of dconf writes converge in a single sync and repeat runs
 # are no-ops. Takes effect at the next greeter start (logout/reboot).
@@ -427,6 +430,81 @@ update_gdm_shell_theme() {
     fi
 }
 
+cleanup_seat_dconf() {
+    # The greeter's own user db (seat0, owned by the dynamic gdm-greeter
+    # user) outranks every system db. Tools such as gdm-settings write
+    # theme keys there; a stale cursor-theme there (e.g. an old Sage)
+    # silently overrides the synced system value. Strip theme keys from a
+    # staging copy (isolated dconf profile + private bus) and install the
+    # cleaned db back, preserving ownership/mode. Other keys are kept.
+    local seat_db=/var/lib/gdm/seat0/config/dconf/user tmp key val owner mode
+    local -a keys present
+    keys=(
+        /org/gnome/desktop/interface/cursor-theme
+        /org/gnome/desktop/interface/gtk-theme
+        /org/gnome/desktop/interface/icon-theme
+        /org/gnome/shell/enabled-extensions
+        /org/gnome/shell/extensions/user-theme/name
+    )
+
+    doas test -f "$seat_db" 2>/dev/null || return 0
+    if ! command -v dbus-run-session >/dev/null 2>&1; then
+        echo "Warning: dbus-run-session not found; greeter seat dconf not checked" >&2
+        return 0
+    fi
+
+    tmp=$(mktemp -d) || return 1
+    if ! doas cp "$seat_db" "$tmp/user0" 2>/dev/null; then
+        echo "Warning: could not copy greeter seat dconf; skipping cleanup" >&2
+        rm -rf "$tmp"
+        return 0
+    fi
+    mkdir -p "$tmp/xdg/dconf"
+    cp "$tmp/user0" "$tmp/xdg/dconf/user"
+    chmod 644 "$tmp/xdg/dconf/user"
+    printf 'user-db:user\n' > "$tmp/onlyuser.profile"
+
+    present=()
+    for key in "${keys[@]}"; do
+        val=$(env XDG_CONFIG_HOME="$tmp/xdg" DCONF_PROFILE="$tmp/onlyuser.profile" \
+            dconf read "$key" 2>/dev/null || true)
+        [[ -n "$val" ]] && present+=("$key")
+    done
+    if [[ ${#present[@]} == 0 ]]; then
+        rm -rf "$tmp"
+        return 0
+    fi
+
+    env XDG_CONFIG_HOME="$tmp/xdg" DCONF_PROFILE="$tmp/onlyuser.profile" \
+        dbus-run-session -- bash -c 'for k in "$@"; do dconf reset -f "$k"; done' _ "${present[@]}" \
+        >/dev/null 2>&1
+
+    for key in "${present[@]}"; do
+        val=$(env XDG_CONFIG_HOME="$tmp/xdg" DCONF_PROFILE="$tmp/onlyuser.profile" \
+            dconf read "$key" 2>/dev/null || true)
+        if [[ -n "$val" ]]; then
+            echo "Warning: could not clear $key from greeter seat dconf staging copy" >&2
+            rm -rf "$tmp"
+            return 1
+        fi
+    done
+
+    owner=$(doas stat -c '%u:%g' "$seat_db")
+    mode=$(doas stat -c '%a' "$seat_db")
+    if ! doas cp "$tmp/xdg/dconf/user" "$seat_db"; then
+        echo "Warning: could not install cleaned greeter seat dconf" >&2
+        rm -rf "$tmp"
+        return 1
+    fi
+    doas chown "$owner" "$seat_db" >/dev/null 2>&1 || true
+    doas chmod "$mode" "$seat_db" >/dev/null 2>&1 || true
+    if command -v restorecon >/dev/null 2>&1; then
+        doas restorecon "$seat_db" >/dev/null 2>&1 || true
+    fi
+    log "GDM: Removed stale theme keys from greeter seat dconf: ${present[*]}"
+    rm -rf "$tmp"
+}
+
 main() {
     local theme size source_dir gtk_theme icon_theme gtk_source icon_source shell_theme ext_source greeter_enabled
 
@@ -494,6 +572,9 @@ main() {
     fi
     update_gdm_shell_theme "$shell_theme" "$ext_source" "$greeter_enabled" \
         || echo "Warning: could not sync GDM shell theme '$shell_theme'" >&2
+
+    cleanup_seat_dconf \
+        || echo "Warning: could not clean greeter seat dconf" >&2
 }
 
 main "$@"

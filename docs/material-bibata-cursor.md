@@ -77,6 +77,18 @@ falls back to the system `local` dconf database. Your user database has higher
 priority than the system database, so the session keeps its wallpaper-driven
 theme while the greeter uses the system default.
 
+That seat user database outranks *every* system database, however: a stale
+theme key written there (e.g. by gdm-settings) silently overrides the synced
+system values — found in practice as `cursor-theme='Bibata-Material-Sage'`,
+which made the greeter cursor greenish while every system keyfile said
+Peach. `cursor-watch.sh` now strips cursor/gtk/icon theme keys and the shell
+user-theme/enabled-extensions keys from the seat database (in a staging copy
+via an isolated dconf profile + private bus, preserving its other keys and
+its ownership/mode). Beware testing this file as uid 42 (`gdm`): it is owned
+by the dynamic `gdm-greeter` user (`0700`/`0600`-ish), so `gdm` cannot read
+it and results misleadingly fall back to the system databases — inspect a
+copy with a user-only dconf profile instead, or test as the owner.
+
 ## GDM accent colour
 
 The login screen has its own dconf accent too. `choose-accent.sh '#rrggbb'`
@@ -236,6 +248,7 @@ logged in takes effect at the **next login**; log out/in (or reboot) to see it.
 | Manual (Tweaks/`gsettings`) cursor change not in GDM | Session value vs `/etc/dconf/db/{local,gdm}.d/99-cursor-theme`; `~/.cursor-watch.log` for a `GDM: Updated` line | Run `~/.config/scripts/cursor-watch.sh` directly (check `systemctl --user status cursor-watch.path`); log out/in |
 | GDM gtk/icon theme still Adwaita or unstyled | GDM `gsettings get gtk-theme`/`icon-theme`; `test -r` on the system theme's CSS/`index.theme`; `find /usr/share/themes/<gtk> -type l` for links into `$HOME` | Run `~/.config/scripts/cursor-watch.sh` (it reinstalls `$HOME`-linking system copies dereferenced); log out/in |
 | Login screen still stock despite matching gtk theme | Greeter-profile `dconf read /org/gnome/shell/extensions/user-theme/name` and `enabled-extensions`; `/usr/share/gnome-shell/extensions/user-theme@…` present | Run `~/.config/scripts/cursor-watch.sh`; log out fully (lock screen ≠ greeter) |
+| Greeter cursor wrong colour despite correct system keyfiles | Seat user db in isolation (copy `/var/lib/gdm/seat0/config/dconf/user`, dump with a user-only profile — do not trust tests as uid 42, the file is owned by dynamic `gdm-greeter`) | `cursor-watch.sh` strips stale seat theme keys automatically; log out/in |
 | GDM accent still blue | GDM `gsettings get accent-color`, then `/etc/dconf/db/{local,gdm}.d/99-gdm-accent` | Run `choose-accent.sh` with a matching hex or re-seed and run `rebuild_gdm_dconf`; log out/in |
 | Shell crashes right after a theme change | `coredumpctl info gnome-shell` — look for `update_clock` in the stack | Never use `dconf update` from a live session; scripts use atomic `dconf compile` + `mv` instead |
 | Session cursor wrong, GDM correct | Session `gsettings`, both `default/index.theme` files | Run `bash ~/Scripts/cursor_matugen.sh` directly |
@@ -271,3 +284,7 @@ logged in takes effect at the **next login**; log out/in (or reboot) to see it.
 - `cursor-watch.sh` also mirrors the session shell (`user-theme`) theme to
   the greeter (`99-shell-theme`), installing the extension system-wide if
   needed — the greeter's stock look otherwise ignores the gtk theme.
+- `cursor-watch.sh` strips stale theme keys from the greeter seat user
+  database (`/var/lib/gdm/seat0/config/dconf/user`), which outranks the
+  system databases — a leftover `Bibata-Material-Sage` cursor there caused
+  a greenish greeter cursor despite correct system keyfiles.
