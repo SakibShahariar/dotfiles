@@ -26,7 +26,7 @@ files to be readable by a different user.
 | System Xcursor default fallback | `/usr/share/icons/default/index.theme` (backup at `.bak`) | no (system config) |
 | Accent picker | `Scripts/Scripts/choose-accent.sh` | yes |
 | System-wide themes | `/usr/share/icons/Bibata-Material-*` | no (system copy) |
-| AccountsService watcher | `~/.config/scripts/cursor-watch.sh` | no (machine-local) |
+| Cursor watcher | `Scripts/Scripts/cursor-watch.sh` (symlinked from `~/.config/scripts/cursor-watch.sh`) | yes |
 | Watcher units | `~/.config/systemd/user/cursor-watch.{path,service,target}` | no (machine-local) |
 
 ## Flow on a wallpaper change
@@ -51,7 +51,12 @@ files to be readable by a different user.
      at the next login regardless of which system db its profile reads.
 5. Separately, `cursor-watch.path` notices changes to `~/.config/dconf/user` and
    runs `cursor-watch.sh`, which syncs `XCursorTheme` / `XCursorSize` into
-   `/var/lib/AccountsService/users/sakib` for GDM/AccountsService consumers.
+   `/var/lib/AccountsService/users/sakib` for GDM/AccountsService consumers, and
+   mirrors the theme into the GDM-visible locations (system-wide install, both
+   system dconf keyfiles with atomic recompile, Xcursor defaults) — the same
+   steps as `cursor_matugen.sh` above, guarded by a root-side up-to-date check
+   so repeat runs are no-ops. This is what makes manual Tweaks/`gsettings`
+   cursor changes reach GDM; the AccountsService file alone never did.
 
 Callers launch the matcher with `&>/dev/null &`, so failures are silent in the
 theme-switcher output. Run it manually when troubleshooting.
@@ -91,6 +96,9 @@ Two independent causes:
    farms pointing into `icons/.icons/` with mode `0770`. The GDM user could not
    traverse them, so even a correct dconf key would have fallen back to
    Adwaita. AccountsService metadata does not control the greeter cursor either.
+   The watcher originally wrote only that file, so a manual Tweaks change
+   updated AccountsService while GDM stayed on the stale system default; it
+   now mirrors into the system dconf databases as well (see Flow, step 5).
 
 ## Repair / setup commands
 
@@ -196,6 +204,7 @@ logged in takes effect at the **next login**; log out/in (or reboot) to see it.
 | Symptom | Check | Fix |
 |---|---|---|
 | GDM still Adwaita after login | GDM `gsettings` value, Xcursor default `Inherits`, then `test -r` on the system theme file | Re-run the setup commands above; remember to log out/in |
+| Manual (Tweaks/`gsettings`) cursor change not in GDM | Session value vs `/etc/dconf/db/{local,gdm}.d/99-cursor-theme`; `~/.cursor-watch.log` for a `GDM: Updated` line | Run `~/.config/scripts/cursor-watch.sh` directly (check `systemctl --user status cursor-watch.path`); log out/in |
 | GDM accent still blue | GDM `gsettings get accent-color`, then `/etc/dconf/db/{local,gdm}.d/99-gdm-accent` | Run `choose-accent.sh` with a matching hex or re-seed and run `rebuild_gdm_dconf`; log out/in |
 | Shell crashes right after a theme change | `coredumpctl info gnome-shell` — look for `update_clock` in the stack | Never use `dconf update` from a live session; scripts use atomic `dconf compile` + `mv` instead |
 | Session cursor wrong, GDM correct | Session `gsettings`, both `default/index.theme` files | Run `bash ~/Scripts/cursor_matugen.sh` directly |
@@ -219,3 +228,9 @@ logged in takes effect at the **next login**; log out/in (or reboot) to see it.
   greeter may use the Xcursor fallback instead of GSettings.
 - The watcher fixes (root-side up-to-date check and start-limit change) are in
   machine-local files under `~/.config/` and are not tracked in this repo.
+- `cursor-watch.sh` now also mirrors manual cursor changes into the GDM system
+  dconf databases and Xcursor defaults (previously AccountsService only), so
+  Tweaks/`gsettings` changes reach the greeter without a wallpaper change.
+  The script is tracked at `Scripts/Scripts/cursor-watch.sh` and symlinked
+  from `~/.config/scripts/cursor-watch.sh`; the systemd units remain
+  machine-local under `~/.config/systemd/user/`.
