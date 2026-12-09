@@ -485,6 +485,16 @@ tooltip {
   --zenux-input-bg: {{colors.background.default.hex}} !important;
 }
 
+/* Menupopup text does not follow --panel-text-color here (the
+   content part resolves the system MenuText instead), so set the
+   softened text colour directly on items and the content part. */
+menupopup::part(content),
+panel::part(content),
+menupopup menuitem,
+menupopup menu {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
+}
+
 /* All menupopups (tab menu, bookmarks menu, ...): hover/keyboard
    active items use the system -moz-menuhover colour by default.
    Give them the same primary/on-primary treatment as the content
