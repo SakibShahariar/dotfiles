@@ -430,7 +430,7 @@ tooltip {
 }
 
 .zen-permission-popup-boost-editor-button {
-  fill: {{colors.on_background.default.hex}} !important;
+  fill: {{colors.primary.default.hex}} !important;
 }
 
 /* Site-data header action buttons use --zen-color-contrast-80
@@ -453,5 +453,14 @@ tooltip {
 #zen-site-data-security-info,
 #zen-site-data-security-info .toolbarbutton-icon,
 #zen-site-data-security-info .toolbarbutton-badge-stack {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+/* Remaining generic glyphs in the popup: footer actions (···)
+   and the new-extension (+) tile. Brand extension icons stay. */
+#zen-site-data-actions,
+#zen-site-data-actions .toolbarbutton-icon,
+#zen-site-data-new-addon-button,
+#zen-site-data-new-addon-button .toolbarbutton-icon {
   fill: {{colors.primary.default.hex}} !important;
 }
