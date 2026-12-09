@@ -520,10 +520,10 @@ panel::part(content) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
 
-#contentAreaContextMenu menuitem,
-#contentAreaContextMenu menu,
-menupopup > menuitem.menuitem-iconic,
-menupopup > menuitem:not(.menuitem-iconic) {
+#contentAreaContextMenu menuitem:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+#contentAreaContextMenu menu:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+menupopup > menuitem.menuitem-iconic:not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]),
+menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expanded="true"]):not([open="true"]):not([_focused="true"]):not([focused="true"]) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
