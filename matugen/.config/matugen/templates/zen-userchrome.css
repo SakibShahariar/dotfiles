@@ -432,3 +432,24 @@ tooltip {
 .zen-permission-popup-boost-editor-button {
   fill: {{colors.on_background.default.hex}} !important;
 }
+
+/* Site-data header action buttons use --zen-color-contrast-80
+   (white-alpha) glyphs, and their active state paints the tile
+   with the near-white --zen-sidebar-themed-icon-fill. Tint glyphs
+   primary; active tiles get the selected-row treatment. The
+   footer security button's shield likewise follows primary. */
+#zen-site-data-header toolbarbutton {
+  color: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton.active {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#zen-site-data-header toolbarbutton.active::before {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+#zen-site-data-security-info {
+  fill: {{colors.primary.default.hex}} !important;
+}
