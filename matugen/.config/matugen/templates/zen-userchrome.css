@@ -178,10 +178,19 @@ panel {
 }
 
 .urlbarView-row[selected] {
+  --zen-selected-bg: {{colors.primary.default.hex}} !important;
   background-color: {{colors.primary.default.hex}} !important;
 }
 
-.urlbarView-row[selected] * {
+#urlbar-results .urlbarView-row[selected] * {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Search-mode chip (e.g. "Google"): Zen mixes primary with its own
+   tint and forces white text. */
+#urlbar-label-box,
+#urlbar-search-mode-indicator {
+  background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
 }
 
