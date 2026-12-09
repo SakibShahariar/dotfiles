@@ -225,3 +225,57 @@ panel {
 .findbar-label {
   color: {{colors.on_surface_variant.default.hex}} !important;
 }
+
+/* Tier 2: panels, popups, and buttons. Main-menu/download/extension
+   panel rows already inherit the tier 1 toolbarbutton hover vars;
+   the --button-* family below covers panel buttons (incl. Edit
+   Bookmark), download items/buttons, and unified-extensions items,
+   which use the ghost variants (downloads.inc.css, unified-
+   extensions.css, editBookmarkPanel.css). */
+
+:root {
+  --button-background-color: {{colors.surface_container.default.hex}} !important;
+  --button-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+  --button-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
+  --button-text-color: {{colors.on_background.default.hex}} !important;
+  --button-text-color-hover: {{colors.on_background.default.hex}} !important;
+  --button-text-color-active: {{colors.on_background.default.hex}} !important;
+  --button-border-color: {{colors.surface_container_high.default.hex}} !important;
+  --button-border-color-hover: {{colors.surface_container_highest.default.hex}} !important;
+  --button-border-color-active: {{colors.surface_container_highest.default.hex}} !important;
+
+  --button-background-color-ghost: transparent !important;
+  --button-background-color-ghost-hover: {{colors.surface_container_high.default.hex}} !important;
+  --button-background-color-ghost-active: {{colors.surface_container_highest.default.hex}} !important;
+  --button-text-color-ghost-hover: {{colors.on_background.default.hex}} !important;
+  --button-text-color-ghost-active: {{colors.on_background.default.hex}} !important;
+
+  --button-background-color-primary: {{colors.primary.default.hex}} !important;
+  --button-primary-hover-bgcolor: {{colors.primary.default.hex}} !important;
+  --button-primary-active-bgcolor: {{colors.primary.default.hex}} !important;
+  --button-text-color-primary: {{colors.on_primary.default.hex}} !important;
+
+  --panel-footer-background-color: {{colors.background.default.hex}} !important;
+  --panel-footer-text-color: {{colors.on_surface_variant.default.hex}} !important;
+  --arrowpanel-border-color: {{colors.surface_container_high.default.hex}} !important;
+  --download-progress-fill-color: {{colors.primary.default.hex}} !important;
+  --input-background-color: {{colors.surface_container_high.default.hex}} !important;
+
+  /* Chrome UI scrollbars (sidebar, panels, menus). */
+  scrollbar-color: {{colors.surface_container_highest.default.hex}} {{colors.surface_container.default.hex}} !important;
+}
+
+/* Zen hardcodes the confirmation hint to --zen-colors-primary
+   (its own purple, zen-popup.css), ignoring --zen-primary-color. */
+#confirmation-hint {
+  --arrowpanel-background: {{colors.primary.default.hex}} !important;
+  --arrowpanel-color: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Tooltips use system InfoBackground/InfoText by default. */
+tooltip {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+  color: {{colors.on_background.default.hex}} !important;
+  border: 1px solid {{colors.surface_container_highest.default.hex}} !important;
+  border-radius: 8px !important;
+}
