@@ -199,11 +199,30 @@ panel {
 }
 
 /* Search-mode chip (e.g. "Google"): Zen mixes primary with its own
-   tint and forces white text. */
+   tint and forces white text. The two boxes must also be hidden
+   when inactive: Zen's floating-urlbar DOM can break Firefox's
+   direct-child hide rules, leaving an empty pink shell visible. */
 #urlbar-label-box,
 #urlbar-search-mode-indicator {
+  --urlbar-box-text-color: {{colors.on_primary.default.hex}} !important;
+  --urlbar-box-text-color-focus: {{colors.on_primary.default.hex}} !important;
+  --urlbar-box-text-color-hover: {{colors.on_primary.default.hex}} !important;
+  --urlbar-box-text-color-active: {{colors.on_primary.default.hex}} !important;
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
+}
+
+#urlbar-label-box label,
+#urlbar-search-mode-indicator-title {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+#urlbar:not([actiontype="switchtab"], [actiontype="extension"]) #urlbar-label-box {
+  display: none !important;
+}
+
+#urlbar:not([searchmode]) #urlbar-search-mode-indicator {
+  display: none !important;
 }
 
 /* Sidebar bookmarks/history trees: rows use system colours
