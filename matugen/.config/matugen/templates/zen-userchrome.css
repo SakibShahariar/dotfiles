@@ -592,6 +592,10 @@ menupopup menuitem[aria-expanded="true"] > :not(menupopup),
 menupopup menu[aria-expanded="true"] > :not(menupopup),
 menupopup menuitem[open="true"] > :not(menupopup),
 menupopup menu[open="true"] > :not(menupopup),
+menupopup menuitem[_focused="true"] > :not(menupopup),
+menupopup menu[_focused="true"] > :not(menupopup),
+menupopup menuitem[focused="true"] > :not(menupopup),
+menupopup menu[focused="true"] > :not(menupopup),
 menupopup menuitem:hover > .menu-text,
 menupopup menuitem:hover > .menu-iconic-text {
   color: {{colors.on_primary.default.hex}} !important;
@@ -604,6 +608,8 @@ menupopup menuitem:hover > .menu-iconic-text {
 menupopup menu[aria-expanded="true"]::after,
 menupopup menu[open="true"]::after,
 menupopup menu[_moz-menuactive]::after,
+menupopup menu[_focused="true"]::after,
+menupopup menu[focused="true"]::after,
 menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
   fill: {{colors.on_primary.default.hex}} !important;
   fill-opacity: 1 !important;
