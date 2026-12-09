@@ -581,7 +581,11 @@ menupopup menuitem[_moz-menuactive] > .menu-iconic-text {
 menupopup menuitem[aria-expanded="true"],
 menupopup menu[aria-expanded="true"],
 menupopup menuitem[open="true"],
-menupopup menu[open="true"] {
+menupopup menu[open="true"],
+menupopup menuitem[focused="true"],
+menupopup menu[focused="true"],
+menupopup menuitem[_focused="true"],
+menupopup menu[_focused="true"] {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
