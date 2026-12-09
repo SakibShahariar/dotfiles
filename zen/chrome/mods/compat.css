@@ -21,7 +21,7 @@
  * user sheet) and text-following fill. Toolbar icons are untouched. */
 .PanelUI-subView .subviewbutton {
   appearance: auto !important;
-  color: var(--on_surface, var(--panel-color)) !important;
+  color: color-mix(in srgb, var(--on_background) 80%, var(--primary) 10%, var(--background)) !important;
 }
 /* CMI adds its own avatar badge (initials on a fixed accent background)
  * before the profile name; Zen's current default shows no badge. Recreate

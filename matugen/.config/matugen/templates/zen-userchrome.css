@@ -486,13 +486,21 @@ tooltip {
 }
 
 /* Menupopup text does not follow --panel-text-color here (the
-   content part resolves the system MenuText instead), so set the
-   softened text colour directly on items and the content part. */
+   content part resolves the system MenuText instead), and CMI's
+   config forces #dee3e5 text / #83d2e4 icon fill on
+   menupopup > menuitem. Out-specify both: content-menu ID scope
+   plus iconic-class specificity, colour and fill. */
 menupopup::part(content),
-panel::part(content),
-menupopup menuitem,
-menupopup menu {
+panel::part(content) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
+}
+
+#contentAreaContextMenu menuitem,
+#contentAreaContextMenu menu,
+menupopup > menuitem.menuitem-iconic,
+menupopup > menuitem:not(.menuitem-iconic) {
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
+  fill: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
 }
 
 /* All menupopups (tab menu, bookmarks menu, ...): hover/keyboard
