@@ -199,6 +199,15 @@ panel {
   fill: {{colors.on_primary.default.hex}} !important;
 }
 
+/* Result-menu (···) button on selected rows: its dark disc
+   background (from --button-background-color) plus on_primary
+   dots made the glyphs invisible on the pink row. */
+#urlbar-results .urlbarView-row[selected] .urlbarView-button-result-menu {
+  background-color: transparent !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+}
+
 /* Search-mode chip (e.g. "Google"): Zen mixes primary with its own
    tint and forces white text. The two boxes must also be hidden
    when inactive: Zen's floating-urlbar DOM can break Firefox's
