@@ -187,7 +187,8 @@ panel {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-#urlbar-results .urlbarView-row[selected] * {
+#urlbar-results .urlbarView-row[selected] *,
+#urlbar-results .urlbarView-row[selected] .urlbarView-title-separator::before {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
