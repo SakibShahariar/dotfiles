@@ -567,3 +567,23 @@ menupopup menuitem[_moz-menuactive] .menu-text,
 menupopup menuitem[_moz-menuactive] .menu-iconic-text {
   color: {{colors.on_primary.default.hex}} !important;
 }
+
+/* Submenu-open parent items lose _moz-menuactive once the cursor
+   moves into the submenu, but keep the primary background (via
+   the rules above matching :hover/[open] ancestry in the sheet
+   order). Their labels must stay on_primary in that state too. */
+menupopup menuitem[aria-expanded="true"],
+menupopup menu[aria-expanded="true"] {
+  background-color: {{colors.primary.default.hex}} !important;
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+menupopup menuitem[aria-expanded="true"] *,
+menupopup menuitem:hover .menu-text,
+menupopup menuitem:hover .menu-iconic-text {
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
