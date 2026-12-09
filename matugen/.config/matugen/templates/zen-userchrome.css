@@ -450,6 +450,8 @@ tooltip {
   background-color: {{colors.primary.default.hex}} !important;
 }
 
-#zen-site-data-security-info {
+#zen-site-data-security-info,
+#zen-site-data-security-info .toolbarbutton-icon,
+#zen-site-data-security-info .toolbarbutton-badge-stack {
   fill: {{colors.primary.default.hex}} !important;
 }
