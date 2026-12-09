@@ -1,0 +1,40 @@
+/* Picture-in-Picture player look (layout only; colours live in
+   the Matugen template's PiP @-moz-document block). The player
+   buttons are already square by construction (width and height
+   both derive from 10vmax capped at 32px), so circles are safe. */
+@-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+  #close,
+  #unpip,
+  #minimize,
+  .control-button {
+    border-radius: 50% !important;
+    backdrop-filter: blur(8px) saturate(1.5) !important;
+  }
+
+  #scrubber,
+  #scrubber::-moz-range-track,
+  #scrubber::-moz-range-progress {
+    height: 6px !important;
+  }
+
+  #scrubber::-moz-range-thumb {
+    width: 12px !important;
+    height: 12px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  #audio-scrubber {
+    width: 80px !important;
+  }
+
+  #timestamp {
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  .control-item:hover::after,
+  .control-item:focus-visible::after {
+    border-radius: 8px !important;
+    padding: 0.45em 0.7em !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  }
+}
