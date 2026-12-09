@@ -6,6 +6,8 @@ caching = true
 # [darkness, lightness, saturation, less-saturation, value, closest-to-fallback]
 # prefer = ""
 
+#source_color_index = 0
+
 [templates.btop]
 input_path = '~/.config/matugen/templates/btop.theme'
 output_path = '~/.config/btop/themes/matugen.theme'
@@ -29,6 +31,10 @@ output_path = '~/.config/fish/matugen_colors.fish'
 [templates.fresh]
 input_path = "~/.config/matugen/templates/fresh.json"
 output_path = "~/.config/fresh/themes/matugen.json"
+
+[templates.firefox]
+input_path = '~/.config/matugen/templates/firefox-colors.css'
+output_path = '~/.mozilla/firefox/3ddcjyyi.default-nightly-1795106332827/chrome/colors.css'
 
 [templates.gnome-shell]
 input_path = '~/.config/matugen/templates/gnome-shell.css'
@@ -112,6 +118,10 @@ output_path = '~/.config/mpv/script-opts/uosc.conf'
 input_path = '~/.config/matugen/templates/colors.json'
 output_path = '~/.config/colors.json'
 
+[templates.opencode]
+input_path = '~/.config/matugen/templates/opencode-theme.json'
+output_path = '~/.config/opencode/themes/matugen.json'
+
 [templates.qt5ct]
 input_path = '~/.config/matugen/templates/qtct-colors.conf'
 output_path = '~/.config/qt5ct/colors/colors.conf'
@@ -135,6 +145,3 @@ output_path = '~/.zen/xm5pwzyv.test/chrome/zen-userChrome.css'
 [templates.zen-usercontent]
 input_path = './templates/zen-usercontent.css'
 output_path = '~/.zen/xm5pwzyv.test/chrome/zen-userContent.css'
-[templates.adwisp]
-input_path = '~/.config/matugen/templates/adwisp.conf'
-output_path = '~/.config/mpv/adwisp-matugen.conf'

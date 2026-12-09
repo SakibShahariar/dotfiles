@@ -305,7 +305,7 @@
 .message .message-header .default.message-expand-button:hover,
 .message .message-header .default.message-close-button:hover,
 .button.default:hover {
-  color: {{colors.on_primary.default.hex}};
+  color: {{colors.on_primary_container.default.hex}};
   background-color: {{colors.primary_container.default.hex}};
   box-shadow: none !important;
 }
@@ -327,7 +327,7 @@
 .message .message-header .default.message-expand-button:active,
 .message .message-header .default.message-close-button:active,
 .button.default:active {
-  color: {{colors.on_primary.default.hex}};
+  color: {{colors.on_primary_container.default.hex}};
   background-color: {{colors.primary_container.default.hex}};
   box-shadow: none !important;
 }

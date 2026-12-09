@@ -41,6 +41,13 @@ set -gx QT_QPA_PLATFORMTHEME_QT6 qt6ct
 # 🚀 TOOL INTEGRATION
 # ======================
 starship init fish | source
+
+# zoxide 0.9.8 reads $__fish_data_dir/functions/cd.fish, which fish 4 removed
+# (cd is now embedded in the binary). Provide the helper zoxide expects from
+# the embedded function so startup doesn't warn and --cmd=cd keeps working.
+if not functions --query __zoxide_cd_internal
+    functions cd | string replace --regex '^function cd\s' 'function __zoxide_cd_internal ' | source
+end
 zoxide init fish | source
 
 # ======================

@@ -1,6 +1,6 @@
 /* Matugen Zen Browser Theme */
 :root {
-  --zen-primary-color: {{colors.primary_container.default.hex}} !important;
+  --zen-primary-color: {{colors.primary.default.hex}} !important;
   --toolbarbutton-icon-fill: {{colors.primary.default.hex}} !important;
   --toolbar-field-color: {{colors.on_background.default.hex}} !important;
   --tab-selected-textcolor: {{colors.primary.default.hex}} !important;
@@ -95,4 +95,38 @@ menupopup,
 panel {
   --panel-text-color: {{colors.on_background.default.hex}} !important;
   --panel-background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+/* Zen's own toast: on_primary text on the primary-coloured gradient.
+   The button needs its own rule — Zen paints it with
+   --zen-color-contrast-80 (white-alpha in dark scheme), unreadable
+   on the light primary. Class selectors only (no hbox type) so the
+   rule survives Zen changing the toast element type. The Little Zen
+   intro card ("Opened in Little Zen") is a separate element on the
+   same primary background, but Zen paints it white — same fix; its
+   close button fills with currentColor (listed defensively). */
+.zen-toast,
+.zen-toast label,
+.zen-toast button,
+#zen-little-window-intro,
+#zen-little-window-intro-close {
+    color: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Link-hover status panel (bottom): surface_container background and
+   on_background text to match panels, primary border at 40% alpha.
+   Two-ID selector to outrank Zen's styled-status-panel rule; the
+   #statuspanel padding replicates its floating pill when that pref
+   (zen.theme.styled-status-panel, default off) is disabled. */
+#statuspanel {
+  padding: 6px !important;
+}
+
+#statuspanel > #statuspanel-label {
+  background-color: {{colors.surface_container.default.hex}} !important;
+  color: {{colors.on_background.default.hex}} !important;
+  border: 1px solid rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.4) !important;
+  border-radius: 16px !important;
+  padding: 4px 8px 5px !important;
+  font-weight: 600 !important;
 }

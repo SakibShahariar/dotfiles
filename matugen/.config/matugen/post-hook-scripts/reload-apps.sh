@@ -29,4 +29,25 @@ jobs+=("$!")
 kitty +kitten themes --reload-in=all Matugen &
 jobs+=("$!")
 
+# --- opencode theme: rebuild chromatic scales from current matugen roles
+#     (primary-relative hues), then SIGUSR2 the TUIs so they re-read the
+#     theme file live. Targeted at TUI processes only, never the service. ---
+(
+  python3 "$HOME/.config/matugen/post-hook-scripts/patch-opencode-theme.py" &>/dev/null
+  for pid in $(pgrep -x opencode); do
+    if ! tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null | grep -qE 'serve|mini'; then
+      kill -USR2 "$pid" 2>/dev/null || true
+    fi
+  done
+) &
+jobs+=("$!")
+
+# --- mpv / uosc: re-read script-opts/uosc.conf after Matugen rewrote it ---
+(
+  if [ -S /tmp/mpv.sock ]; then
+    printf '%s\n' '{"command":["script-message-to","uosc","reload-options"]}' | timeout 2 socat - UNIX-CONNECT:/tmp/mpv.sock >/dev/null 2>&1 || true
+  fi
+) &
+jobs+=("$!")
+
 wait "${jobs[@]}"

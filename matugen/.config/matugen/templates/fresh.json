@@ -137,13 +137,13 @@
   },
   "syntax": {
     "comment": [{{ colors.outline.default.red }}, {{ colors.outline.default.green }}, {{ colors.outline.default.blue }}],
-    "constant": [{{ colors.secondary.default.red }}, {{ colors.secondary.default.green }}, {{ colors.secondary.default.blue }}],
+    "constant": [{{ colors.tertiary_fixed.default.red }}, {{ colors.tertiary_fixed.default.green }}, {{ colors.tertiary_fixed.default.blue }}],
     "function": [{{ colors.tertiary.default.red }}, {{ colors.tertiary.default.green }}, {{ colors.tertiary.default.blue }}],
     "keyword": [{{ colors.primary.default.red }}, {{ colors.primary.default.green }}, {{ colors.primary.default.blue }}],
     "operator": [{{ colors.on_surface_variant.default.red }}, {{ colors.on_surface_variant.default.green }}, {{ colors.on_surface_variant.default.blue }}],
     "punctuation_bracket": [{{ colors.on_surface_variant.default.red }}, {{ colors.on_surface_variant.default.green }}, {{ colors.on_surface_variant.default.blue }}],
     "punctuation_delimiter": [{{ colors.outline.default.red }}, {{ colors.outline.default.green }}, {{ colors.outline.default.blue }}],
-    "string": [{{ colors.tertiary_fixed.default.red }}, {{ colors.tertiary_fixed.default.green }}, {{ colors.tertiary_fixed.default.blue }}],
+    "string": [{{ colors.secondary.default.red }}, {{ colors.secondary.default.green }}, {{ colors.secondary.default.blue }}],
     "type": [{{ colors.primary_fixed.default.red }}, {{ colors.primary_fixed.default.green }}, {{ colors.primary_fixed.default.blue }}],
     "variable": [{{ colors.on_surface.default.red }}, {{ colors.on_surface.default.green }}, {{ colors.on_surface.default.blue }}],
     "variable_builtin": [{{ colors.secondary_fixed.default.red }}, {{ colors.secondary_fixed.default.green }}, {{ colors.secondary_fixed.default.blue }}]

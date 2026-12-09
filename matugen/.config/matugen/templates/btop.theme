@@ -28,7 +28,7 @@ theme[selected_bg]="{{colors.primary.default.hex}}"
 theme[selected_fg]="{{colors.on_primary.default.hex}}"
 
 # Color of inactive/disabled text
-theme[inactive_fg]="{{colors.on_surface_variant.default.hex}}"
+theme[inactive_fg]="{{colors.outline.default.hex}}"
 
 # Misc colors for processes box including mini cpu graphs, details memory graph and details status text
 theme[proc_misc]="{{colors.tertiary.default.hex}}"
@@ -46,11 +46,11 @@ theme[net_box]="{{colors.outline.default.hex}}"
 theme[proc_box]="{{colors.outline.default.hex}}"
 
 # Box divider line and small boxes line color
-theme[div_line]="{{colors.outline_variant.default.hex}}"
+theme[div_line]="{{colors.outline.default.hex}}"
 
 # Temperature graph colors
 theme[temp_start]="{{colors.secondary.default.hex}}"
-theme[temp_mid]="{{colors.primary.default.hex}}"
+theme[temp_mid]="{{colors.tertiary.default.hex}}"
 theme[temp_end]="{{colors.error.default.hex}}"
 
 # CPU graph colors
@@ -84,6 +84,6 @@ theme[download_mid]="{{colors.primary.default.hex}}"
 theme[download_end]="{{colors.tertiary.default.hex}}"
 
 # Upload graph colors
-theme[upload_start]="{{colors.secondary.default.hex}}"
+theme[upload_start]="{{colors.tertiary.default.hex}}"
 theme[upload_mid]="{{colors.primary.default.hex}}"
-theme[upload_end]="{{colors.tertiary.default.hex}}"
+theme[upload_end]="{{colors.secondary.default.hex}}"

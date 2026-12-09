@@ -14,11 +14,11 @@ textMuted={{colors.outline.default.hex}}
 # General Colors
 logo={{colors.primary.default.hex}}
 header={{colors.primary.default.hex}}
-footer={{colors.surface_container.default.hex}}
+footer={{colors.outline.default.hex}}
 help={{colors.on_surface.default.hex}}
 link={{colors.primary.default.hex}}
 nowplaying={{colors.primary.default.hex}}
-playbackstatus={{colors.surface_variant.default.hex}}
+playbackstatus={{colors.tertiary.default.hex}}
 
 # Playlist View
 playlist.rownum={{colors.outline.default.hex}}

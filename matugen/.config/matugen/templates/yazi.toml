@@ -64,11 +64,11 @@ sep_left  = { open = "", close = "" }
 sep_right = { open = "", close = "" }
 
 # Permissions
-perm_type  = { fg = "{{colors.secondary.default.hex | auto_lightness: 30.0}}" }
-perm_write = { fg = "{{colors.tertiary.default.hex | auto_lightness: 30.0}}" }
-perm_read  = { fg = "{{colors.error.default.hex | auto_lightness: 30.0}}" }
-perm_exec  = { fg = "{{colors.tertiary_fixed.default.hex | auto_lightness: 30.0}}" }
-perm_sep   = { fg = "{{colors.primary_fixed.default.hex | auto_lightness: 30.0}}" }
+perm_type  = { fg = "{{colors.secondary.default.hex | lighten: -20.0}}" }
+perm_write = { fg = "{{colors.tertiary.default.hex | lighten: -20.0}}" }
+perm_read  = { fg = "{{colors.error.default.hex | lighten: -20.0}}" }
+perm_exec  = { fg = "{{colors.tertiary_fixed.default.hex | lighten: -20.0}}" }
+perm_sep   = { fg = "{{colors.primary_fixed.default.hex | lighten: -20.0}}" }
 
 # Progress
 progress_label  = { bold = true }
@@ -147,16 +147,16 @@ footer = { fg = "{{colors.on_secondary.default.hex}}", bg = "{{colors.secondary.
 
 rules = [
     # Images
-    { mime = "image/*", fg = "#94e2d5" },
+    { mime = "image/*", fg = "{{colors.tertiary.default.hex}}" },
 
     # Media
-    { mime = "{audio,video}/*", fg = "#f9e2af" },
+    { mime = "{audio,video}/*", fg = "{{colors.secondary.default.hex}}" },
 
     # Archives
-    { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#f5c2e7" },
+    { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "{{colors.on_error_container.default.hex}}" },
 
     # Documents
-    { mime = "application/{pdf,doc,rtf}", fg = "#a6e3a1" },
+    { mime = "application/{pdf,doc,rtf}", fg = "{{colors.primary_fixed.default.hex}}" },
 
     # Special files
     { url = "*", is = "orphan", bg = "{{colors.error_container.default.hex}}" },

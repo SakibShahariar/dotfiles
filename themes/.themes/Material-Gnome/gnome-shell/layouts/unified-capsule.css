@@ -1,12 +1,12 @@
 /* GNOME — Unified Capsule Slim */
 #panel {
-  background-color: rgba(27, 33, 31, 0.85);
-  border: 2px solid rgba(131, 213, 198, 0.3);
+  background-color: rgba(43, 28, 26, 0.85);
+  border: 2px solid rgba(255, 180, 172, 0.3);
   border-radius: 50px;
   width: calc(100% - 20px);
   height: 28px;
   transition: background-color 250ms ease-in-out;
-  color: #dde4e1;
+  color: #f9dcd9;
   font-weight: bold;
   font-feature-settings: 'tnum';
   font-size: 9pt;
@@ -26,7 +26,7 @@
   -natural-hpadding: 8px;
   -minimum-hpadding: 8px;
   font-weight: bold;
-  color: #83d5c6;
+  color: #ffb4ac;
   background-color: transparent;
   transition: all 150ms ease-in-out;
   border-radius: 50px;
@@ -47,8 +47,8 @@
 }
 
 #panel .panel-button:hover {
-  background-color: rgba(131, 213, 198, 0.15);
-  color: #83d5c6;
+  background-color: rgba(255, 180, 172, 0.15);
+  color: #ffb4ac;
   border: none;
 }
 
@@ -62,8 +62,8 @@
 #panel .panel-button:focus:hover,
 #panel .panel-button:checked,
 #panel .panel-button:checked:hover {
-  color: #003730;
-  background-color: #83d5c6;
+  color: #690007;
+  background-color: #ffb4ac;
   border: none !important;
 }
 
@@ -71,8 +71,8 @@
 .panel-button.clock-display:overview .clock,
 .panel-button.clock-display:focus .clock,
 .panel-button.clock-display:checked .clock {
-  color: #003730 !important;
-  background-color: #83d5c6 !important;
+  color: #690007 !important;
+  background-color: #ffb4ac !important;
   border: none !important;
 }
 
@@ -81,7 +81,7 @@
 .unlock-screen #panel .panel-button,
 .login-screen #panel .panel-button,
 .lock-screen #panel .panel-button {
-  color: #83d5c6;
+  color: #ffb4ac;
   background-color: transparent;
   border-radius: 50px;
   margin: 0 2px;
@@ -96,8 +96,8 @@
 .lock-screen #panel .panel-button:focus,
 .lock-screen #panel .panel-button:hover,
 .lock-screen #panel .panel-button:active {
-  color: #003730;
-  background-color: #83d5c6;
+  color: #690007;
+  background-color: #ffb4ac;
 }
 
 /* ── ICONS ─────────────────────────────── */
@@ -132,7 +132,7 @@
   border-radius: 9999px;
   min-width: 6px;
   min-height: 6px;
-  background-color: #83d5c6;
+  background-color: #ffb4ac;
 }
 
 /* ── OVERVIEW / LOCK PANEL STATES ──────── */
@@ -154,15 +154,15 @@
 #panel.login-screen StIcon,
 #panel.lock-screen StLabel,
 #panel.lock-screen StIcon {
-  color: #83d5c6;
+  color: #ffb4ac;
 }
 
 #panel:overview .panel-button:hover,
 #panel.unlock-screen .panel-button:hover,
 #panel.login-screen .panel-button:hover,
 #panel.lock-screen .panel-button:hover {
-  color: #83d5c6;
-  background-color: rgba(131, 213, 198, 0.08);
+  color: #ffb4ac;
+  background-color: rgba(255, 180, 172, 0.08);
 }
 
 #panel:overview .panel-button:hover.clock-display,
@@ -170,15 +170,15 @@
 #panel.login-screen .panel-button:hover.clock-display,
 #panel.lock-screen .panel-button:hover.clock-display {
   box-shadow: none;
-  color: #83d5c6;
+  color: #ffb4ac;
 }
 
 #panel:overview .panel-button:hover.clock-display .clock,
 #panel.unlock-screen .panel-button:hover.clock-display .clock,
 #panel.login-screen .panel-button:hover.clock-display .clock,
 #panel.lock-screen .panel-button:hover.clock-display .clock {
-  color: #83d5c6;
-  background-color: rgba(131, 213, 198, 0.08);
+  color: #ffb4ac;
+  background-color: rgba(255, 180, 172, 0.08);
 }
 
 #panel:overview .panel-button:active,
@@ -197,8 +197,8 @@
 #panel.lock-screen .panel-button:overview,
 #panel.lock-screen .panel-button:focus,
 #panel.lock-screen .panel-button:checked {
-  color: #003730;
-  background-color: rgba(131, 213, 198, 0.2);
+  color: #690007;
+  background-color: rgba(255, 180, 172, 0.2);
 }
 
 #panel:overview .panel-button:active.clock-display,
@@ -218,7 +218,7 @@
 #panel.lock-screen .panel-button:focus.clock-display,
 #panel.lock-screen .panel-button:checked.clock-display {
   box-shadow: none;
-  color: #003730;
+  color: #690007;
 }
 
 #panel:overview .panel-button:active.clock-display .clock,
@@ -237,15 +237,15 @@
 #panel.lock-screen .panel-button:overview.clock-display .clock,
 #panel.lock-screen .panel-button:focus.clock-display .clock,
 #panel.lock-screen .panel-button:checked.clock-display .clock {
-  background-color: #83d5c6;
-  color: #003730;
+  background-color: #ffb4ac;
+  color: #690007;
 }
 
 #panel:overview .panel-button#panelActivities .workspace-dot,
 #panel.unlock-screen .panel-button#panelActivities .workspace-dot,
 #panel.login-screen .panel-button#panelActivities .workspace-dot,
 #panel.lock-screen .panel-button#panelActivities .workspace-dot {
-  background-color: #83d5c6;
+  background-color: #ffb4ac;
 }
 
 #panel:overview .panel-corner,
