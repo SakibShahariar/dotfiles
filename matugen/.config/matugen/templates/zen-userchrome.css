@@ -520,4 +520,5 @@ menupopup menuitem[_moz-menuactive]:not([disabled]),
 menupopup menu[_moz-menuactive]:not([disabled]) {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
 }
