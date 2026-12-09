@@ -1,0 +1,197 @@
+/* Single radius shared by the bar and the open popup. The border is
+   painted on .urlbar-background, but #urlbar[open] clips descendants
+   with overflow:hidden — when the two radii differ (was 12px vs 15px),
+   the container's clip arc slices the border's corner arcs flat. */
+:root {
+  --urlbar-popup-radius: 15px;
+}
+
+#urlbar:not([focused="true"]):not([open="true"]) .urlbar-background {
+  opacity: 1 !important;
+}
+
+.urlbar-background {
+  background: color-mix(in srgb, var(--background) 65%, transparent) !important;
+  backdrop-filter: blur(25px) saturate(150%) !important;
+  border: 1px solid var(--outline_variant) !important;
+  border-radius: var(--urlbar-popup-radius) !important;
+  color: var(--primary) !important;
+}
+
+#urlbar-input {
+    color: var(--primary) !important;
+    font-weight: 500 !important;
+}
+
+.urlbar-input::selection {
+  color: var(--on_primary) !important;
+  background-color: var(--primary) !important;
+}
+
+#urlbar .urlbar-icon,
+#urlbar .urlbar-icon-wrapper,
+#urlbar-input-container button,
+#urlbar-input-container image,
+#urlbar-input-container .sharing-icon,
+#identity-box,
+#identity-permission-box,
+.urlbar-history-dropmarker,
+#urlbar-search-mode-indicator {
+    fill: var(--primary) !important;
+    color: var(--primary) !important;
+    --identity-box-chrome-color: var(--primary) !important;
+}
+
+/* Real frost: blur + dim the page behind the popup while it's open (no zoom) */
+.browserStack {
+  transition: all 0.3s cubic-bezier(0.175, 0.385, 0.12, 1) !important;
+}
+
+#browser:has(#urlbar[open]) .browserStack {
+  filter: brightness(70%) blur(16px) saturate(140%) !important;
+}
+
+/* Rounded open popup */
+#urlbar[open] {
+  border-radius: var(--urlbar-popup-radius) !important;
+  overflow: hidden !important;
+  box-shadow: 0 20px 40px color-mix(in srgb, var(--background) 40%, transparent) !important;
+  animation: urlbar-fade-in 0.2s ease-in !important;
+}
+
+/* Zen lets .urlbar-background overhang #urlbar while the popover is
+   open (--urlbar-background-overhang-open: 8px on Nova, 0 otherwise).
+   Grow only the top corners by that overhang so they stay concentric
+   with the input instead of flattening; bottom corners keep the
+   popup radius, matching the results view (Zen's own formula). */
+#urlbar[popover-open]:where([open], :not([in-page])) .urlbar-background {
+  border-start-start-radius: calc(var(--urlbar-popup-radius) + var(--urlbar-background-overhang-open, 0px)) !important;
+  border-start-end-radius: calc(var(--urlbar-popup-radius) + var(--urlbar-background-overhang-open, 0px)) !important;
+  border-end-start-radius: var(--urlbar-popup-radius) !important;
+  border-end-end-radius: var(--urlbar-popup-radius) !important;
+}
+
+@keyframes urlbar-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Nebula-inspired touches (Material-You tint) ---------- */
+
+/* Pill hover state */
+#urlbar:hover:not([open]):not([focused="true"]) .urlbar-background {
+  background-color: color-mix(in srgb, var(--primary) 12%, var(--background) 78%) !important;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 35%, transparent) !important;
+}
+
+/* Rounded result rows */
+.urlbarView-row {
+  border-radius: 12px !important;
+}
+
+/* Selected row colour is owned by the Matugen theme
+   (zen-userChrome.css: solid primary via --urlbarview-background-
+   color-selected). No tint rule here — a 20% mix on the outer row
+   showed through the nova inner row's gutter as a mauve halo. */
+
+.urlbarView-favicon {
+  border-radius: 5px !important;
+}
+
+/* Dimmed URL text */
+.urlbarView-url {
+  color: color-mix(in srgb, var(--primary) 55%, var(--background)) !important;
+}
+
+/* Staggered fade-in for result rows */
+@keyframes url-links-appear {
+  0% {
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#urlbar-results .urlbarView-row {
+  opacity: 0;
+  animation: url-links-appear 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+#urlbar-results .urlbarView-row:nth-child(1) {
+  animation-delay: 0s;
+}
+
+#urlbar-results .urlbarView-row:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+#urlbar-results .urlbarView-row:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+#urlbar-results .urlbarView-row:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+#urlbar-results .urlbarView-row:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+/* Row hover glow (primary-tinted, softened) */
+#urlbar[open] #urlbar-results > * {
+  position: relative;
+  overflow: hidden;
+}
+
+#urlbar[open] #urlbar-results > *::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--primary) 6%, transparent),
+    color-mix(in srgb, var(--primary) 18%, transparent),
+    color-mix(in srgb, var(--primary) 30%, transparent),
+    color-mix(in srgb, var(--primary) 12%, transparent),
+    color-mix(in srgb, var(--primary) 6%, transparent)
+  );
+  background-size: 300% 100%;
+  background-repeat: repeat-x;
+  animation: urlbar-gradient 8s linear infinite;
+  opacity: 0;
+  filter: blur(20px);
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#urlbar[open] #urlbar-results > *:hover::before {
+  opacity: 0.5;
+}
+
+@keyframes urlbar-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: -300% 50%;
+  }
+}
+
+/* Identity badge cleanup */
+#identity-icon-box {
+  background: none !important;
+}

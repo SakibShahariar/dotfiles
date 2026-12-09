@@ -1,0 +1,155 @@
+/* ============ Pill tabs (Nebula tab-styles, Material-You tint) ============ */
+
+.tabbrowser-tab .tab-background {
+  border-radius: 12px !important;
+  position: relative !important;
+  box-shadow: 0 0 3px transparent !important;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease !important;
+}
+
+/* Hover state */
+.tabbrowser-tab:hover .tab-background {
+  background-color: color-mix(in srgb, var(--primary) 12%, var(--background) 78%) !important;
+  box-shadow: 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent) !important;
+}
+
+/* Selected state */
+.tabbrowser-tab[selected="true"] .tab-background,
+.tabbrowser-tab[visuallyselected="true"] .tab-background {
+  background-color: color-mix(
+    in srgb,
+    var(--primary) 22%,
+    var(--background) 65%
+  ) !important;
+  box-shadow: 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent) !important;
+  outline: 1px solid color-mix(in srgb, var(--primary) 45%, transparent) !important;
+}
+
+/* ============ Tab hover gradient glow ============ */
+
+.tabbrowser-tab {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+.tabbrowser-tab::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    color-mix(in srgb, var(--primary) 25%, transparent),
+    color-mix(in srgb, var(--primary) 40%, transparent),
+    color-mix(in srgb, var(--primary) 20%, transparent),
+    color-mix(in srgb, var(--primary) 8%, transparent)
+  );
+  background-size: 200% 200%;
+  border-radius: 10px;
+  clip-path: inset(0 round 10px);
+  animation: tab-hover-gradient 3.5s linear infinite paused;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+.tabbrowser-tab:hover::before {
+  animation-play-state: running;
+  opacity: 0.5;
+}
+
+.tabbrowser-tab:active::before {
+  transform: scale(0.95);
+}
+
+@keyframes tab-hover-gradient {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+/* ============ Active tab glow ============ */
+
+.tabbrowser-tab[selected="true"]:not([multiselected="true"]) .tab-background::after,
+.tabbrowser-tab[visuallyselected="true"]:not([multiselected="true"]) .tab-background::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160%;
+  height: 120%;
+  background: radial-gradient(
+    ellipse at bottom center,
+    color-mix(in srgb, var(--primary) 35%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ============ Container tabs (color indicator + gradient) ============ */
+
+#userContext-icons {
+  width: 5px !important;
+  height: 14px !important;
+  border-radius: 3px !important;
+  margin: 0 6px 0 2px !important;
+  opacity: 0.8 !important;
+  background-color: var(--identity-tab-color) !important;
+}
+
+.tab-context-line {
+  display: none !important;
+}
+
+.tabbrowser-tab[usercontextid] .tab-background::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 25% !important;
+  --gradient-color: var(--identity-tab-color, #00f8);
+  background: linear-gradient(
+    90deg,
+    var(--gradient-color) 0%,
+    transparent 40%
+  ) !important;
+  filter: blur(10px) contrast(1.2) brightness(1.3) !important;
+  opacity: 1 !important;
+  transition:
+    opacity 0.3s ease,
+    width 0.3s ease !important;
+  pointer-events: none;
+}
+
+.tabbrowser-tab[usercontextid]:not([selected], [visuallyselected])
+  .tab-background::before {
+  width: 50% !important;
+  opacity: 0.5 !important;
+}
+
+/* ============ Fade-in close button ============ */
+
+.tabbrowser-tab .tab-close-button {
+  border-radius: 10px !important;
+  opacity: 0 !important;
+  transition: opacity 0.25s ease-out !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-close-button,
+.tabbrowser-tab[visuallyselected="true"] .tab-close-button,
+.tabbrowser-tab:hover .tab-close-button {
+  opacity: 0.5 !important;
+}
+
+.tabbrowser-tab .tab-close-button:hover {
+  background-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+  opacity: 1 !important;
+}

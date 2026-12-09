@@ -1,0 +1,157 @@
+@import url("/home/sakib/.config/matugen/matugen-colors.css");
+
+findbar {
+    position: fixed !important;
+    top: 16px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 99 !important;
+    display: flex !important;
+    align-items: center !important;
+    width: auto !important;
+    min-width: 560px !important;
+    max-width: min(92vw, 820px) !important;
+    padding: 6px 10px !important;
+    border-radius: 12px !important;
+    border: none !important;
+    background: color-mix(in srgb, var(--surface_container) 88%, transparent) !important;
+    backdrop-filter: blur(20px) saturate(130%) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 
+                0 0 16px color-mix(in srgb, var(--primary) 12%, transparent) !important;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.findbar-container {
+    display: flex !important;
+    align-items: center !important;
+    height: max-content !important;
+    width: 100% !important;
+    margin: 0 !important;
+    gap: 4px !important;
+}
+
+.findbar-textbox {
+    width: 260px !important;
+    flex-shrink: 0 !important;
+    border-radius: 8px !important;
+    padding: 6px 12px !important;
+    border: none !important;
+    outline: none !important;
+    background: var(--surface_container_lowest) !important;
+    color: var(--on_surface) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    transition: all 0.15s ease-in-out !important;
+
+    & .textbox-input-box,
+    & .input-container,
+    & input {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+    }
+}
+
+.findbar-textbox::-moz-focus-inner,
+.findbar-textbox::-moz-focus-outer {
+    border: none !important;
+    outline: none !important;
+}
+
+.findbar-textbox:-moz-ui-invalid,
+.findbar-textbox[status="notfound"] {
+    box-shadow: none !important;
+    outline: none !important;
+    background-image: none !important;
+}
+
+.findbar-textbox::placeholder {
+    color: var(--on_surface_variant) !important;
+    opacity: 0.7 !important;
+}
+
+.findbar-textbox:is(:focus, [focused="true"]) {
+    outline: none !important;
+    border: none !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent) !important;
+    background: var(--surface_container_low) !important;
+}
+
+.found-matches {
+    margin: 0 4px 0 8px !important;
+    padding: 4px 10px !important;
+    min-width: max-content !important;
+    border-radius: 6px !important;
+    border: none !important;
+    background: var(--primary_container) !important;
+    color: var(--on_primary_container) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+}
+
+.findbar-find-previous,
+.findbar-find-next,
+.findbar-closebutton {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--on_surface) !important;
+    fill: var(--on_surface) !important;
+    cursor: pointer !important;
+    transition: background 0.15s ease-in-out, color 0.15s ease, transform 0.08s ease !important;
+
+    .toolbarbutton-icon {
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 15px !important;
+        height: 15px !important;
+    }
+}
+
+.findbar-find-previous {
+    margin-left: 8px !important; 
+}
+
+.findbar-closebutton {
+    margin-left: 6px !important;
+}
+
+.findbar-find-previous:hover,
+.findbar-find-next:hover,
+.findbar-closebutton:hover {
+    background: color-mix(in srgb, var(--primary) 20%, var(--surface_container_high)) !important;
+    color: var(--primary) !important;
+    fill: var(--primary) !important;
+}
+
+.findbar-find-previous:active,
+.findbar-find-next:active,
+.findbar-closebutton:active {
+    transform: scale(0.92) !important;
+    background: var(--primary_container) !important;
+    color: var(--on_primary_container) !important;
+    fill: var(--on_primary_container) !important;
+}
+
+.findbar-highlight,
+.findbar-case-sensitive,
+.findbar-match-diacritics,
+.findbar-entire-word,
+.findbar-find-status {
+    display: none !important;
+}

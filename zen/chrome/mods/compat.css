@@ -1,0 +1,99 @@
+/* Compat shims for third-party components on current Zen: Context
+ * Menu Icons (CMI) below, then Sine toasts at the end of this file.
+ * CMI expects these custom properties, but current Zen no longer defines
+ * them, so declarations using them are invalid at computed-value time:
+ *  - --arrowpanel-icon-color (CMI preferences.css icon fills)
+ *  - --zen-extensions-margin-right (CMI global.css extension icon margin)
+ * Defining them here (userChrome sheet) supplies CMI's var() uses without
+ * patching the third-party mod files. */
+:root {
+  --arrowpanel-icon-color: currentColor;
+  --zen-extensions-margin-right: 8px;
+  /* Legacy shorthand CMI FluentUI uses; Zen now only defines the
+   * -block/-inline longhands (CMI's global.css overrides both). */
+  --arrowpanel-menuitem-padding: var(--arrowpanel-menuitem-padding-block) var(--arrowpanel-menuitem-padding-inline);
+}
+
+/* CMI restyles app-menu (.subviewbutton) icons with its own glyphs and
+ * paints them with Zen's fixed accent colour instead of the panel text
+ * colour. Restore Zen's default app-menu icons: builtin glyphs (explicit
+ * zen-icons URLs, since revert cannot surface author-normal styles from a
+ * user sheet) and text-following fill. Toolbar icons are untouched. */
+.PanelUI-subView .subviewbutton {
+  appearance: auto !important;
+  color: var(--on_surface, var(--panel-color)) !important;
+}
+/* CMI adds its own avatar badge (initials on a fixed accent background)
+ * before the profile name; Zen's current default shows no badge. Recreate
+ * the initials badge as styled text so its colours follow the theme
+ * (circle = on_surface, letter = panel background) instead of the fixed
+ * baked-in accent of Zen's generated avatar image. Letter is this
+ * profile's initial. */
+#appMenu-mainView #appMenu-fxa-label2::before {
+  content: "S" !important;
+  display: inline-block !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin-inline-end: 8px !important;
+  background: var(--on_surface, var(--panel-color)) !important;
+  color: var(--arrowpanel-background, #1c1c1c) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  text-align: center !important;
+  border-radius: 99px;
+}
+#fxa-manage-account-button {
+  background-image: none !important;
+}
+.subviewbutton > .toolbarbutton-icon {
+  fill: currentColor !important;
+}
+#PanelUI-historyMore.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/manage.svg") !important; }
+#appMenu-bookmarks-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/bookmark-star-on-tray.svg") !important; }
+#appMenu-downloads-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/downloads.svg") !important; }
+#appMenu-extensions-themes-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/extension.svg") !important; }
+#appMenu-find-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/search-page.svg") !important; }
+#appMenu-help-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/help.svg") !important; }
+#appMenu-history-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/history.svg") !important; }
+#appMenu-library-bookmarks-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/bookmark-star-on-tray.svg") !important; }
+#appMenu-library-downloads-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/downloads.svg") !important; }
+#appMenu-library-history-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/history.svg") !important; }
+#appMenu-more-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/menu.svg") !important; }
+#appMenu-new-private-window-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/private-window.svg") !important; }
+#appMenu-new-tab-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/new-tab-image.svg") !important; }
+#appMenu-new-window-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/window.svg") !important; }
+#appMenu-new-zen-little-window-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/window.svg") !important; }
+#appMenu-new-zen-unsynced-window-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/window.svg") !important; }
+#appMenu-passwords-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/passwords.svg") !important; }
+#appMenu-print-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/print.svg") !important; }
+#appMenu-quit-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/close.svg") !important; }
+#appMenu-report-broken-site-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/security-broken.svg") !important; }
+#appMenu-save-file-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/save.svg") !important; }
+#appMenu-settings-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/settings.svg") !important; }
+#appMenu-translate-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/translations.svg") !important; }
+#appMenu-unified-extensions-button.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/extension.svg") !important; }
+#appMenu-zoomEnlarge-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/plus.svg") !important; }
+#appMenu-zoomReduce-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/zoom-out.svg") !important; }
+#appMenuClearRecentHistory.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/edit-delete.svg") !important; }
+#appMenuRecentlyClosedTabs.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/container-tab.svg") !important; }
+#appMenuRecentlyClosedWindows.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/window.svg") !important; }
+#appMenuSearchHistory.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/search-glass.svg") !important; }
+#panelMenuBookmarkThisPage.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/bookmark-hollow.svg") !important; }
+#panelMenu_searchBookmarks.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/search-glass.svg") !important; }
+#panelMenu_showAllBookmarks.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/manage.svg") !important; }
+#panelMenu_viewBookmarksToolbar.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/open.svg") !important; }
+#appMenu-fullscreen-button2.subviewbutton { list-style-image: url("chrome://browser/skin/zen-icons/fullscreen.svg") !important; }
+#appMenu-fullscreen-button2.subviewbutton[checked] { list-style-image: url("chrome://browser/skin/zen-icons/fullscreen-exit.svg") !important; }
+
+/* Sine toasts (chrome/JS/styles/main.css) pair light --toolbar-color
+ * text with the light --zen-primary-color background — unreadable
+ * (near-white on light cyan). Override to on_primary, the same
+ * pairing Zen's own toast uses, without patching Sine's files.
+ * The button sets its own color in Sine's sheet, so it needs the
+ * explicit rule; the description span inherits from .sineToast.
+ * --on_primary comes from matugen-colors.css (see find-bar.css). */
+.sineToast,
+.sineToast button {
+  color: var(--on_primary, #00363f) !important;
+}
