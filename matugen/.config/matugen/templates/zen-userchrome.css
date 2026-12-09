@@ -44,10 +44,6 @@
   background-color: {{colors.primary.default.hex}} !important;
 }
 
-.urlbarView-url {
-  color: {{colors.on_surface_variant.default.hex}} !important;
-}
-
 toolbar .toolbarbutton-1 {
   &:not([disabled]) {
     &:is([open], [checked])
@@ -130,4 +126,102 @@ panel {
   corner-shape: superellipse(1.7) !important;
   padding: 4px 8px 5px !important;
   font-weight: 600 !important;
+}
+
+/* Tier 1 variable map: set Zen/Firefox's own theme variables (from
+   zen-theme.css, zen-omnibox.css, tab.tokens.css) instead of
+   overriding component rules. Selector rules below only where Zen
+   hardcodes a colour with no variable (dropdown row hover/selected
+   text, sidebar tree rows, find bar surfaces). */
+
+:root {
+  /* Address bar, search box, and all text fields */
+  --toolbar-field-background-color: {{colors.surface_container.default.hex}} !important;
+  --toolbar-field-focus-background-color: {{colors.surface_container_high.default.hex}} !important;
+  --toolbar-field-border-color-focus: {{colors.primary.default.hex}} !important;
+  --toolbar-field-text-color-focus: {{colors.on_background.default.hex}} !important;
+  --urlbar-box-hover-bgcolor: {{colors.surface_container_high.default.hex}} !important;
+  --urlbar-box-active-bgcolor: {{colors.surface_container_highest.default.hex}} !important;
+  --zen-urlbar-background: {{colors.surface_container.default.hex}} !important;
+  --zen-urlbar-view-url-color: {{colors.on_surface_variant.default.hex}} !important;
+  --zen-urlbar-floating-outline-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.35) !important;
+  --zen-toolbar-element-bg: {{colors.surface_container.default.hex}} !important;
+  --zen-toolbar-element-bg-hover: {{colors.surface_container_high.default.hex}} !important;
+  --zen-accent-button-background: {{colors.primary.default.hex}} !important;
+
+  /* Shared hover/active surfaces: tabs, urlbar rows, sidebar
+     switcher, find bar buttons all derive from these. */
+  --toolbarbutton-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+  --toolbarbutton-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
+  --urlbarview-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+
+  /* Tabs */
+  --tab-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+  --tab-background-color-selected: {{colors.surface_container.default.hex}} !important;
+  --tab-text-color: {{colors.on_surface_variant.default.hex}} !important;
+  --tab-text-color-hover: {{colors.on_background.default.hex}} !important;
+  --tab-text-color-selected: {{colors.primary.default.hex}} !important;
+
+  /* Sidebar */
+  --sidebar-background-color: {{colors.surface_container.default.hex}} !important;
+  --sidebar-border-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+/* Address dropdown rows: Zen hardcodes the hover tint and forces
+   white text on the selected row (unreadable on a light primary). */
+.urlbarView-row {
+  color: {{colors.on_background.default.hex}} !important;
+}
+
+.urlbarView-row:hover {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.urlbarView-row[selected] {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+.urlbarView-row[selected] * {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Sidebar bookmarks/history trees: rows use system colours
+   (-moz-cellhighlight/SelectedItem) by default. */
+.sidebar-placesTree treechildren::-moz-tree-row(hover) {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.sidebar-placesTree treechildren::-moz-tree-row(selected),
+.sidebar-placesTree treechildren::-moz-tree-row(selected, focus) {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+.sidebar-placesTree treechildren::-moz-tree-cell-text(selected),
+.sidebar-placesTree treechildren::-moz-tree-cell-text(selected, focus) {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Find bar */
+#findbar {
+  background-color: {{colors.surface_container.default.hex}} !important;
+  color: {{colors.on_background.default.hex}} !important;
+  border-top-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.findbar-textbox {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+  color: {{colors.on_background.default.hex}} !important;
+  border-color: {{colors.surface_container_highest.default.hex}} !important;
+}
+
+.findbar-textbox:focus {
+  border-color: {{colors.primary.default.hex}} !important;
+}
+
+.findbar-textbox[status="notfound"] {
+  background-color: rgba({{colors.error.default.red}}, {{colors.error.default.green}}, {{colors.error.default.blue}}, 0.3) !important;
+}
+
+.findbar-label {
+  color: {{colors.on_surface_variant.default.hex}} !important;
 }
