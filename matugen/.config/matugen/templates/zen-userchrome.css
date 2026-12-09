@@ -279,3 +279,55 @@ tooltip {
   border: 1px solid {{colors.surface_container_highest.default.hex}} !important;
   border-radius: 8px !important;
 }
+
+/* Tier 3: Zen-specific surfaces. Folder/split-view-active-tab/media
+   colours already derive from --zen-primary-color and the tier 1
+   toolbar-element vars; the vars below are the ones Zen hardcodes
+   to greys (zen-theme.css glance/compact/split/welcome sections).
+   PiP is a separate chrome window userChrome cannot reach. */
+
+:root {
+  /* Compact mode floating toolbar */
+  --zen-compact-mode-toolbar-background: {{colors.background.default.hex}} !important;
+  --zen-compact-mode-toolbar-acrylic-background: rgba({{colors.background.default.red}}, {{colors.background.default.green}}, {{colors.background.default.blue}}, 0.8) !important;
+  --zen-compact-mode-toolbar-outline-color: {{colors.surface_container_highest.default.hex}} !important;
+
+  /* Glance (close-confirm stays semantic red in Zen, left alone) */
+  --zen-glance-button-background-base: {{colors.surface_container_high.default.hex}} !important;
+  --zen-glance-button-hover-background: {{colors.surface_container_highest.default.hex}} !important;
+  --zen-glance-browser-background: {{colors.background.default.hex}} !important;
+
+  /* Split view drag preview + tab separator */
+  --zen-split-view-fake-browser-background: {{colors.surface_container.default.hex}} !important;
+  --zen-split-view-tab-separator-background: {{colors.surface_container_high.default.hex}} !important;
+
+  /* Media controls progress track */
+  --zen-media-progress-bar-background: {{colors.surface_container_highest.default.hex}} !important;
+
+  /* Welcome/onboarding pages */
+  --zen-welcome-pages-text-color: {{colors.on_background.default.hex}} !important;
+  --zen-welcome-start-button-background: {{colors.primary.default.hex}} !important;
+  --zen-welcome-mock-browser-background: {{colors.surface_container.default.hex}} !important;
+}
+
+/* Welcome vars are defined on #zen-welcome itself, so they must be
+   overridden there rather than inherited from :root. */
+#zen-welcome {
+  --zen-welcome-sidebar-bg: {{colors.surface_container.default.hex}} !important;
+  --zen-welcome-content-bg: {{colors.background.default.hex}} !important;
+  --zen-welcome-surface-bg: {{colors.surface_container.default.hex}} !important;
+  --zen-welcome-tile-bg: {{colors.surface_container_high.default.hex}} !important;
+  --zen-welcome-border: {{colors.surface_container_highest.default.hex}} !important;
+  --zen-welcome-text-secondary: {{colors.on_surface_variant.default.hex}} !important;
+  --zen-welcome-accent: {{colors.primary.default.hex}} !important;
+}
+
+#zen-welcome-start-button {
+  color: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Folder popup labels are hardcoded light-dark(black, white). */
+.folders-tabs-list-item-label,
+.tab-list-item-secondary-label {
+  color: {{colors.on_background.default.hex}} !important;
+}
