@@ -414,3 +414,21 @@ tooltip {
     color: {{colors.on_background.default.hex}} !important;
   }
 }
+
+/* Site-data popup permission/boost rows: Zen paints the icon
+   circles with --zen-sidebar-themed-icon-fill (near-white in dark
+   mode). That variable also fills workspace icons, which must
+   stay light, so override only these circles + glyph fill. */
+.permission-popup-permission-icon::before,
+.permission-popup-boost-icon::before {
+  background-color: {{colors.surface_container_high.default.hex}} !important;
+}
+
+.permission-popup-permission-icon,
+.permission-popup-boost-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+.zen-permission-popup-boost-editor-button {
+  fill: {{colors.on_background.default.hex}} !important;
+}
