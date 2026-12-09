@@ -598,3 +598,13 @@ menupopup menuitem:hover > .menu-iconic-text {
   fill: {{colors.on_primary.default.hex}} !important;
   stroke: {{colors.on_primary.default.hex}} !important;
 }
+
+/* Submenu chevron (menu::after): currentColor at reduced opacity
+   washes out on the primary highlight. */
+menupopup menu[aria-expanded="true"]::after,
+menupopup menu[open="true"]::after,
+menupopup menu[_moz-menuactive]::after,
+menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
+  fill: {{colors.on_primary.default.hex}} !important;
+  fill-opacity: 1 !important;
+}
