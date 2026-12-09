@@ -24,7 +24,7 @@
      hover backgrounds and paints only a ring. Zen's own
      appearance:none (panelUI-shared) lets --button-*-menu-vars
      from the Matugen theme drive hover/active fills. */
-  color: color-mix(in srgb, var(--on_background) 80%, var(--primary) 10%, var(--background)) !important;
+  color: color-mix(in srgb, var(--on_background) 65%, var(--primary) 10%, var(--background) 25%) !important;
 }
 /* CMI adds its own avatar badge (initials on a fixed accent background)
  * before the profile name; Zen's current default shows no badge. Recreate
