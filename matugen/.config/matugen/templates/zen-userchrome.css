@@ -331,3 +331,43 @@ tooltip {
 .tab-list-item-secondary-label {
   color: {{colors.on_background.default.hex}} !important;
 }
+
+/* Picture-in-Picture player: separate chrome document
+   (Toolkit:PictureInPicture) loading only player.css, whose
+   colours are hardcoded black/white. Scoped with @-moz-document
+   so it cannot leak into the main browser window. */
+@-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+  :root {
+    --player-bg-color: {{colors.surface.default.hex}} !important;
+    --player-control-icon-fill: {{colors.on_surface.default.hex}} !important;
+    --close-btn-fill-color: {{colors.on_surface.default.hex}} !important;
+    --scrubber-thumb-background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  .control-button:hover:enabled {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+  }
+
+  #close,
+  #unpip {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+  }
+
+  #close:is(:hover, :focus-visible),
+  #unpip:is(:hover, :focus-visible) {
+    background-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+
+  #scrubber::-moz-range-track {
+    background-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+
+  #scrubber::-moz-range-progress {
+    background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  .control-item:hover::after {
+    background: {{colors.surface_container_high.default.hex}} !important;
+    color: {{colors.on_background.default.hex}} !important;
+  }
+}
