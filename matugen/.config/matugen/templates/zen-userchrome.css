@@ -538,3 +538,13 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
 }
+
+/* CMI's background-image glyphs carry fill:currentColor at high
+   specificity (ID inside :not()), staying pale on the highlight.
+   ID-scope the content menu so on_primary wins there too. */
+#contentAreaContextMenu menuitem[_moz-menuactive],
+#contentAreaContextMenu menuitem[_moz-menuactive] .menu-icon,
+#contentAreaContextMenu menuitem[_moz-menuactive] .menu-iconic-icon {
+  color: {{colors.on_primary.default.hex}} !important;
+  fill: {{colors.on_primary.default.hex}} !important;
+}
