@@ -129,6 +129,9 @@ function run_gnome_settings
     dconf write /org/gnome/shell/extensions/customize-clock-on-lockscreen/command-output-font-color "'"(mc_rgba secondary 1)"'"
     dconf write /org/gnome/shell/extensions/customize-clock-on-lockscreen/hint-font-color "'"(mc_rgba surface_variant 1)"'"
 
+    # --- Eye pointer trail ---
+    dconf write /org/gnome/shell/extensions/eye-extended/water-ripple-color "'"(mc_rgba primary 1)"'"
+
     # --- Accent chooser (backgrounded, awaited at the end of the pipeline) ---
     set -l primary "$MC_primary"
     if test -n "$primary"

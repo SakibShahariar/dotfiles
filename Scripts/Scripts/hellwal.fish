@@ -133,6 +133,10 @@ function run_hellwal_gnome_settings
     dconf write /org/gnome/shell/extensions/customize-clock-on-lockscreen/hint-font-color "'"(hc_rgba surface_variant 1)"'" &
     set pids $pids $last_pid
 
+    # --- Eye pointer trail ---
+    dconf write /org/gnome/shell/extensions/eye-extended/water-ripple-color "'"(hc_rgba primary 1)"'" &
+    set pids $pids $last_pid
+
     wait $pids
 
     # --- Accent chooser ---
