@@ -537,6 +537,7 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
 }
 
 /* CMI's background-image glyphs carry fill:currentColor at high
@@ -547,4 +548,13 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
 #contentAreaContextMenu menuitem[_moz-menuactive] .menu-iconic-icon {
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Some CMI glyphs are stroke="context-fill" background images on
+   the item or its ::before; cover descendants and pseudo too. */
+#contentAreaContextMenu menuitem[_moz-menuactive] *,
+#contentAreaContextMenu menuitem[_moz-menuactive]::before {
+  fill: {{colors.on_primary.default.hex}} !important;
+  stroke: {{colors.on_primary.default.hex}} !important;
 }
