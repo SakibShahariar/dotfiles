@@ -2,13 +2,13 @@
 :root {
   --zen-primary-color: {{colors.primary.default.hex}} !important;
   --toolbarbutton-icon-fill: {{colors.primary.default.hex}} !important;
-  --toolbar-field-color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --toolbar-field-color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   --tab-selected-textcolor: {{colors.primary.default.hex}} !important;
-  --toolbar-color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
-  --arrowpanel-color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --toolbar-color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
+  --arrowpanel-color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   --arrowpanel-background: {{colors.surface_container.default.hex}} !important;
-  --panel-color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
-  --sidebar-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --panel-color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
+  --sidebar-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   --zen-main-browser-background: {{colors.background.default.hex}} !important;
   --zen-main-browser-background-toolbar: {{colors.background.default.hex}} !important;
 }
@@ -89,7 +89,7 @@ toolbar .toolbarbutton-1 > .toolbarbutton-icon {
 
 menupopup,
 panel {
-  --panel-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --panel-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   --panel-background-color: {{colors.surface_container.default.hex}} !important;
 }
 
@@ -120,7 +120,7 @@ panel {
 
 #statuspanel > #statuspanel-label {
   background-color: {{colors.surface_container.default.hex}} !important;
-  color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   border: 1px solid rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.4) !important;
   border-radius: 12px !important;
   corner-shape: superellipse(1.7) !important;
@@ -139,7 +139,7 @@ panel {
   --toolbar-field-background-color: {{colors.surface_container.default.hex}} !important;
   --toolbar-field-focus-background-color: {{colors.surface_container_high.default.hex}} !important;
   --toolbar-field-border-color-focus: {{colors.primary.default.hex}} !important;
-  --toolbar-field-text-color-focus: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --toolbar-field-text-color-focus: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   --urlbar-box-hover-bgcolor: {{colors.surface_container_high.default.hex}} !important;
   --urlbar-box-active-bgcolor: {{colors.surface_container_highest.default.hex}} !important;
   --zen-urlbar-background: {{colors.surface_container.default.hex}} !important;
@@ -160,7 +160,7 @@ panel {
   --tab-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
   --tab-background-color-selected: {{colors.surface_container.default.hex}} !important;
   --tab-text-color: {{colors.on_surface_variant.default.hex}} !important;
-  --tab-text-color-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --tab-text-color-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   --tab-text-color-selected: {{colors.primary.default.hex}} !important;
 
   /* Sidebar */
@@ -171,7 +171,7 @@ panel {
 /* Address dropdown rows: Zen hardcodes the hover tint and forces
    white text on the selected row (unreadable on a light primary). */
 .urlbarView-row {
-  color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
 }
 
 .urlbarView-row:hover {
@@ -245,13 +245,13 @@ panel {
 /* Find bar */
 #findbar {
   background-color: {{colors.surface_container.default.hex}} !important;
-  color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   border-top-color: {{colors.surface_container_high.default.hex}} !important;
 }
 
 .findbar-textbox {
   background-color: {{colors.surface_container_high.default.hex}} !important;
-  color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   border-color: {{colors.surface_container_highest.default.hex}} !important;
 }
 
@@ -278,9 +278,9 @@ panel {
   --button-background-color: {{colors.surface_container.default.hex}} !important;
   --button-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
   --button-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
-  --button-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
-  --button-text-color-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
-  --button-text-color-active: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --button-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
+  --button-text-color-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
+  --button-text-color-active: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   --button-border-color: {{colors.surface_container_high.default.hex}} !important;
   --button-border-color-hover: {{colors.surface_container_highest.default.hex}} !important;
   --button-border-color-active: {{colors.surface_container_highest.default.hex}} !important;
@@ -288,8 +288,8 @@ panel {
   --button-background-color-ghost: transparent !important;
   --button-background-color-ghost-hover: {{colors.surface_container_high.default.hex}} !important;
   --button-background-color-ghost-active: {{colors.surface_container_highest.default.hex}} !important;
-  --button-text-color-ghost-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
-  --button-text-color-ghost-active: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --button-text-color-ghost-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
+  --button-text-color-ghost-active: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
 
   --button-background-color-primary: {{colors.primary.default.hex}} !important;
   --button-primary-hover-bgcolor: {{colors.primary.default.hex}} !important;
@@ -316,7 +316,7 @@ panel {
 /* Tooltips use system InfoBackground/InfoText by default. */
 tooltip {
   background-color: {{colors.surface_container_high.default.hex}} !important;
-  color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   border: 1px solid {{colors.surface_container_highest.default.hex}} !important;
   border-radius: 8px !important;
 }
@@ -346,7 +346,7 @@ tooltip {
   --zen-media-progress-bar-background: {{colors.surface_container_highest.default.hex}} !important;
 
   /* Welcome/onboarding pages */
-  --zen-welcome-pages-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  --zen-welcome-pages-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   --zen-welcome-start-button-background: {{colors.primary.default.hex}} !important;
   --zen-welcome-mock-browser-background: {{colors.surface_container.default.hex}} !important;
 }
@@ -370,7 +370,7 @@ tooltip {
 /* Folder popup labels are hardcoded light-dark(black, white). */
 .folders-tabs-list-item-label,
 .tab-list-item-secondary-label {
-  color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+  color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
 }
 
 /* Picture-in-Picture player: separate chrome document
@@ -411,7 +411,7 @@ tooltip {
 
   .control-item:hover::after {
     background: {{colors.surface_container_high.default.hex}} !important;
-    color: color-mix(in srgb, {{colors.on_background.default.hex}} 85%, {{colors.background.default.hex}}) !important;
+    color: color-mix(in srgb, {{colors.on_background.default.hex}} 80%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}}) !important;
   }
 }
 
