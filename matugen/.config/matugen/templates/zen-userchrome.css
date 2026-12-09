@@ -426,8 +426,21 @@ tooltip {
     background-color: {{colors.surface_container_highest.default.hex}} !important;
   }
 
+  #scrubber {
+    --scrubber-thumb-background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  #scrubber::-moz-range-thumb {
+    background-color: {{colors.primary.default.hex}} !important;
+    border-color: {{colors.on_primary.default.hex}} !important;
+  }
+
   #scrubber::-moz-range-track {
     background-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+
+  .control-button:hover {
+    fill: {{colors.primary.default.hex}} !important;
   }
 
   #scrubber::-moz-range-progress {
