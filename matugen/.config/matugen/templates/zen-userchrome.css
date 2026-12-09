@@ -408,6 +408,22 @@ tooltip {
     --player-control-icon-fill: {{colors.on_surface.default.hex}} !important;
     --close-btn-fill-color: {{colors.on_surface.default.hex}} !important;
     --scrubber-thumb-background-color: {{colors.primary.default.hex}} !important;
+    /* This document does not load Zen's theme sheet, so button and
+       accent tokens fall back to system defaults (blue accent).
+       Pin them to Matugen for the rate presets and nova scrubber. */
+    --color-accent-primary: {{colors.primary.default.hex}} !important;
+    --button-background-color-primary: {{colors.primary.default.hex}} !important;
+    --button-background-color-primary-hover: {{colors.primary.default.hex}} !important;
+    --button-background-color-primary-active: {{colors.primary.default.hex}} !important;
+    --button-text-color-primary: {{colors.on_primary.default.hex}} !important;
+    --button-text-color-primary-hover: {{colors.on_primary.default.hex}} !important;
+    --button-text-color-primary-active: {{colors.on_primary.default.hex}} !important;
+    --button-background-color-muted: {{colors.surface_container_high.default.hex}} !important;
+    --button-background-color-muted-hover: {{colors.surface_container_highest.default.hex}} !important;
+    --button-background-color-muted-active: {{colors.surface_container_highest.default.hex}} !important;
+    --button-text-color-muted: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+    --button-text-color-muted-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
+    --button-text-color-muted-active: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   }
 
   .control-button:hover:enabled {
@@ -443,11 +459,20 @@ tooltip {
     fill: {{colors.primary.default.hex}} !important;
   }
 
+  #audio-scrubber::-moz-range-progress {
+    background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  #audio-scrubber::-moz-range-track {
+    background-color: {{colors.surface_container_highest.default.hex}} !important;
+  }
+
   #scrubber::-moz-range-progress {
     background-color: {{colors.primary.default.hex}} !important;
   }
 
-  .control-item:hover::after {
+  .control-item:hover::after,
+  .control-item:focus-visible::after {
     background: {{colors.surface_container_high.default.hex}} !important;
     color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   }
