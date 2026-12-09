@@ -558,3 +558,12 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
   fill: {{colors.on_primary.default.hex}} !important;
   stroke: {{colors.on_primary.default.hex}} !important;
 }
+
+/* Extension menuitems carry their own text colour (softened mix
+   via the content part), ignoring the item's on_primary. Force
+   text descendants of active items to on_primary as well. */
+#contentAreaContextMenu menuitem[_moz-menuactive] *,
+menupopup menuitem[_moz-menuactive] .menu-text,
+menupopup menuitem[_moz-menuactive] .menu-iconic-text {
+  color: {{colors.on_primary.default.hex}} !important;
+}
