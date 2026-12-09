@@ -144,6 +144,7 @@ panel {
   --urlbar-box-active-bgcolor: {{colors.surface_container_highest.default.hex}} !important;
   --zen-urlbar-background: {{colors.surface_container.default.hex}} !important;
   --zen-urlbar-view-url-color: {{colors.on_surface_variant.default.hex}} !important;
+  --zen-urlbar-selected-favicon-background: transparent !important;
   --zen-urlbar-floating-outline-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.35) !important;
   --zen-toolbar-element-bg: {{colors.surface_container.default.hex}} !important;
   --zen-toolbar-element-bg-hover: {{colors.surface_container_high.default.hex}} !important;
@@ -188,6 +189,13 @@ panel {
 
 #urlbar-results .urlbarView-row[selected] * {
   color: {{colors.on_primary.default.hex}} !important;
+}
+
+/* Selected-row favicon: Zen puts a white-alpha box behind it;
+   drop the box and tint the icon on_primary instead. */
+#urlbar-results .urlbarView-row[selected] .urlbarView-favicon {
+  background-color: transparent !important;
+  fill: {{colors.on_primary.default.hex}} !important;
 }
 
 /* Search-mode chip (e.g. "Google"): Zen mixes primary with its own
