@@ -1,4 +1,3 @@
-/* Matugen Zen Browser Theme */
 :root {
   --zen-primary-color: {{colors.primary.default.hex}} !important;
   --toolbarbutton-icon-fill: {{colors.primary.default.hex}} !important;
@@ -23,19 +22,7 @@
   --zen-background-opacity: 1 !important;
 }
 
-.sidebar-placesTree {
-  background-color: {{colors.surface_container.default.hex}} !important;
-}
-
 #zen-workspaces-button {
-  background-color: {{colors.surface_container.default.hex}} !important;
-}
-
-#TabsToolbar {
-  background-color: {{colors.background.default.hex}} !important;
-}
-
-.urlbar-background {
   background-color: {{colors.surface_container.default.hex}} !important;
 }
 
@@ -55,10 +42,6 @@ toolbar .toolbarbutton-1 {
       fill: {{colors.primary.default.hex}}
     }
   }
-}
-
-#zen-appcontent-navbar-container {
-  background-color: {{colors.background.default.hex}} !important;
 }
 
 #PanelUI-menu-button .toolbarbutton-icon,
@@ -93,14 +76,6 @@ panel {
   --panel-background-color: {{colors.surface_container.default.hex}} !important;
 }
 
-/* Zen's own toast: on_primary text on the primary-coloured gradient.
-   The button needs its own rule — Zen paints it with
-   --zen-color-contrast-80 (white-alpha in dark scheme), unreadable
-   on the light primary. Class selectors only (no hbox type) so the
-   rule survives Zen changing the toast element type. The Little Zen
-   intro card ("Opened in Little Zen") is a separate element on the
-   same primary background, but Zen paints it white — same fix; its
-   close button fills with currentColor (listed defensively). */
 .zen-toast,
 .zen-toast label,
 .zen-toast button,
@@ -109,23 +84,14 @@ panel {
     color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Link-hover status panel (bottom) colours only; its shape and
-   padding live in zen/chrome/mods/url-bar.css. Two-ID selector
-   to outrank Zen's styled-status-panel rule. */
 #statuspanel > #statuspanel-label {
   background-color: {{colors.surface_container.default.hex}} !important;
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   border-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.4) !important;
 }
 
-/* Tier 1 variable map: set Zen/Firefox's own theme variables (from
-   zen-theme.css, zen-omnibox.css, tab.tokens.css) instead of
-   overriding component rules. Selector rules below only where Zen
-   hardcodes a colour with no variable (dropdown row hover/selected
-   text, sidebar tree rows, find bar surfaces). */
-
 :root {
-  /* Address bar, search box, and all text fields */
+
   --toolbar-field-background-color: {{colors.surface_container.default.hex}} !important;
   --toolbar-field-focus-background-color: {{colors.surface_container_high.default.hex}} !important;
   --toolbar-field-border-color-focus: {{colors.primary.default.hex}} !important;
@@ -140,26 +106,20 @@ panel {
   --zen-toolbar-element-bg-hover: {{colors.surface_container_high.default.hex}} !important;
   --zen-accent-button-background: {{colors.primary.default.hex}} !important;
 
-  /* Shared hover/active surfaces: tabs, urlbar rows, sidebar
-     switcher, find bar buttons all derive from these. */
   --toolbarbutton-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
   --toolbarbutton-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
   --urlbarview-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
 
-  /* Tabs */
   --tab-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
   --tab-background-color-selected: {{colors.surface_container.default.hex}} !important;
   --tab-text-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
   --tab-text-color-hover: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --tab-text-color-selected: {{colors.primary.default.hex}} !important;
 
-  /* Sidebar */
   --sidebar-background-color: {{colors.surface_container.default.hex}} !important;
   --sidebar-border-color: {{colors.surface_container_high.default.hex}} !important;
 }
 
-/* Address dropdown rows: Zen hardcodes the hover tint and forces
-   white text on the selected row (unreadable on a light primary). */
 .urlbarView-row {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
@@ -182,33 +142,22 @@ panel {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Selected-row favicon: Zen puts a white-alpha box behind it;
-   drop the box and tint the icon on_primary instead. */
 #urlbar-results .urlbarView-row[selected] .urlbarView-favicon {
   background-color: transparent !important;
   fill: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Hovered rows: lift right-side URL/action text to primary-text
-   level (the secondary colour is too dim on the hover tile). */
 .urlbarView-row:hover .urlbarView-url,
 .urlbarView-row:hover .urlbarView-action {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
 
-/* Result-menu (···) button on selected rows: its dark disc
-   background (from --button-background-color) plus on_primary
-   dots made the glyphs invisible on the pink row. */
 #urlbar-results .urlbarView-row[selected] .urlbarView-button-result-menu {
   background-color: transparent !important;
   color: {{colors.on_primary.default.hex}} !important;
   fill: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Search-mode chip (e.g. "Google"): Zen mixes primary with its own
-   tint and forces white text. The two boxes must also be hidden
-   when inactive: Zen's floating-urlbar DOM can break Firefox's
-   direct-child hide rules, leaving an empty pink shell visible. */
 #urlbar-label-box,
 #urlbar-search-mode-indicator {
   --urlbar-box-text-color: {{colors.on_primary.default.hex}} !important;
@@ -224,11 +173,6 @@ panel {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Inactive-chip hiding (display:none) lives in
-   zen/chrome/mods/url-bar.css; colours only here. */
-
-/* Sidebar bookmarks/history trees: rows use system colours
-   (-moz-cellhighlight/SelectedItem) by default. */
 .sidebar-placesTree treechildren::-moz-tree-row(hover) {
   background-color: {{colors.surface_container_high.default.hex}} !important;
 }
@@ -243,7 +187,6 @@ panel {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Find bar */
 #findbar {
   background-color: {{colors.surface_container.default.hex}} !important;
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
@@ -267,13 +210,6 @@ panel {
 .findbar-label {
   color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
 }
-
-/* Tier 2: panels, popups, and buttons. Main-menu/download/extension
-   panel rows already inherit the tier 1 toolbarbutton hover vars;
-   the --button-* family below covers panel buttons (incl. Edit
-   Bookmark), download items/buttons, and unified-extensions items,
-   which use the ghost variants (downloads.inc.css, unified-
-   extensions.css, editBookmarkPanel.css). */
 
 :root {
   --button-background-color: {{colors.surface_container.default.hex}} !important;
@@ -303,7 +239,6 @@ panel {
   --download-progress-fill-color: {{colors.primary.default.hex}} !important;
   --input-background-color: {{colors.surface_container_high.default.hex}} !important;
 
-  /* Panel menu buttons (app menu, subviews) */
   --button-background-color-menu: transparent !important;
   --button-background-color-menu-hover: color-mix(in srgb, {{colors.primary.default.hex}} 20%, {{colors.surface_container.default.hex}}) !important;
   --button-background-color-menu-active: color-mix(in srgb, {{colors.primary.default.hex}} 30%, {{colors.surface_container.default.hex}}) !important;
@@ -312,56 +247,40 @@ panel {
   --button-text-color-menu-active: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --button-text-color-menu-disabled: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
 
-  /* Chrome UI scrollbars (sidebar, panels, menus). */
   scrollbar-color: {{colors.surface_container_highest.default.hex}} {{colors.surface_container.default.hex}} !important;
 }
 
-/* Zen hardcodes the confirmation hint to --zen-colors-primary
-   (its own purple, zen-popup.css), ignoring --zen-primary-color. */
 #confirmation-hint {
   --arrowpanel-background: {{colors.primary.default.hex}} !important;
   --arrowpanel-color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Tooltips use system InfoBackground/InfoText by default. */
 tooltip {
   background-color: {{colors.surface_container_high.default.hex}} !important;
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   border-color: {{colors.surface_container_highest.default.hex}} !important;
 }
 
-/* Tier 3: Zen-specific surfaces. Folder/split-view-active-tab/media
-   colours already derive from --zen-primary-color and the tier 1
-   toolbar-element vars; the vars below are the ones Zen hardcodes
-   to greys (zen-theme.css glance/compact/split/welcome sections).
-   PiP is a separate chrome window userChrome cannot reach. */
-
 :root {
-  /* Compact mode floating toolbar */
+
   --zen-compact-mode-toolbar-background: {{colors.background.default.hex}} !important;
   --zen-compact-mode-toolbar-acrylic-background: rgba({{colors.background.default.red}}, {{colors.background.default.green}}, {{colors.background.default.blue}}, 0.8) !important;
   --zen-compact-mode-toolbar-outline-color: {{colors.surface_container_highest.default.hex}} !important;
 
-  /* Glance (close-confirm stays semantic red in Zen, left alone) */
   --zen-glance-button-background-base: {{colors.surface_container_high.default.hex}} !important;
   --zen-glance-button-hover-background: {{colors.surface_container_highest.default.hex}} !important;
   --zen-glance-browser-background: {{colors.background.default.hex}} !important;
 
-  /* Split view drag preview + tab separator */
   --zen-split-view-fake-browser-background: {{colors.surface_container.default.hex}} !important;
   --zen-split-view-tab-separator-background: {{colors.surface_container_high.default.hex}} !important;
 
-  /* Media controls progress track */
   --zen-media-progress-bar-background: {{colors.surface_container_highest.default.hex}} !important;
 
-  /* Welcome/onboarding pages */
   --zen-welcome-pages-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --zen-welcome-start-button-background: {{colors.primary.default.hex}} !important;
   --zen-welcome-mock-browser-background: {{colors.surface_container.default.hex}} !important;
 }
 
-/* Welcome vars are defined on #zen-welcome itself, so they must be
-   overridden there rather than inherited from :root. */
 #zen-welcome {
   --zen-welcome-sidebar-bg: {{colors.surface_container.default.hex}} !important;
   --zen-welcome-content-bg: {{colors.background.default.hex}} !important;
@@ -376,25 +295,18 @@ tooltip {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Folder popup labels are hardcoded light-dark(black, white). */
 .folders-tabs-list-item-label,
 .tab-list-item-secondary-label {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
 
-/* Picture-in-Picture player: separate chrome document
-   (Toolkit:PictureInPicture) loading only player.css, whose
-   colours are hardcoded black/white. Scoped with @-moz-document
-   so it cannot leak into the main browser window. */
 @-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
   :root {
     --player-bg-color: {{colors.surface.default.hex}} !important;
     --player-control-icon-fill: {{colors.on_surface.default.hex}} !important;
     --close-btn-fill-color: {{colors.on_surface.default.hex}} !important;
     --scrubber-thumb-background-color: {{colors.primary.default.hex}} !important;
-    /* This document does not load Zen's theme sheet, so button and
-       accent tokens fall back to system defaults (blue accent).
-       Pin them to Matugen for the rate presets and nova scrubber. */
+
     --color-accent-primary: {{colors.primary.default.hex}} !important;
     --button-background-color-primary: {{colors.primary.default.hex}} !important;
     --button-background-color-primary-hover: {{colors.primary.default.hex}} !important;
@@ -462,10 +374,6 @@ tooltip {
   }
 }
 
-/* Site-data popup permission/boost rows: Zen paints the icon
-   circles with --zen-sidebar-themed-icon-fill (near-white in dark
-   mode). That variable also fills workspace icons, which must
-   stay light, so override only these circles + glyph fill. */
 .permission-popup-permission-icon::before,
 .permission-popup-boost-icon::before {
   background-color: {{colors.surface_container_high.default.hex}} !important;
@@ -480,11 +388,6 @@ tooltip {
   fill: {{colors.primary.default.hex}} !important;
 }
 
-/* Site-data header action buttons use --zen-color-contrast-80
-   (white-alpha) glyphs, and their active state paints the tile
-   with the near-white --zen-sidebar-themed-icon-fill. Tint glyphs
-   primary; active tiles get the selected-row treatment. The
-   footer security button's shield likewise follows primary. */
 #zen-site-data-header toolbarbutton {
   color: {{colors.primary.default.hex}} !important;
 }
@@ -503,8 +406,6 @@ tooltip {
   fill: {{colors.primary.default.hex}} !important;
 }
 
-/* Remaining generic glyphs in the popup: footer actions (···)
-   and the new-extension (+) tile. Brand extension icons stay. */
 #zen-site-data-actions,
 #zen-site-data-actions .toolbarbutton-icon,
 #zen-site-data-new-addon-button,
@@ -512,9 +413,6 @@ tooltip {
   fill: {{colors.primary.default.hex}} !important;
 }
 
-/* Zenux design tokens (Sine mods: reopen-closed-tabs panel,
-   command palette): map the mod's hardcoded greys onto Matugen
-   tokens. Accent vars already derive from --zen-primary-color. */
 :root {
   --zenux-bg: {{colors.surface_container.default.hex}} !important;
   --zenux-surface: {{colors.surface_container.default.hex}} !important;
@@ -532,11 +430,6 @@ tooltip {
   --zenux-input-bg: {{colors.background.default.hex}} !important;
 }
 
-/* Menupopup text does not follow --panel-text-color here (the
-   content part resolves the system MenuText instead), and CMI's
-   config forces #dee3e5 text / #83d2e4 icon fill on
-   menupopup > menuitem. Out-specify both: content-menu ID scope
-   plus iconic-class specificity, colour and fill. */
 menupopup::part(content),
 panel::part(content) {
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
@@ -550,10 +443,6 @@ menupopup > menuitem:not(.menuitem-iconic):not([_moz-menuactive]):not([aria-expa
   fill: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
 }
 
-/* All menupopups (tab menu, bookmarks menu, ...): hover/keyboard
-   active items use the system -moz-menuhover colour by default.
-   Give them the same primary/on-primary treatment as the content
-   context menu; icons follow via fill: currentColor. */
 menupopup menuitem[_moz-menuactive]:not([disabled]),
 menupopup menu[_moz-menuactive]:not([disabled]) {
   background-color: {{colors.primary.default.hex}} !important;
@@ -562,9 +451,6 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-/* CMI's background-image glyphs carry fill:currentColor at high
-   specificity (ID inside :not()), staying pale on the highlight.
-   ID-scope the content menu so on_primary wins there too. */
 #contentAreaContextMenu menuitem[_moz-menuactive],
 #contentAreaContextMenu menuitem[_moz-menuactive] .menu-icon,
 #contentAreaContextMenu menuitem[_moz-menuactive] .menu-iconic-icon {
@@ -573,10 +459,6 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Some CMI glyphs are stroke="context-fill" background images on
-   the item or its ::before; cover direct icon/text children and
-   the pseudo (never universal descendants: nested submenus are
-   DOM descendants and would inherit the highlight colours). */
 #contentAreaContextMenu menuitem[_moz-menuactive]::before,
 #contentAreaContextMenu menuitem[_moz-menuactive] > .menu-icon,
 #contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-icon,
@@ -585,10 +467,6 @@ menupopup menu[_moz-menuactive]:not([disabled]) {
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Extension menuitems carry their own text colour (softened mix
-   via the content part), ignoring the item's on_primary. Force
-   direct text children of active items to on_primary as well
-   (direct children only, so nested submenu labels are untouched). */
 #contentAreaContextMenu menuitem[_moz-menuactive] > .menu-text,
 #contentAreaContextMenu menuitem[_moz-menuactive] > .menu-iconic-text,
 menupopup menuitem[_moz-menuactive] > .menu-text,
@@ -596,10 +474,6 @@ menupopup menuitem[_moz-menuactive] > .menu-iconic-text {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Submenu-open parent items lose _moz-menuactive once the cursor
-   moves into the submenu, but keep the primary background (via
-   the rules above matching :hover/[open] ancestry in the sheet
-   order). Their labels must stay on_primary in that state too. */
 menupopup menuitem[aria-expanded="true"],
 menupopup menu[aria-expanded="true"],
 menupopup menuitem[open="true"],
@@ -629,8 +503,6 @@ menupopup menuitem:hover > .menu-iconic-text {
   stroke: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Submenu chevron (menu::after): currentColor at reduced opacity
-   washes out on the primary highlight. */
 menupopup menu[aria-expanded="true"]::after,
 menupopup menu[open="true"]::after,
 menupopup menu[_moz-menuactive]::after,
@@ -639,4 +511,3 @@ menupopup menu[focused="true"]::after,
 menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
   fill: {{colors.on_primary.default.hex}} !important;
 }
-/* fill-opacity for the chevron lives in zen/chrome/mods/ui.css. */
