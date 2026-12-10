@@ -1,0 +1,75 @@
+@import url("/home/sakib/.config/matugen/matugen-colors.css");
+
+/* Custom checkbox/radio appearance for about: pages. Native
+   platform widgets ignore palette changes when unchecked; this
+   rebuilds them from Matugen tokens (colours via matugen-colors
+   vars, like mods/find-bar.css does for chrome). */
+@-moz-document url-prefix("about:") {
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: none !important;
+    width: var(--checkbox-size, 16px) !important;
+    height: var(--checkbox-size, 16px) !important;
+    margin-inline-end: 8px !important;
+    vertical-align: middle;
+    background-color: var(--surface_container) !important;
+    border: 1px solid var(--surface_container_highest) !important;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    border-radius: 4px !important;
+  }
+
+  input[type="radio"] {
+    border-radius: 50% !important;
+  }
+
+  input[type="checkbox"]:hover,
+  input[type="radio"]:hover {
+    border-color: var(--primary) !important;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: "" !important;
+    display: block !important;
+    width: 5px !important;
+    height: 9px !important;
+    margin: 1px auto 0 !important;
+    border: solid var(--on_primary) !important;
+    border-width: 0 2px 2px 0 !important;
+    transform: rotate(45deg) !important;
+  }
+
+  input[type="radio"]:checked {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+  }
+
+  input[type="radio"]:checked::after {
+    content: "" !important;
+    display: block !important;
+    width: 6px !important;
+    height: 6px !important;
+    margin: 4px auto 0 !important;
+    border-radius: 50% !important;
+    background-color: var(--on_primary) !important;
+  }
+
+  input[type="checkbox"]:focus-visible,
+  input[type="radio"]:focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  input[type="checkbox"]:disabled,
+  input[type="radio"]:disabled {
+    opacity: 0.55 !important;
+    cursor: default !important;
+  }
+}
