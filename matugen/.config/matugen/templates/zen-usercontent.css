@@ -211,6 +211,14 @@
     --toggle-border-color: {{colors.surface_container_highest.default.hex}} !important;
     --toggle-dot-background-color: {{colors.on_surface_variant.default.hex}} !important;
   }
+
+  moz-toggle[pressed]::part(button) {
+    background-color: {{colors.primary.default.hex}} !important;
+  }
+
+  moz-toggle[pressed]::part(button)::before {
+    background-color: {{colors.on_primary.default.hex}} !important;
+  }
 }
 
 @-moz-document url-prefix("about:newtab"),
