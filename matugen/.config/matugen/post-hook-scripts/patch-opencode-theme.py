@@ -86,16 +86,19 @@ def main():
     T = json.load(open(THEME_PATH))
     saved_light_red400 = T["light"]["hue"]["red"]["400"]  # template renders it as direct primary.light; preserve
     saved_light_purple200 = T["light"]["hue"]["purple"]["200"]  # same for purple-200
+    saved_light_yellow200 = T["light"]["hue"]["yellow"]["200"]  # same for yellow-200
     dark_bg = T["dark"]["hue"]["gray"]["800"]
     light_bg = T["light"]["hue"]["gray"]["800"]
     for name in ["red", "orange", "yellow", "green", "cyan", "blue", "purple"]:
         T["dark"]["hue"][name] = scale(name, DARK_LADDER, DARK_SATF, dark_bg, ("200", "300"), +1)
         T["light"]["hue"][name] = scale(name, LIGHT_LADDER, LIGHT_SATF, light_bg, ("100", "200", "300"), -1)
-    # red-400 + purple-200 = direct primary (dark from CSS; light preserved from template render)
+    # red-400 + purple-200 + yellow-200 = direct primary (dark from CSS; light preserved from template render)
     T["dark"]["hue"]["red"]["400"] = M["primary"].lower()
     T["light"]["hue"]["red"]["400"] = saved_light_red400
     T["dark"]["hue"]["purple"]["200"] = M["primary"].lower()
     T["light"]["hue"]["purple"]["200"] = saved_light_purple200
+    T["dark"]["hue"]["yellow"]["200"] = M["primary"].lower()
+    T["light"]["hue"]["yellow"]["200"] = saved_light_yellow200
     # dark diff tints derive from red/green steps 800/900
     T["dark"]["diff"]["background"]["added"] = T["dark"]["hue"]["green"]["800"]
     T["dark"]["diff"]["background"]["removed"] = T["dark"]["hue"]["red"]["800"]

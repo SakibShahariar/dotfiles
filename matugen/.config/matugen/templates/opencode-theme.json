@@ -43,7 +43,7 @@
           "base": "$hue.yellow.200"
         },
         "success": {
-          "base": "$hue.green.200"
+          "base": "$hue.purple.200"
         },
         "info": {
           "base": "$hue.purple.200"
@@ -183,7 +183,7 @@
       },
       "yellow": {
         "100": "{{ colors.tertiary.light.hex | lighten: -22.0 }}",
-        "200": "{{ colors.tertiary.light.hex | lighten: -20.0 }}",
+        "200": "{{ colors.primary.light.hex }}",
         "300": "{{ colors.tertiary.light.hex | lighten: -10.0 }}",
         "400": "{{ colors.tertiary.light.hex | lighten: 3.0 }}",
         "500": "{{ colors.tertiary.light.hex | lighten: 18.0 }}",
@@ -329,7 +329,7 @@
       },
       "yellow": {
         "100": "{{ colors.tertiary.default.hex | lighten: 6.0 }}",
-        "200": "{{ colors.tertiary.default.hex | lighten: -5.0 }}",
+        "200": "{{ colors.primary.default.hex }}",
         "300": "{{ colors.tertiary.default.hex | lighten: -15.0 }}",
         "400": "{{ colors.tertiary.default.hex | lighten: -25.0 }}",
         "500": "{{ colors.tertiary.default.hex | lighten: -34.0 }}",
