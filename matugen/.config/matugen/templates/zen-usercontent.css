@@ -186,7 +186,7 @@
   }
 }
 
-@-moz-document url-prefix("about:preferences") {
+@-moz-document url-prefix("about:") {
   :root {
     --zen-primary-color: {{colors.primary.default.hex}} !important;
     --zen-accent-button-background: {{colors.primary.default.hex}} !important;
