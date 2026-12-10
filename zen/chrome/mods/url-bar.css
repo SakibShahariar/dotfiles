@@ -195,3 +195,28 @@
 #identity-icon-box {
   background: none !important;
 }
+
+/* Link-hover status panel shape (colours in Matugen template).
+   The container padding replicates Zen's styled pill when
+   zen.theme.styled-status-panel (default off) is disabled. */
+#statuspanel {
+  padding: 6px !important;
+}
+
+#statuspanel > #statuspanel-label {
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-radius: 12px !important;
+  corner-shape: superellipse(1.7) !important;
+  padding: 4px 8px 5px !important;
+  font-weight: 600 !important;
+}
+
+/* Hide inactive urlbar chips (their colours are in the template). */
+#urlbar:not([actiontype="switchtab"], [actiontype="extension"]) #urlbar-label-box {
+  display: none !important;
+}
+
+#urlbar:not([searchmode]) #urlbar-search-mode-indicator {
+  display: none !important;
+}

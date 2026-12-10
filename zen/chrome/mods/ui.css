@@ -1,0 +1,20 @@
+/* Generic Zen UI layout extras (colours live in the Matugen
+   template, zen-userchrome.css). */
+
+/* Tooltip frame: width/style/radius (colour in template). */
+tooltip {
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-radius: 8px !important;
+}
+
+/* Submenu chevrons on highlighted parents: full opacity
+   (fill colour in template). */
+menupopup menu[aria-expanded="true"]::after,
+menupopup menu[open="true"]::after,
+menupopup menu[_moz-menuactive]::after,
+menupopup menu[_focused="true"]::after,
+menupopup menu[focused="true"]::after,
+menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
+  fill-opacity: 1 !important;
+}

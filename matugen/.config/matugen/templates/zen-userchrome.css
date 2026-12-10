@@ -109,23 +109,13 @@ panel {
     color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* Link-hover status panel (bottom): surface_container background and
-   on_background text to match panels, primary border at 40% alpha.
-   Two-ID selector to outrank Zen's styled-status-panel rule; the
-   #statuspanel padding replicates its floating pill when that pref
-   (zen.theme.styled-status-panel, default off) is disabled. */
-#statuspanel {
-  padding: 6px !important;
-}
-
+/* Link-hover status panel (bottom) colours only; its shape and
+   padding live in zen/chrome/mods/url-bar.css. Two-ID selector
+   to outrank Zen's styled-status-panel rule. */
 #statuspanel > #statuspanel-label {
   background-color: {{colors.surface_container.default.hex}} !important;
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
-  border: 1px solid rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.4) !important;
-  border-radius: 12px !important;
-  corner-shape: superellipse(1.7) !important;
-  padding: 4px 8px 5px !important;
-  font-weight: 600 !important;
+  border-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.4) !important;
 }
 
 /* Tier 1 variable map: set Zen/Firefox's own theme variables (from
@@ -234,13 +224,8 @@ panel {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-#urlbar:not([actiontype="switchtab"], [actiontype="extension"]) #urlbar-label-box {
-  display: none !important;
-}
-
-#urlbar:not([searchmode]) #urlbar-search-mode-indicator {
-  display: none !important;
-}
+/* Inactive-chip hiding (display:none) lives in
+   zen/chrome/mods/url-bar.css; colours only here. */
 
 /* Sidebar bookmarks/history trees: rows use system colours
    (-moz-cellhighlight/SelectedItem) by default. */
@@ -342,8 +327,7 @@ panel {
 tooltip {
   background-color: {{colors.surface_container_high.default.hex}} !important;
   color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
-  border: 1px solid {{colors.surface_container_highest.default.hex}} !important;
-  border-radius: 8px !important;
+  border-color: {{colors.surface_container_highest.default.hex}} !important;
 }
 
 /* Tier 3: Zen-specific surfaces. Folder/split-view-active-tab/media
@@ -654,5 +638,5 @@ menupopup menu[_focused="true"]::after,
 menupopup menu[focused="true"]::after,
 menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
   fill: {{colors.on_primary.default.hex}} !important;
-  fill-opacity: 1 !important;
 }
+/* fill-opacity for the chevron lives in zen/chrome/mods/ui.css. */
