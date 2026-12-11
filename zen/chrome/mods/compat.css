@@ -100,3 +100,46 @@
 .sineToast button {
   color: var(--on_primary, #00363f) !important;
 }
+
+/* Zenux setting-item checkboxes render near-white when unchecked
+   (native platform widget in chrome docs). Rebuild them from
+   palette tokens, mirroring content/checkbox-radio.css. */
+.zenux-setting-item input[type="checkbox"] {
+  appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin-inline-end: 0 !important;
+  vertical-align: middle;
+  background-color: var(--surface_container) !important;
+  border: 1.5px solid color-mix(in srgb, var(--on_surface_variant) 55%, var(--surface_container)) !important;
+  border-radius: 4px !important;
+  cursor: pointer;
+}
+
+.zenux-setting-item input[type="checkbox"]:checked {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.zenux-setting-item input[type="checkbox"]:checked::after {
+  content: "" !important;
+  display: block !important;
+  width: 5px !important;
+  height: 9px !important;
+  margin: 1px auto 0 !important;
+  border: solid var(--on_primary) !important;
+  border-width: 0 2px 2px 0 !important;
+  transform: rotate(45deg) !important;
+}
+
+.zenux-setting-item input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* Native number-input spinners render as bright white boxes in
+   chrome docs; hide them (fields remain fully editable). */
+input[type="number"]::-moz-number-spin-up,
+input[type="number"]::-moz-number-spin-down {
+  display: none !important;
+}
