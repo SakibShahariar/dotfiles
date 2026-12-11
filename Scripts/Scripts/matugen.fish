@@ -131,7 +131,7 @@ function run_gnome_settings
 end
 
 function run_sync_darkreader
-    set -l DB "/home/sakib/.zen/xm5pwzyv.test/storage-sync-v2.sqlite"
+    set -l DB "$HOME/.zen/xm5pwzyv.test/storage-sync-v2.sqlite"
 
     if test -f $DB
         load_matugen_colors; or return
@@ -214,7 +214,7 @@ if test -z "$wallpaper"
                 GSK_RENDERER=gl \
                 VK_INSTANCE_LAYERS= \
                 VK_LAYER_PATH= \
-                python3 ~/Projects/wallmat/src/main.py "$wallpaper_dir" --plain 2>/dev/null | string trim -c "\r\n")
+                python3 "$HOME/Projects/wallmat/src/main.py" "$wallpaper_dir" --plain 2>/dev/null | string trim -c "\r\n")
             # After a pipeline fish's $status is the LAST command's status
             # (string trim returns 1 on empty input). $pipestatus[1] is the
             # picker's real exit code.
@@ -298,7 +298,7 @@ run_gnome_settings
 # 4. Final layout hook. The folder-icon recolor runs in parallel and is not
 # waited on; verified over 10 wallpaper changes that the shell reload picks up
 # the final icon colors.
-bash "/home/sakib/.config/matugen/post-hook-scripts/reload-shell-theme.sh"
+bash "$HOME/.config/matugen/post-hook-scripts/reload-shell-theme.sh"
 
 echo "Applied theme for: $mode"
 
