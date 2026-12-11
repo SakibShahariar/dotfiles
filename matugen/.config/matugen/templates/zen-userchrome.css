@@ -499,6 +499,14 @@ button.zenux-btn-primary {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
+:root {
+  --zen-boosts-font-button-color: var(--zen-color-contrast-70) !important;
+}
+
+.zen-boost-panel-disabled {
+  filter: none !important;
+}
+
 /* Commands tab icon: Zen's selectable/terminal.svg is a filled
    square that renders as a blob at tab size, unlike the outline
    glyphs of the other tabs. Swap in an outline terminal mask. */
