@@ -1,8 +1,8 @@
 #!/usr/bin/env -S fish --no-config
 
-# Try every matugen scheme on one wallpaper, one by one, previewing each
-# with the full matugen.fish pipeline, and save the kept scheme to
-# wallpaper_schemes.json.
+# Preview chosen matugen schemes on one wallpaper, one by one, through
+# the full matugen.fish pipeline, and save the kept scheme to
+# wallpaper_schemes.json. Schemes to try are picked at session start.
 #
 # Usage:
 #   try-schemes.fish <wallpaper>   # session for this wallpaper
@@ -178,18 +178,25 @@ end
 
 set -g RESTORE_SCHEME "$original"
 set -g SESSION_WALL "$wall"
-set -g SESSION_ACTIVE 1
 
 echo -e "$IC_ACC$IC_IMAGE$IC_RESET Trying schemes for: $wall"
 echo -e "$IC_ACC$IC_IMAGE$IC_RESET Currently effective: $original"
 
-# Trial order: current scheme first, then the rest in allowlist order.
-set -l trial_order $original
-for s in $all_schemes
-    if test "$s" != "$original"
-        set -a trial_order $s
-    end
+# Let the user choose which schemes to try, in selection order.
+refresh_gum_colors
+set -l trial_order (gum choose --no-limit --ordered --cursor "$IC_POINTER" \
+    --header "Choose schemes to try (current: $original)" \
+    --cursor.background "$GUM_PRIMARY" \
+    --cursor.foreground "$GUM_ON_PRIMARY" \
+    --header.foreground "$GUM_PRIMARY" \
+    --item.foreground "$GUM_ON_SURFACE" \
+    $all_schemes)
+set -l pick_status $status
+if test $pick_status -ne 0 -o (count $trial_order) -eq 0 -o -z "$trial_order[1]"
+    echo -e "$IC_ACC$IC_WARN$IC_RESET No schemes selected — stopping session."
+    exit 0
 end
+set -g SESSION_ACTIVE 1
 
 set -l kept ""
 set -l idx 0
