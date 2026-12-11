@@ -494,7 +494,7 @@ tooltip {
   --zenux-input-bg: {{colors.background.default.hex}} !important;
 }
 
-.zenux-btn-primary {
+button.zenux-btn-primary {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
 }
