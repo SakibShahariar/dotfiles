@@ -3,17 +3,9 @@
 # ======================
 # ⚙️ CONFIG
 # ======================
-set -g DARKMODE_LOCK /tmp/.dark-mode-self-toggle.lock
-
-function _cleanup_lock --on-event fish_exit
-    rm -f $DARKMODE_LOCK
-end
-
 set wallpaper_dir "/mnt/Storage/Wallpapers"
-set spinner "globe"
 
 # Nerd Font icons (built with printf -- fish echo -e has no \u escapes)
-set -g IC_CLOCK (printf '\uf252')   # stopwatch
 set -g IC_IMAGE (printf '\uf03e')   # image
 set -g IC_WARN  (printf '\uf071')   # warning triangle
 set -g IC_BOLT  (printf '\uf0e7')   # bolt
@@ -33,20 +25,10 @@ end
 test -n "$IC_ACC"; or set -g IC_ACC "\033[38;2;120;120;128m"
 
 # ======================
-# ⏱️ BENCHMARK HELPER
-# ======================
-function time_block -a name
-    # Execute passed command or function natively. Per-block timing was
-    # removed: eight date processes per run cost more than the numbers were
-    # worth. The overall TOTAL PIPELINE TIME line still reports duration.
-    $argv[2..-1]
-end
-
-# ======================
 # 🧰 NATIVE PIPELINE FUNCTIONS
 # ======================
 function load_wallpapers
-    find $wallpaper_dir -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' \)
+    find -L "$wallpaper_dir" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' \)
 end
 
 function run_apply_wallpaper -a img_path
@@ -63,7 +45,7 @@ function run_apply_wallpaper -a img_path
     echo -e "$IC_ACC$IC_IMAGE$IC_RESET Wallpaper set to: $filename"
 end
 
-# Fire a helper script in the background. Timing is intentionally omitted.
+# Fire a helper script in the background.
 function run_bg_timed -a name script
     bash $script &>/dev/null &
 end
@@ -203,45 +185,47 @@ set -l IC_DICE (printf '\uf522')      # dice
 if test -z "$wallpaper"
     set choice (gum choose --cursor "$IC_POINTER" --header "Pick your vibe" \
         "$IC_FOLDER Pick Wallpaper" "$IC_DICE Random Wallpaper")
+    set -l gum_status $status
+    if test $gum_status -ne 0 -o -z "$choice"
+        echo -e "$IC_ACC$IC_WARN$IC_RESET Wallpaper selection cancelled. Exiting."
+        exit 2
+    end
 
-set -g wallpaper_paths (load_wallpapers)
+    switch $choice
+        case "$IC_FOLDER Pick Wallpaper"
+            set wallpaper (env \
+                MESA_DEBUG_OVERRIDE=0 \
+                MESA_LOG_LEVEL=0 \
+                GSK_RENDERER=gl \
+                VK_INSTANCE_LAYERS= \
+                VK_LAYER_PATH= \
+                python3 ~/Projects/wallmat/src/main.py "$wallpaper_dir" --plain 2>/dev/null | string trim -c "\r\n")
+            # After a pipeline fish's $status is the LAST command's status
+            # (string trim returns 1 on empty input). $pipestatus[1] is the
+            # picker's real exit code.
+            set -l picker_status $pipestatus[1]
+            switch $picker_status
+                case 2
+                    echo -e "$IC_ACC$IC_WARN$IC_RESET Wallpaper selection cancelled. Exiting."
+                    exit 2
+                case 3
+                    echo -e "$IC_ACC$IC_WARN$IC_RESET Wallpaper folder is missing or unreadable: $wallpaper_dir"
+                    exit 3
+                case 4
+                    echo -e "$IC_ACC$IC_WARN$IC_RESET No supported wallpapers found or scan failed."
+                    exit 4
+                case '*'
+                    if test $picker_status -ne 0
+                        echo -e "$IC_ACC$IC_WARN$IC_RESET Wallmat picker failed (exit $picker_status)."
+                        exit $picker_status
+                    end
+            end
 
-set -g wallpaper ""
-
-switch $choice
-    case "$IC_FOLDER Pick Wallpaper"
-        set wallpaper (env \
-            MESA_DEBUG_OVERRIDE=0 \
-            MESA_LOG_LEVEL=0 \
-            GSK_RENDERER=gl \
-            VK_INSTANCE_LAYERS= \
-            VK_LAYER_PATH= \
-            python3 ~/Projects/wallmat/src/main.py "$wallpaper_dir" --plain 2>/dev/null | string trim -c "\r\n")
-        # After a pipeline fish's $status is the LAST command's status
-        # (string trim returns 1 on empty input). $pipestatus[1] is the
-        # picker's real exit code.
-        set -l picker_status $pipestatus[1]
-        switch $picker_status
-            case 2
-                echo -e "$IC_ACC$IC_WARN$IC_RESET Wallpaper selection cancelled. Exiting."
-                exit 2
-            case 3
-                echo -e "$IC_ACC$IC_WARN$IC_RESET Wallpaper folder is missing or unreadable: $wallpaper_dir"
-                exit 3
-            case 4
-                echo -e "$IC_ACC$IC_WARN$IC_RESET No supported wallpapers found or scan failed."
-                exit 4
-            case '*'
-                if test $picker_status -ne 0
-                    echo -e "$IC_ACC$IC_WARN$IC_RESET Wallmat picker failed (exit $picker_status)."
-                    exit $picker_status
-                end
-        end
-
-    case "$IC_DICE Random Wallpaper"
-        if test (count $wallpaper_paths) -gt 0
-            set wallpaper (random choice $wallpaper_paths)
-        end
+        case "$IC_DICE Random Wallpaper"
+            set -l wallpaper_paths (load_wallpapers)
+            if test (count $wallpaper_paths) -gt 0
+                set wallpaper (random choice $wallpaper_paths)
+            end
     end
 end
 
@@ -254,8 +238,6 @@ end
 # 🚀 EXECUTION PIPELINE
 # ======================
 set pipeline_start (date +%s%3N)
-
-touch $DARKMODE_LOCK
 
 # Detect current system mode
 set raw_scheme (gsettings get org.gnome.desktop.interface color-scheme)
@@ -280,10 +262,10 @@ if test -f "$last_run_file"
     and string match -q -- "$token" (string trim (cat "$last_run_file"))
     echo -e "$IC_ACC$IC_BOLT$IC_RESET Accent unchanged ($wallpaper) — skipping Matugen Theme Gen."
 else
-    time_block "Matugen Theme Gen" matugen image "$wallpaper" --type scheme-smart --mode $mode
+    matugen image "$wallpaper" --type scheme-content --mode $mode
     mkdir -p "$HOME/.cache/matugen"
     echo "$token" > "$last_run_file"
-    # Templates just rewritten — reload apps in parallel (duration prints when done)
+    # Templates just rewritten — reload apps in parallel
     run_bg_timed "App Reloads" ~/.config/matugen/post-hook-scripts/reload-apps.sh
 end
 
@@ -291,24 +273,19 @@ end
 wait $wallpaper_pid
 
 # 3. Trigger all independent background sync/icon hooks concurrently
-# (real duration is reported by each job itself, once it completes)
 run_folder_icons
 run_cursor_icons
 run_sync_zen_boost &
 
 # Run core GNOME settings
-time_block "GNOME Settings Engine" run_gnome_settings
+run_gnome_settings
 
 # 4. Final layout hook. The folder-icon recolor runs in parallel and is not
 # waited on; verified over 10 wallpaper changes that the shell reload picks up
 # the final icon colors.
-time_block "Matugen Shell Theme Reload" bash "/home/sakib/.config/matugen/post-hook-scripts/reload-shell-theme.sh"
+bash "/home/sakib/.config/matugen/post-hook-scripts/reload-shell-theme.sh"
 
 echo "Applied theme for: $mode"
-
-# No dark/light-mode write happens here (only a read above), so the listener
-# never sees a self-triggered change and there is nothing to wait out.
-rm -f $DARKMODE_LOCK
 
 set pipeline_end (date +%s%3N)
 set total_ms (math "$pipeline_end - $pipeline_start")
