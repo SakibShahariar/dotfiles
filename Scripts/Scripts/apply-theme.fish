@@ -8,15 +8,10 @@
 # ======================
 # ⚙️ CONFIG
 # ======================
-set -g DARKMODE_LOCK /tmp/.dark-mode-self-toggle.lock
 set -g THEMES_DIR ~/.config/matugen/themes
 set -g WALLPAPER_MAP ~/.config/matugen/wallpaper_map.json
 set -g WALLPAPER_DIR /mnt/Storage/Wallpapers
 set -g HOOKS_DIR ~/.config/matugen/post-hook-scripts
-
-function _cleanup_lock --on-event fish_exit
-    rm -f $DARKMODE_LOCK
-end
 
 set spinner "globe"
 
@@ -142,7 +137,7 @@ function run_gnome_settings
 end
 
 function run_sync_darkreader
-    set -l DB "/home/sakib/.zen/xm5pwzyv.test/storage-sync-v2.sqlite"
+    set -l DB "$HOME/.zen/xm5pwzyv.test/storage-sync-v2.sqlite"
 
     if test -f $DB
         load_matugen_colors; or return
@@ -244,7 +239,7 @@ if test -z "$wallpaper"; and test -f "$WALLPAPER_MAP"
 end
 
 if test -z "$wallpaper"
-    set -l pool (find $WALLPAPER_DIR -maxdepth 1 -type f \
+    set -l pool (find -L "$WALLPAPER_DIR" -maxdepth 1 -type f \
         \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) 2>/dev/null)
     if test (count $pool) -gt 0
         set wallpaper (random choice $pool)
@@ -261,8 +256,6 @@ end
 # 🚀 EXECUTION PIPELINE
 # ======================
 set pipeline_start (date +%s%3N)
-
-touch $DARKMODE_LOCK
 
 # 1. Fire off wallpaper update in the background simultaneously with Matugen
 run_apply_wallpaper "$wallpaper" &
@@ -317,9 +310,6 @@ if set -q ACCENT_PID
 end
 
 echo "Applied theme for: $mode"
-
-sleep 0.1
-rm -f $DARKMODE_LOCK
 
 set -l pipeline_end (date +%s%3N)
 set -l total_ms (math "$pipeline_end - $pipeline_start")
