@@ -2,7 +2,7 @@
 
 # Preview chosen matugen schemes on one wallpaper, one by one, through
 # the full matugen.fish pipeline, and save the kept scheme to
-# wallpaper_schemes.json. Schemes to try are picked at session start.
+# wallpaper_schemes.json. Schemes are picked one at a time in-session.
 #
 # Usage:
 #   try-schemes.fish <wallpaper>   # session for this wallpaper
@@ -182,41 +182,39 @@ set -g SESSION_WALL "$wall"
 echo -e "$IC_ACC$IC_IMAGE$IC_RESET Trying schemes for: $wall"
 echo -e "$IC_ACC$IC_IMAGE$IC_RESET Currently effective: $original"
 
-# Let the user choose which schemes to try, in selection order.
-refresh_gum_colors
-set -l trial_order (gum choose --no-limit --ordered --cursor "$IC_POINTER" \
-    --header "Choose schemes to try (current: $original)" \
-    --cursor.background "$GUM_PRIMARY" \
-    --cursor.foreground "$GUM_ON_PRIMARY" \
-    --header.foreground "$GUM_PRIMARY" \
-    --item.foreground "$GUM_ON_SURFACE" \
-    $all_schemes)
-set -l pick_status $status
-if test $pick_status -ne 0 -o (count $trial_order) -eq 0 -o -z "$trial_order[1]"
-    echo -e "$IC_ACC$IC_WARN$IC_RESET No schemes selected — stopping session."
-    exit 0
-end
-set -g SESSION_ACTIVE 1
-
+# Choose-a-scheme loop: pick one scheme, preview it, then keep it,
+# choose another, or stop (restoring the original on exit).
 set -l kept ""
-set -l idx 0
-for scheme in $trial_order
-    set idx (math $idx + 1)
-    echo -e "\n$IC_ACC$IC_IMAGE$IC_RESET Trying $scheme ($idx/"(count $trial_order)")..."
-    env MATUGEN_SCHEME=$scheme fish "$matugen_script" "$wall"
-    set -l pipe_status $status
-    if test $pipe_status -ne 0
-        echo -e "$IC_ACC$IC_WARN$IC_RESET Pipeline failed for $scheme (exit $pipe_status) — aborting session."
-        exit $pipe_status
-    end
-
+while test -z "$kept"
     refresh_gum_colors
-    set choice (gum choose --cursor "$IC_POINTER" --header "Scheme $scheme applied — keep it?" \
+    set -l chosen (gum choose --cursor "$IC_POINTER" --header "Choose a scheme to test (current: $original)" \
         --cursor.background "$GUM_PRIMARY" \
         --cursor.foreground "$GUM_ON_PRIMARY" \
         --header.foreground "$GUM_PRIMARY" \
         --item.foreground "$GUM_ON_SURFACE" \
-        "Next scheme" "Keep this scheme" "Stop without saving")
+        $all_schemes)
+    set -l pick_status $status
+    if test $pick_status -ne 0 -o -z "$chosen"
+        echo -e "$IC_ACC$IC_WARN$IC_RESET Selection cancelled — stopping session."
+        exit 0
+    end
+    set -g SESSION_ACTIVE 1
+
+    echo -e "\n$IC_ACC$IC_IMAGE$IC_RESET Trying $chosen..."
+    env MATUGEN_SCHEME=$chosen fish "$matugen_script" "$wall"
+    set -l pipe_status $status
+    if test $pipe_status -ne 0
+        echo -e "$IC_ACC$IC_WARN$IC_RESET Pipeline failed for $chosen (exit $pipe_status) — aborting session."
+        exit $pipe_status
+    end
+
+    refresh_gum_colors
+    set choice (gum choose --cursor "$IC_POINTER" --header "Scheme $chosen applied — what now?" \
+        --cursor.background "$GUM_PRIMARY" \
+        --cursor.foreground "$GUM_ON_PRIMARY" \
+        --header.foreground "$GUM_PRIMARY" \
+        --item.foreground "$GUM_ON_SURFACE" \
+        "Keep this scheme" "Choose another scheme" "Stop without saving")
     set -l gum_status $status
     if test $gum_status -ne 0 -o -z "$choice"
         echo -e "$IC_ACC$IC_WARN$IC_RESET Selection cancelled — stopping session."
@@ -225,38 +223,12 @@ for scheme in $trial_order
 
     switch $choice
         case "Keep this scheme"
-            set kept "$scheme"
-            break
+            set kept "$chosen"
         case "Stop without saving"
             echo -e "$IC_ACC$IC_FLAG$IC_RESET Stopping without saving."
             exit 0
     end
-end
-
-if test -z "$kept"
-    refresh_gum_colors
-    set choice (gum choose --cursor "$IC_POINTER" --header "No scheme kept — what now?" \
-        --cursor.background "$GUM_PRIMARY" \
-        --cursor.foreground "$GUM_ON_PRIMARY" \
-        --header.foreground "$GUM_PRIMARY" \
-        --item.foreground "$GUM_ON_SURFACE" \
-        "Keep last tried scheme ($scheme)" "Restore $original" "Decide later (don't save)")
-    set -l gum_status $status
-    if test $gum_status -ne 0 -o -z "$choice"
-        echo -e "$IC_ACC$IC_WARN$IC_RESET Selection cancelled — restoring $original."
-        exit 0
-    end
-    switch $choice
-        case "Keep last tried scheme ($scheme)"
-            set kept "$scheme"
-        case "Decide later (don't save)"
-            set -g SESSION_ACTIVE 0
-            echo -e "$IC_ACC$IC_FLAG$IC_RESET Left $scheme applied without saving. Re-run matugen.fish to restore $original."
-            exit 0
-        case '*'
-            echo -e "$IC_ACC$IC_FLAG$IC_RESET Restoring $original."
-            exit 0
-    end
+    # "Choose another scheme" falls through to the next loop iteration.
 end
 
 # Kept: the theme is already live from the trial — just persist the choice.
