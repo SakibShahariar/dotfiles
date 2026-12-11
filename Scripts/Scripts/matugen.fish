@@ -183,7 +183,22 @@ set -l IC_POINTER (printf '\uf0a4')   # hand-point-right
 set -l IC_FOLDER (printf '\uf07c')    # folder-open
 set -l IC_DICE (printf '\uf522')      # dice
 if test -z "$wallpaper"
+    # Theme gum with the current matugen palette (the colours the terminal
+    # theme was generated from) instead of gum's built-in purple defaults.
+    load_matugen_colors
+    set -l gum_primary $MC_primary
+    test -n "$gum_primary"; or set gum_primary "#787880"
+    set -l gum_on_primary $MC_on_primary
+    test -n "$gum_on_primary"; or set gum_on_primary "#ffffff"
+    set -l gum_on_surface $MC_on_surface
+    test -n "$gum_on_surface"; or set gum_on_surface "#9a9a9e"
+
+    # gum v2 styles the highlighted row with --cursor.*, not --selected.*
     set choice (gum choose --cursor "$IC_POINTER" --header "Pick your vibe" \
+        --cursor.background "$gum_primary" \
+        --cursor.foreground "$gum_on_primary" \
+        --header.foreground "$gum_primary" \
+        --item.foreground "$gum_on_surface" \
         "$IC_FOLDER Pick Wallpaper" "$IC_DICE Random Wallpaper")
     set -l gum_status $status
     if test $gum_status -ne 0 -o -z "$choice"
