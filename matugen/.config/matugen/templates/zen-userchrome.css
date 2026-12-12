@@ -563,6 +563,10 @@ button.zenux-btn-primary {
   opacity: 1 !important;
 }
 
+#zen-sidebar-foot-buttons .toolbarbutton-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
 /* Tab-list / synced-tab favicons: defaultFavicon.svg uses
    context-fill, which falls back to black without
    -moz-context-properties on the img. Force it (and fill) so
