@@ -166,12 +166,14 @@
   fill: var(--primary) !important;
 }
 
-/* Library button download badge: at full size and Zen's
-   (14px, -8px) offset it collides with the sprite tray icon and
-   reads as a second broken glyph. Shrink it and tuck it closer
-   so it reads as a badge rather than a second icon. */
-#zen-library-button > .toolbarbutton-badge-stack #library-button-badge {
-  --zen-library-badge-x: 10px !important;
-  --zen-library-badge-y: -5px !important;
-  scale: 0.72 !important;
+/* Library button sprite: absolutely positioned with no inset
+   (sits top-left, not centred) at 20px while foot icons are
+   16px (--zen-toolbar-button-size). Centre it and match size. */
+#zen-library-button {
+  --zen-library-sprite-size: 16px !important;
+}
+
+#zen-library-button .zen-library-sprite {
+  inset: 0 !important;
+  margin: auto !important;
 }
