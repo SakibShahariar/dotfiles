@@ -553,6 +553,10 @@ button.zenux-btn-primary {
   display: none !important;
 }
 
+.zen-library-search-box img {
+  opacity: 1 !important;
+}
+
 /* Tab-list / synced-tab favicons: defaultFavicon.svg uses
    context-fill, which falls back to black without
    -moz-context-properties on the img. Force it (and fill) so
