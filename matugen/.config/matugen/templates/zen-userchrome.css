@@ -553,6 +553,17 @@ button.zenux-btn-primary {
   display: none !important;
 }
 
+/* Tab-list / synced-tab favicons: defaultFavicon.svg uses
+   context-fill, which falls back to black without
+   -moz-context-properties on the img. Force it (and fill) so
+   placeholder globes follow the row text colour. */
+.tab-icon-image,
+.fxview-tab-row-favicon,
+[class*="tab-favicon"] {
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+}
+
 .zenux-settings-reset::before {
   content: "" !important;
   width: 16px !important;
