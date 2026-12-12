@@ -582,6 +582,12 @@ button.zenux-btn-primary {
   fill: {{colors.primary.default.hex}} !important;
 }
 
+#zen-library-button .zen-library-sprite,
+#zen-library-button .zen-library-sprite::before {
+  -moz-context-properties: fill !important;
+  fill: {{colors.primary.default.hex}} !important;
+}
+
 /* Tab-list / synced-tab favicons: defaultFavicon.svg uses
    context-fill, which falls back to black without
    -moz-context-properties on the img. Force it (and fill) so
