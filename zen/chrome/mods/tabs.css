@@ -161,3 +161,7 @@
 #zen-sidebar-foot-buttons #downloads-button .toolbarbutton-animatable-box {
   display: none !important;
 }
+
+#zen-sidebar-foot-buttons .toolbarbutton-icon {
+  fill: var(--primary) !important;
+}
