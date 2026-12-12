@@ -153,3 +153,11 @@
   background-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
   opacity: 1 !important;
 }
+
+/* Sidebar-foot downloads button: the start-animation sprite
+   misaligns in the narrow collapsed foot button (circle offset
+   from the tray). Hide the sprite there; tray icon and the
+   progress ring still show state. Toolbar button unaffected. */
+#zen-sidebar-foot-buttons #downloads-button .toolbarbutton-animatable-box {
+  display: none !important;
+}
