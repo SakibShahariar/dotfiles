@@ -166,3 +166,12 @@
   fill: var(--primary) !important;
 }
 
+/* Vertical tabs without a favicon (still loading, or file pages with
+   none): Zen swaps the globe for blank.svg on a toolbar-element
+   background, leaving an empty frame. Restore the stock globe. */
+#tabbrowser-tabs .tabbrowser-tab .tab-icon-image:not([src]),
+#tabbrowser-tabs .tabbrowser-tab .tab-icon-image:-moz-broken {
+  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
+  background: transparent !important;
+}
+
