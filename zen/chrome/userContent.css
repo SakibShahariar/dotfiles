@@ -1,3 +1,24 @@
 @import url("zen-userContent.css");
 
 @import url("content/checkbox-radio.css");
+
+@-moz-document url("about:compat") {
+  body {
+    background-color: #1b1017 !important;
+    color: color-mix(in srgb, #f3dde7 65%, #ffade1 10%, #1b1017 25%) !important;
+  }
+
+  section,
+  article {
+    border-color: rgba(243, 221, 231, 0.15) !important;
+  }
+
+  button {
+    background-color: #33262e !important;
+  }
+
+  .tab.active {
+    color: #ffade1 !important;
+    border-block-end-color: #ffade1 !important;
+  }
+}
