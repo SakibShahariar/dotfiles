@@ -146,6 +146,3 @@ output_path = '~/.zen/xm5pwzyv.test/chrome/zen-userChrome.css'
 input_path = './templates/zen-usercontent.css'
 output_path = '~/.zen/xm5pwzyv.test/chrome/zen-userContent.css'
 
-[templates.zen-agent-compat]
-input_path = './templates/zen-agent-compat.css'
-output_path = '~/.zen/xm5pwzyv.test/chrome/agent-compat.css'
