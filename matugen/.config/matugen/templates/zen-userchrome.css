@@ -629,6 +629,18 @@ button.zenux-btn-primary {
   stroke: color-mix(in srgb, {{colors.primary.default.hex}} 30%, transparent) !important;
 }
 
+.zen-download-box-animation-icon {
+  fill: {{colors.on_primary.default.hex}} !important;
+}
+
+.zen-download-arc-animation-inner-circle {
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+.zen-download-arc-animation-icon {
+  background-color: {{colors.on_primary.default.hex}} !important;
+}
+
 /* Tab-list / synced-tab favicons: defaultFavicon.svg uses
    context-fill, which falls back to black without
    -moz-context-properties on the img. Force it (and fill) so
