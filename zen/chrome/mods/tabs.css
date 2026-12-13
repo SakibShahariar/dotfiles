@@ -172,6 +172,13 @@
   fill-opacity: 1 !important;
 }
 
+/* Unloaded (pending/discarded) tabs: stock Firefox only fades the
+   icon behind a pref gate and never dims the title. Dim both here
+   (not while busy/loading, when the throbber replaces the icon). */
+#tabbrowser-tabs .tabbrowser-tab[pending]:not([busy]) :is(.tab-icon-image, .tab-label-container) {
+  opacity: 0.5 !important;
+}
+
 /* Settings tab: stock settings.svg is a filled proton gear that
    clashes with the New Icons mod's outline style. The mod has no
    gear of its own, so draw the cog in its style (16px, 1.5 stroke). */
