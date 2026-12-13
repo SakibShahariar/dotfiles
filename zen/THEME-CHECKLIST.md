@@ -36,11 +36,9 @@ to force a hot reload.
 - [ ] Workspaces button background; workspace switcher rows
 - [ ] Synced-tab / tab-list placeholder favicons (globe) follow row
       text colour, not black
-- [ ] Favicon-less tabs in the sidebar: `file://` tabs show the
-      document icon, about:/loading tabs show the globe (needs the
-      `file-tab-placeholder` Sine JS mod enabled + Zen restart);
-      about pages with registered icons (Settings gear etc.) show
-      their own icon
+- [ ] Favicon-less tabs in the sidebar: stock Zen blank placeholder
+      accepted (icon-changing dropped 2026-12-13); about pages with
+      registered icons (Settings gear etc.) show their own icon
 
 ## Menus, panels and popups
 
