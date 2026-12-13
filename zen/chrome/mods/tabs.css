@@ -166,4 +166,16 @@
   fill: var(--primary) !important;
 }
 
+/* Favicon-less vertical tabs (loading, file, about without an
+   icon): show the stock globe instead of Zen's blank placeholder.
+   Undim Zen's 50% fill-opacity. */
+#tabbrowser-tabs .tabbrowser-tab .tab-icon-image:not([src]),
+#tabbrowser-tabs .tabbrowser-tab .tab-icon-image:-moz-broken {
+  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
+  background: transparent !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+  fill-opacity: 1 !important;
+}
+
 
