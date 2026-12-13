@@ -4,21 +4,21 @@
 
 @-moz-document url("about:compat") {
   body {
-    background-color: var(--background) !important;
-    color: color-mix(in srgb, var(--on-background) 65%, var(--primary) 10%, var(--background) 25%) !important;
+    background-color: #121414 !important;
+    color: color-mix(in srgb, #e3e2e3 65%, #aaccd8 10%, #121414 25%) !important;
   }
 
   section,
   article {
-    border-color: color-mix(in srgb, var(--on-surface) 15%, transparent) !important;
+    border-color: rgba(227, 226, 227, 0.15) !important;
   }
 
   button {
-    background-color: var(--surface-container-high) !important;
+    background-color: #292a2b !important;
   }
 
   .tab.active {
-    color: var(--primary) !important;
-    border-block-end-color: var(--primary) !important;
+    color: #aaccd8 !important;
+    border-block-end-color: #aaccd8 !important;
   }
 }
