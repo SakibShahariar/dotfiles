@@ -166,6 +166,12 @@
   fill: var(--primary) !important;
 }
 
+/* Zen dims vertical tab icons to 50% (fill-opacity), which fades
+   context-fill icons like the Settings gear next to real favicons. */
+#tabbrowser-tabs .tab-icon-image {
+  fill-opacity: 1 !important;
+}
+
 /* Favicon-less vertical tabs (loading, file, about without an
    icon): show a globe placeholder instead of Zen's blank frame,
    drawn in the New Icons Sine mod's style (16px grid, 1.5 stroke,
