@@ -10,8 +10,3 @@
   --selected-tab-text-color: {{colors.primary.default.hex}} !important;
 }
 
-h2.tab.active[data-l10n-id="label-interventions"],
-h2.tab.active[data-l10n-id="label-smartblock"] {
-  color: {{colors.primary.default.hex}} !important;
-  border-block-end-color: {{colors.primary.default.hex}} !important;
-}
