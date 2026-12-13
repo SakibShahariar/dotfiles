@@ -340,3 +340,9 @@
     border-block-end-color: {{colors.primary.default.hex}} !important;
   }
 }
+
+@-moz-document url("about:profiles") {
+  th {
+    color: {{colors.on_primary.default.hex}} !important;
+  }
+}
