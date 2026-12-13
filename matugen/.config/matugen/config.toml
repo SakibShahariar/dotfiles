@@ -144,5 +144,5 @@ output_path = '~/.zen/xm5pwzyv.test/chrome/zen-userChrome.css'
 
 [templates.zen-usercontent]
 input_path = './templates/zen-usercontent.css'
-output_path = '~/.zen/xm5pwzyv.test/chrome/zen-userContent.css'
+output_path = '~/.zen/xm5pwzyv.test/chrome/userContent.css'
 
