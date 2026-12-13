@@ -6,11 +6,10 @@
 (function () {
   const PREFIX = "[compat-agent-sheet]";
 
-  async function register() {
+  function register() {
     try {
-      const profileDir = await PathUtils.getProfileDir();
       const uri = PathUtils.toFileURI(
-        PathUtils.joinPath(profileDir, "chrome", "agent-compat.css")
+        PathUtils.join(PathUtils.profileDir, "chrome", "agent-compat.css")
       );
       const service = Services.styleSheetService;
       const sheetUri = Services.io.newURI(uri);
