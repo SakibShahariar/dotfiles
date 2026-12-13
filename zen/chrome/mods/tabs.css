@@ -168,15 +168,21 @@
 
 /* Vertical tabs without a favicon: Zen swaps the globe for
    blank.svg on a toolbar-element background, leaving an empty
-   frame. These tabs are mostly local files (a loading web tab
-   shows the throbber instead), so use Zen's page-portrait
-   document icon at normal weight. Undim Zen's 50% fill-opacity. */
+   frame. Base placeholder is the stock globe (about:/loading
+   tabs); file:// tabs, marked by file-tab-placeholder.uc.js,
+   get Zen's page-portrait document icon instead. Undim Zen's
+   50% fill-opacity on the placeholder either way. */
 #tabbrowser-tabs .tabbrowser-tab .tab-icon-image:not([src]),
 #tabbrowser-tabs .tabbrowser-tab .tab-icon-image:-moz-broken {
-  content: url("chrome://browser/skin/zen-icons/page-portrait.svg") !important;
+  content: url("chrome://global/skin/icons/defaultFavicon.svg") !important;
   background: transparent !important;
   -moz-context-properties: fill, fill-opacity !important;
   fill: currentColor !important;
   fill-opacity: 1 !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[data-zen-file-tab="true"] .tab-icon-image:not([src]),
+#tabbrowser-tabs .tabbrowser-tab[data-zen-file-tab="true"] .tab-icon-image:-moz-broken {
+  content: url("chrome://browser/skin/zen-icons/page-portrait.svg") !important;
 }
 
