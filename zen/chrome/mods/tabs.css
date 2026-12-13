@@ -172,6 +172,15 @@
   fill-opacity: 1 !important;
 }
 
+/* Settings tab: stock settings.svg is a filled proton gear that
+   clashes with the New Icons mod's outline style. The mod has no
+   gear of its own, so draw the cog in its style (16px, 1.5 stroke). */
+#tabbrowser-tabs .tab-icon-image[src="chrome://global/skin/icons/settings.svg"] {
+  content: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20width%3D'16'%20height%3D'16'%20viewBox%3D'0%200%2016%2016'%20fill%3D'none'%3E%20%3Cpath%20d%3D'M6.86%203.44L7.14%201.86L8.86%201.86L9.14%203.44L10.42%203.97L11.73%203.05L12.95%204.27L12.03%205.58L12.56%206.86L14.14%207.14L14.14%208.86L12.56%209.14L12.03%2010.42L12.95%2011.73L11.73%2012.95L10.42%2012.03L9.14%2012.56L8.86%2014.14L7.14%2014.14L6.86%2012.56L5.58%2012.03L4.27%2012.95L3.05%2011.73L3.97%2010.42L3.44%209.14L1.86%208.86L1.86%207.14L3.44%206.86L3.97%205.58L3.05%204.27L4.27%203.05L5.58%203.97Z'%20stroke%3D'context-fill'%20stroke-opacity%3D'context-fill-opacity'%20stroke-width%3D'1.5'%20stroke-linejoin%3D'round'/%3E%20%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'2.1'%20stroke%3D'context-fill'%20stroke-opacity%3D'context-fill-opacity'%20stroke-width%3D'1.5'/%3E%20%3C/svg%3E") !important;
+  -moz-context-properties: fill, fill-opacity !important;
+  fill: currentColor !important;
+}
+
 /* Favicon-less vertical tabs (loading, file, about without an
    icon): show a globe placeholder instead of Zen's blank frame,
    drawn in the New Icons Sine mod's style (16px grid, 1.5 stroke,
