@@ -55,7 +55,7 @@ function run_folder_icons
     set -l theme (gsettings get org.gnome.desktop.interface icon-theme | tr -d "'")
     switch $theme
         case Material-Grad
-            bash $script_dir/grad_icon.sh &>/dev/null &
+            bash $HOME/Projects/materialicious/grad_icon.sh &>/dev/null &
         case Material-Solo '*'
             bash $script_dir/folder_icon.sh &>/dev/null &
     end

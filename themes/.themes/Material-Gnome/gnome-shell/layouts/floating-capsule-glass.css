@@ -6,7 +6,7 @@
   width: calc(100% - 60px);
   height: 30px;
   transition: background-color 250ms ease-in-out;
-  color: #ffffff;
+  color: #ffb2bb;
   font-weight: bold;
   font-feature-settings: 'tnum';
   font-size: 10pt;
@@ -26,13 +26,13 @@
   -natural-hpadding: 10px;
   -minimum-hpadding: 10px;
   font-weight: bold;
-  color: #ffffff;
-  background-color: rgba(31, 31, 31, 0.60);
+  color: #ffb2bb;
+  background-color: rgba(38, 29, 30, 0.60);
   transition: all 150ms ease-in-out;
   border-radius: 6px;
   margin: 0 4px;
   padding: 4px 10px;
-  border: 2px solid #ffffff;
+  border: 2px solid #ffb2bb;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   text-shadow: none;
 }
@@ -40,16 +40,16 @@
 .panel-button.clock-display .clock {
   color: inherit !important;
   text-shadow: none !important;
-  background-color: rgba(31, 31, 31, 0.60) !important;
-  border: 2px solid #ffffff !important;
+  background-color: rgba(38, 29, 30, 0.60) !important;
+  border: 2px solid #ffb2bb !important;
   border-radius: 6px !important;
   transition: all 150ms ease-in-out !important;
 }
 
 #panel .panel-button:hover {
-  background-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  border: 2px solid #ffffff;
+  background-color: rgba(255, 178, 187, 0.25);
+  color: #ffb2bb;
+  border: 2px solid #ffb2bb;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
@@ -63,9 +63,9 @@
 #panel .panel-button:focus:hover,
 #panel .panel-button:checked,
 #panel .panel-button:checked:hover {
-  color: #1b1b1b;
-  background-color: #ffffff;
-  border: 2px solid #ffffff !important;
+  color: #561d27;
+  background-color: #ffb2bb;
+  border: 2px solid #ffb2bb !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -73,9 +73,9 @@
 .panel-button.clock-display:overview .clock,
 .panel-button.clock-display:focus .clock,
 .panel-button.clock-display:checked .clock {
-  color: #1b1b1b !important;
-  background-color: #ffffff !important;
-  border: 2px solid #ffffff !important;
+  color: #561d27 !important;
+  background-color: #ffb2bb !important;
+  border: 2px solid #ffb2bb !important;
 }
 
 /* ── LOCK / LOGIN SCREENS ──────────────── */
@@ -83,9 +83,9 @@
 .unlock-screen #panel .panel-button,
 .login-screen #panel .panel-button,
 .lock-screen #panel .panel-button {
-  color: #ffffff;
-  background-color: rgba(31, 31, 31, 0.60);
-  border: 2px solid #ffffff;
+  color: #ffb2bb;
+  background-color: rgba(38, 29, 30, 0.60);
+  border: 2px solid #ffb2bb;
   border-radius: 8px;
   margin: 0 4px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -100,9 +100,9 @@
 .lock-screen #panel .panel-button:focus,
 .lock-screen #panel .panel-button:hover,
 .lock-screen #panel .panel-button:active {
-  color: #1b1b1b;
-  background-color: #ffffff;
-  border-color: #ffffff;
+  color: #561d27;
+  background-color: #ffb2bb;
+  border-color: #ffb2bb;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -138,7 +138,7 @@
   border-radius: 9999px;
   min-width: 8px;
   min-height: 8px;
-  background-color: #ffffff;
+  background-color: #ffb2bb;
 }
 
 /* ── OVERVIEW / LOCK PANEL STATES ──────── */
@@ -160,16 +160,16 @@
 #panel.login-screen StIcon,
 #panel.lock-screen StLabel,
 #panel.lock-screen StIcon {
-  color: #ffffff;
+  color: #ffb2bb;
 }
 
 #panel:overview .panel-button:hover,
 #panel.unlock-screen .panel-button:hover,
 #panel.login-screen .panel-button:hover,
 #panel.lock-screen .panel-button:hover {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.20);
-  border-color: #ffffff;
+  color: #ffb2bb;
+  background-color: rgba(255, 178, 187, 0.20);
+  border-color: #ffb2bb;
 }
 
 #panel:overview .panel-button:hover.clock-display,
@@ -177,15 +177,15 @@
 #panel.login-screen .panel-button:hover.clock-display,
 #panel.lock-screen .panel-button:hover.clock-display {
   box-shadow: none;
-  color: #ffffff;
+  color: #ffb2bb;
 }
 
 #panel:overview .panel-button:hover.clock-display .clock,
 #panel.unlock-screen .panel-button:hover.clock-display .clock,
 #panel.login-screen .panel-button:hover.clock-display .clock,
 #panel.lock-screen .panel-button:hover.clock-display .clock {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.20);
+  color: #ffb2bb;
+  background-color: rgba(255, 178, 187, 0.20);
 }
 
 #panel:overview .panel-button:active,
@@ -204,9 +204,9 @@
 #panel.lock-screen .panel-button:overview,
 #panel.lock-screen .panel-button:focus,
 #panel.lock-screen .panel-button:checked {
-  color: #1b1b1b;
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: #ffffff;
+  color: #561d27;
+  background-color: rgba(255, 178, 187, 0.2);
+  border-color: #ffb2bb;
 }
 
 #panel:overview .panel-button:active.clock-display,
@@ -226,7 +226,7 @@
 #panel.lock-screen .panel-button:focus.clock-display,
 #panel.lock-screen .panel-button:checked.clock-display {
   box-shadow: none;
-  background-color: #ffffff;
+  background-color: #ffb2bb;
 }
 
 #panel:overview .panel-button:active.clock-display .clock,
@@ -245,15 +245,15 @@
 #panel.lock-screen .panel-button:overview.clock-display .clock,
 #panel.lock-screen .panel-button:focus.clock-display .clock,
 #panel.lock-screen .panel-button:checked.clock-display .clock {
-  background-color: #ffffff;
-  color: #1b1b1b;
+  background-color: #ffb2bb;
+  color: #561d27;
 }
 
 #panel:overview .panel-button#panelActivities .workspace-dot,
 #panel.unlock-screen .panel-button#panelActivities .workspace-dot,
 #panel.login-screen .panel-button#panelActivities .workspace-dot,
 #panel.lock-screen .panel-button#panelActivities .workspace-dot {
-  background-color: #ffffff;
+  background-color: #ffb2bb;
 }
 
 #panel:overview .panel-corner,
@@ -302,9 +302,9 @@
 #panel.transparent-panel .panel-button.clock-display:focus,
 #panel.transparent-panel .panel-button.clock-display:checked,
 #panel.transparent-panel .panel-button.clock-display:overview {
-  color: #ffffff !important;
-  background-color: #1f1f1f !important;
-  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffb2bb !important;
+  background-color: #261d1e !important;
+  border: 2px solid rgba(255, 178, 187, 0.3) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
 }
 
@@ -328,9 +328,9 @@
 #panel.transparent-panel .panel-button.clock-display:focus .clock,
 #panel.transparent-panel .panel-button.clock-display:checked .clock,
 #panel.transparent-panel .panel-button.clock-display:overview .clock {
-  color: #ffffff !important;
-  background-color: #1f1f1f !important;
-  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  color: #ffb2bb !important;
+  background-color: #261d1e !important;
+  border: 2px solid rgba(255, 178, 187, 0.3) !important;
 }
 
 
