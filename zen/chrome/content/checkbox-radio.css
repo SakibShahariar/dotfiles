@@ -1,10 +1,13 @@
 @import url("/home/sakib/.config/matugen/matugen-colors.css");
 
-/* Custom checkbox/radio appearance for about: pages. Native
+/* Custom checkbox/radio appearance for about: pages and DevTools. Native
    platform widgets ignore palette changes when unchecked; this
    rebuilds them from Matugen tokens (colours via matugen-colors
    vars, like mods/find-bar.css does for chrome). */
-@-moz-document url-prefix("about:") {
+@-moz-document url-prefix("about:"),
+               url-prefix("devtools://"),
+               url-prefix("chrome://devtools/"),
+               url-prefix("about:devtools") {
   input[type="checkbox"],
   input[type="radio"] {
     appearance: none !important;
