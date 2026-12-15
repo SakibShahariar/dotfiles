@@ -1,11 +1,14 @@
 #!/usr/bin/env -S fish --no-config
 
+# ======================
+# ⚙️ CONFIG
+# ======================
 set wallpaper_dir "/mnt/Storage/Wallpapers"
 
 # Nerd Font icons (built with printf -- fish echo -e has no \u escapes)
-set -g IC_IMAGE (printf '\uf03e')
-set -g IC_WARN  (printf '\uf071')
-set -g IC_FLAG  (printf '\uf11d')
+set -g IC_IMAGE (printf '\uf03e')   # image
+set -g IC_WARN  (printf '\uf071')   # warning triangle
+set -g IC_FLAG  (printf '\uf11d')   # flag-checkered
 
 # Truecolor (24-bit) ANSI prefix + reset for icon glyphs, pulled from the
 # last matugen scheme's primary. Falls back to neutral gray if unavailable.
@@ -20,6 +23,9 @@ if test -f "$css_file"
 end
 test -n "$IC_ACC"; or set -g IC_ACC "\033[38;2;120;120;128m"
 
+# ======================
+# 🧰 NATIVE PIPELINE FUNCTIONS
+# ======================
 function load_wallpapers
     find -L "$wallpaper_dir" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' \)
 end
@@ -158,6 +164,9 @@ function run_sync_zen_boost
     end
 end
 
+# ======================
+# 🎛️ MAIN MENU
+# ======================
 # An optional first argument is an already-selected wallpaper path. Callers
 # such as Wallmat's "Apply wallpaper + Matugen" use it to run this full
 # pipeline without opening the interactive picker.
@@ -171,9 +180,9 @@ if test (count $argv) -gt 0
     set wallpaper (realpath "$provided")
 end
 
-set -l IC_POINTER (printf '\uf0a4')
-set -l IC_FOLDER (printf '\uf07c')
-set -l IC_DICE (printf '\uf522')
+set -l IC_POINTER (printf '\uf0a4')   # hand-point-right
+set -l IC_FOLDER (printf '\uf07c')    # folder-open
+set -l IC_DICE (printf '\uf522')      # dice
 if test -z "$wallpaper"
     # Theme gum with the current matugen palette (the colours the terminal
     # theme was generated from) instead of gum's built-in purple defaults.
@@ -241,6 +250,9 @@ if test -z "$wallpaper"
     exit 1
 end
 
+# ======================
+# 🚀 EXECUTION PIPELINE
+# ======================
 set pipeline_start (date +%s%3N)
 
 # Detect current system mode

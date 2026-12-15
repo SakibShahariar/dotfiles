@@ -41,7 +41,9 @@ import math
 from typing import Dict, Tuple
 
 
+# --------------------------------------------------------------------------
 # sRGB -> XYZ -> CIELAB
+# --------------------------------------------------------------------------
 
 def hex_to_rgb(hex_color: str) -> Tuple[float, float, float]:
     h = hex_color.lstrip("#")
@@ -89,7 +91,9 @@ def hex_to_lab(hex_color: str) -> Tuple[float, float, float]:
     return xyz_to_lab(*rgb_to_xyz(*hex_to_rgb(hex_color)))
 
 
+# --------------------------------------------------------------------------
 # CIEDE2000
+# --------------------------------------------------------------------------
 
 def ciede2000(lab1: Tuple[float, float, float],
               lab2: Tuple[float, float, float],
@@ -177,7 +181,9 @@ def delta_e_hex(hex1: str, hex2: str, kL=1.0, kC=1.0, kH=1.0) -> float:
     return ciede2000(hex_to_lab(hex1), hex_to_lab(hex2), kL, kC, kH)
 
 
+# --------------------------------------------------------------------------
 # Theme matching
+# --------------------------------------------------------------------------
 
 def find_closest_theme(
     target_hex: str,
@@ -218,7 +224,9 @@ def find_closest_theme(
     return best_name, best_score
 
 
+# --------------------------------------------------------------------------
 # CLI
+# --------------------------------------------------------------------------
 
 def _main():
     if len(sys.argv) != 3:
