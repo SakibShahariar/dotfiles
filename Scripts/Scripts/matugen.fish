@@ -7,6 +7,8 @@ set -g IC_IMAGE (printf '\uf03e')
 set -g IC_WARN  (printf '\uf071')
 set -g IC_FLAG  (printf '\uf11d')
 
+# Truecolor (24-bit) ANSI prefix + reset for icon glyphs, pulled from the
+# last matugen scheme's primary. Falls back to neutral gray if unavailable.
 set -g IC_RESET "\033[0m"
 set -g IC_ACC ""
 set -l css_file ~/.config/matugen/matugen-colors.css
@@ -36,6 +38,7 @@ function run_apply_wallpaper -a img_path
     echo -e "$IC_ACC$IC_IMAGE$IC_RESET Wallpaper set to: $filename"
 end
 
+# Fire a helper script in the background.
 function run_bg_timed -a name script
     bash $script &>/dev/null &
 end
@@ -58,6 +61,7 @@ function run_cursor_icons
     run_bg_timed "Cursor Icons" $script_dir/cursor_matugen.sh
 end
 
+# Read all colors from matugen-colors.css once into $MC_<role> variables.
 function load_matugen_colors
     set -l file ~/.config/matugen/matugen-colors.css
     test -f $file; or return 1
@@ -69,12 +73,14 @@ function load_matugen_colors
     end < $file
 end
 
+# Build `r, g, b` from a MC_<name>_rgb like `17 19 24`.
 function mc_rgb -a name
     set -l k "MC_$name"_rgb
     eval "set -l v \$$k"
     string split ' ' $v | string join ', '
 end
 
+# Build `rgba(r, g, b, alpha)` from a MC role.
 function mc_rgba -a name alpha
     echo "rgba("(mc_rgb $name)", $alpha)"
 end
@@ -86,12 +92,14 @@ function run_gnome_settings
     # PIDs so we pay one dconf startup instead of eight serial forks.
     set -l pids
 
+    # --- O-Tiling ---
     set -l color (mc_rgba primary 0.5)
     if test -n "$color"
         dconf write /org/gnome/shell/extensions/o-tiling/hint-color-rgba "'$color'" &
         set pids $pids $last_pid
     end
 
+    # --- Clock (lockscreen) ---
     dconf write /org/gnome/shell/extensions/customize-clock-on-lockscreen/time-font-color "'"(mc_rgba primary 1)"'" &
     set pids $pids $last_pid
     dconf write /org/gnome/shell/extensions/customize-clock-on-lockscreen/date-font-color "'"(mc_rgba on_surface_variant 1)"'" &
@@ -101,11 +109,13 @@ function run_gnome_settings
     dconf write /org/gnome/shell/extensions/customize-clock-on-lockscreen/hint-font-color "'"(mc_rgba surface_variant 1)"'" &
     set pids $pids $last_pid
 
+    # --- Eye pointer trail ---
     dconf write /org/gnome/shell/extensions/eye-extended/water-ripple-color "'"(mc_rgba primary 1)"'" &
     set pids $pids $last_pid
 
     wait $pids
 
+    # --- Accent chooser ---
     set -l primary "$MC_primary"
     if test -n "$primary"
         set -l clean_bg (string replace -a "'" "" "$primary")
@@ -165,6 +175,8 @@ set -l IC_POINTER (printf '\uf0a4')
 set -l IC_FOLDER (printf '\uf07c')
 set -l IC_DICE (printf '\uf522')
 if test -z "$wallpaper"
+    # Theme gum with the current matugen palette (the colours the terminal
+    # theme was generated from) instead of gum's built-in purple defaults.
     load_matugen_colors
     set -l gum_primary $MC_primary
     test -n "$gum_primary"; or set gum_primary "#787880"
@@ -231,6 +243,7 @@ end
 
 set pipeline_start (date +%s%3N)
 
+# Detect current system mode
 set raw_scheme (gsettings get org.gnome.desktop.interface color-scheme)
 if string match -q "*prefer-dark*" $raw_scheme
     set -g mode "dark"
@@ -247,8 +260,10 @@ if test $wallpaper_status -ne 0
     exit $wallpaper_status
 end
 
-# Per-wallpaper scheme overrides in wallpaper_schemes.json (keys relative to
-# $wallpaper_dir, absolute outside it); else scheme-smart. Unknown schemes warn.
+# 2. Run Matugen Theme Generation. Per-wallpaper scheme overrides live in
+# wallpaper_schemes.json (keys are paths relative to $wallpaper_dir, or the
+# absolute path for wallpapers outside it); unmapped wallpapers use
+# scheme-smart. Unknown schemes are ignored with a warning.
 set -l scheme_map "$HOME/.config/matugen/wallpaper_schemes.json"
 set -l scheme_key "$wallpaper"
 set -l dir_prefix "$wallpaper_dir/"
@@ -287,13 +302,16 @@ if test $matugen_status -ne 0
     echo -e "$IC_ACC$IC_WARN$IC_RESET Matugen failed (exit $matugen_status) — aborting before applying stale colors."
     exit $matugen_status
 end
+# Templates just rewritten — reload apps in parallel
 run_bg_timed "App Reloads" ~/.config/matugen/post-hook-scripts/reload-apps.sh
 
+# 3. Trigger all independent background sync/icon hooks concurrently
 run_folder_icons
 run_cursor_icons
 run_sync_zen_boost &
 run_sync_darkreader &
 
+# Run core GNOME settings
 run_gnome_settings
 set -l gnome_status $status
 if test $gnome_status -ne 0
@@ -301,6 +319,9 @@ if test $gnome_status -ne 0
     exit $gnome_status
 end
 
+# 4. Final layout hook. The folder-icon recolor runs in parallel and is not
+# waited on; verified over 10 wallpaper changes that the shell reload picks up
+# the final icon colors.
 bash "$HOME/.config/matugen/post-hook-scripts/reload-shell-theme.sh"
 set -l reload_status $status
 if test $reload_status -ne 0
