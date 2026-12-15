@@ -5,9 +5,6 @@
 # concurrency, but the scheme comes from ~/.config/matugen/themes/*.json
 # instead of an image, and the wallpaper is picked from wallpaper_map.json.
 
-# ======================
-# ⚙️ CONFIG
-# ======================
 set -g THEMES_DIR ~/.config/matugen/themes
 set -g WALLPAPER_MAP ~/.config/matugen/wallpaper_map.json
 set -g WALLPAPER_DIR /mnt/Storage/Wallpapers
@@ -16,11 +13,11 @@ set -g HOOKS_DIR ~/.config/matugen/post-hook-scripts
 set spinner "globe"
 
 # Nerd Font icons (built with printf -- fish echo -e has no \u escapes)
-set -g IC_CLOCK (printf '\uf252')   # stopwatch
-set -g IC_IMAGE (printf '\uf03e')   # image
-set -g IC_WARN  (printf '\uf071')   # warning triangle
-set -g IC_BOLT  (printf '\uf0e7')   # bolt
-set -g IC_FLAG  (printf '\uf11d')   # flag-checkered
+set -g IC_CLOCK (printf '\uf252')
+set -g IC_IMAGE (printf '\uf03e')
+set -g IC_WARN  (printf '\uf071')
+set -g IC_BOLT  (printf '\uf0e7')
+set -g IC_FLAG  (printf '\uf11d')
 
 # Truecolor (24-bit) ANSI prefix + reset for icon glyphs, pulled from the
 # last matugen scheme's primary. Falls back to neutral gray if unavailable.
@@ -35,9 +32,6 @@ if test -f "$css_file"
 end
 test -n "$IC_ACC"; or set -g IC_ACC "\033[38;2;120;120;128m"
 
-# ======================
-# ⏱️ BENCHMARK HELPERS
-# ======================
 # Print the duration between $start_ms and now. Optionally waits for a PID
 # first, so the number is the job's REAL runtime, not just its launch cost.
 function print_time -a name start_ms pid
@@ -56,9 +50,6 @@ function time_block -a name
     print_time $name $start_ms
 end
 
-# ======================
-# 🧰 NATIVE PIPELINE FUNCTIONS
-# ======================
 function run_apply_wallpaper -a img_path
     set -l filename (path basename "$img_path")
     cp "$img_path" ~/.config/background.jpg
@@ -195,9 +186,6 @@ function generate_theme -a theme_name mode
         matugen json "$theme_json_path"
 end
 
-# ======================
-# 🎛️ MAIN ENTRY POINT
-# ======================
 if test -z "$argv[1]"
     echo "Usage: apply-theme.fish <theme_name> [wallpaper_path]"
     exit 1
@@ -252,9 +240,6 @@ if test -z "$wallpaper"
     exit 1
 end
 
-# ======================
-# 🚀 EXECUTION PIPELINE
-# ======================
 set pipeline_start (date +%s%3N)
 
 # 1. Fire off wallpaper update in the background simultaneously with Matugen

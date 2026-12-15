@@ -15,9 +15,7 @@ if ! command -v gum &> /dev/null; then
     sudo dnf install -y gum python3-pip pipx
 fi
 
-# -----------------------------------------------------------------------------
 # BACKUP FUNCTION
-# -----------------------------------------------------------------------------
 backup_extensions() {
     echo "📦 Backing up GNOME extensions..."
     
@@ -33,9 +31,7 @@ backup_extensions() {
     gum style --foreground 2 "✅ Backup complete! Data written through Stow symlink directly into your repo."
 }
 
-# -----------------------------------------------------------------------------
 # RESTORE FUNCTION
-# -----------------------------------------------------------------------------
 restore_extensions() {
     # Verify Stow symlinks are active before running
     if [ ! -f "$LIST_FILE" ] || [ ! -f "$DCONF_FILE" ]; then
@@ -72,9 +68,7 @@ restore_extensions() {
     gum style --foreground 2 "🎉 Restoration finished completely! Please log out and log back in to fully apply changes."
 }
 
-# -----------------------------------------------------------------------------
 # INTERACTIVE GUM MENU
-# -----------------------------------------------------------------------------
 gum style --border normal --margin "1" --padding "1" --border-foreground 4 "🧬 GNOME Extension Sync Tool"
 
 CHOICE=$(gum choose --cursor.foreground="4" "📦 Backup Current Setup" "🚀 Restore From Backup" "❌ Cancel")

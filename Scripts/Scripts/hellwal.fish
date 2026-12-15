@@ -1,8 +1,5 @@
 #!/usr/bin/env -S fish --no-config
 
-# ======================
-# ⚙️ CONFIG
-# ======================
 set -g DARKMODE_LOCK /tmp/.dark-mode-self-toggle.lock
 
 function _cleanup_lock --on-event fish_exit
@@ -13,11 +10,11 @@ set wallpaper_dir "/mnt/Storage/Wallpapers"
 set spinner "globe"
 
 # Nerd Font icons
-set -g IC_CLOCK (printf '\uf252')   # stopwatch
-set -g IC_IMAGE (printf '\uf03e')   # image
-set -g IC_WARN  (printf '\uf071')   # warning triangle
-set -g IC_BOLT  (printf '\uf0e7')   # bolt
-set -g IC_FLAG  (printf '\uf11d')   # flag-checkered
+set -g IC_CLOCK (printf '\uf252')
+set -g IC_IMAGE (printf '\uf03e')
+set -g IC_WARN  (printf '\uf071')
+set -g IC_BOLT  (printf '\uf0e7')
+set -g IC_FLAG  (printf '\uf11d')
 
 # Truecolor accent for icons, pulled from the last hellwal scheme's primary.
 set -g IC_RESET "\033[0m"
@@ -34,9 +31,6 @@ test -n "$IC_ACC"; or set -g IC_ACC "\033[38;2;120;120;128m"
 # hellwal binary: prefer a system install, fall back to the local build.
 set -g HELLWAL_CMD (command -v hellwal); or set -g HELLWAL_CMD "$HOME/hellwal/hellwal"
 
-# ======================
-# ⏱️ BENCHMARK HELPER
-# ======================
 function time_block -a name
     # Execute passed command or function natively. Per-block timing was
     # removed: eight date processes per run cost more than the numbers were
@@ -44,9 +38,6 @@ function time_block -a name
     $argv[2..-1]
 end
 
-# ======================
-# 🧰 NATIVE PIPELINE FUNCTIONS
-# ======================
 function load_wallpapers
     find $wallpaper_dir -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' \)
 end
@@ -180,9 +171,6 @@ function run_sync_zen_boost
     end
 end
 
-# ======================
-# 🎛️ MAIN MENU
-# ======================
 # An optional first argument is an already-selected wallpaper path. Callers
 # such as Wallmat's "Apply wallpaper + Hellwal" use it to run this full
 # pipeline without opening the interactive picker.
@@ -196,9 +184,9 @@ if test (count $argv) -gt 0
     set wallpaper (realpath "$provided")
 end
 
-set -l IC_POINTER (printf '\uf0a4')   # hand-point-right
-set -l IC_FOLDER (printf '\uf07c')    # folder-open
-set -l IC_DICE (printf '\uf522')      # dice
+set -l IC_POINTER (printf '\uf0a4')
+set -l IC_FOLDER (printf '\uf07c')
+set -l IC_DICE (printf '\uf522')
 if test -z "$wallpaper"
     set choice (gum choose --cursor "$IC_POINTER" --header "Pick your vibe (hellwal)" \
         "$IC_FOLDER Pick Wallpaper" "$IC_DICE Random Wallpaper")
@@ -248,9 +236,6 @@ if test -z "$wallpaper"
     exit 1
 end
 
-# ======================
-# 🚀 EXECUTION PIPELINE
-# ======================
 set pipeline_start (date +%s%3N)
 
 touch $DARKMODE_LOCK
