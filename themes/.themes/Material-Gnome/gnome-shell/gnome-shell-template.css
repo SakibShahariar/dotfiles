@@ -4157,8 +4157,8 @@ StWidget.focused .app-grid-running-dot {
 /* Tooltips — style the built-in .tooltip St node to match the theme.
    Without this, tooltips fall back to stock Adwaita colors. */
 .tooltip {
-  color: {{colors.inverse_on_surface.default.hex}};
-  background-color: {{colors.inverse_surface.default.hex}};
+  color: {{colors.on_surface_variant.default.hex}};
+  background-color: {{colors.surface_container_highest.default.hex}};
   border-radius: 12px;
   padding: 6px 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);

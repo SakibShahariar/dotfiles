@@ -4174,8 +4174,8 @@ StWidget.focused .app-grid-running-dot {
 
 /* Tooltips */
 .tooltip {
-  color: {{colors.inverse_on_surface.default.hex}};
-  background-color: {{colors.inverse_surface.default.hex}};
+  color: {{colors.on_surface_variant.default.hex}};
+  background-color: {{colors.surface_container_highest.default.hex}};
   border-radius: 8px;
   padding: 4px 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
