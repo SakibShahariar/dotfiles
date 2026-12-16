@@ -1,11 +1,11 @@
 # Matugen Generated Colors for Fish Shell
-set -g matugen_primary '#ffb3ac'
-set -g matugen_on_primary '#680008'
-set -g matugen_surface '#1e100e'
-set -g matugen_on_surface '#f9dcd9'
+set -g matugen_primary '#80d4d6'
+set -g matugen_on_primary '#003738'
+set -g matugen_surface '#0e1415'
+set -g matugen_on_surface '#dde4e3'
 set -g matugen_error '#ffb4ab'
-set -g matugen_tertiary '#fbb983'
-set -g matugen_outline '#a38b89'
+set -g matugen_tertiary '#b4c8e9'
+set -g matugen_outline '#899392'
 
 # Apply colors to Fish core syntax highlighting
 set -g fish_color_normal $matugen_on_surface

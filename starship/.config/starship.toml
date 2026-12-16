@@ -21,14 +21,14 @@ $character
 [cmd_duration]
 min_time = 1000
 show_milliseconds = false
-style = "#a38b89"
+style = "#899392"
 
 # ─────────────────────────────
 # DIRECTORY
 # ─────────────────────────────
 [directory]
 format = "[$path]($style) "
-style = "bold #ffb3ac"
+style = "bold #80d4d6"
 
 [directory.substitutions]
 "Documents" = "󰈙 "
@@ -43,7 +43,7 @@ style = "bold #ffb3ac"
 # ─────────────────────────────
 [git_branch]
 symbol = " "
-style = "bold #fbb983"
+style = "bold #b4c8e9"
 format = "[$symbol$branch]($style) "
 
 # ─────────────────────────────
@@ -53,12 +53,12 @@ format = "[$symbol$branch]($style) "
 use_git_executable = true
 ignore_submodules = false
 format = "([$all_status$ahead_behind]($style)) "
-style = "bold #f9dcd9"
+style = "bold #dde4e3"
 
-ahead = "[⇡${count}](bold #ffb3ac) "
-modified = "[!${count}](bold #ffdad6) "
-untracked = "[?${count}](bold #f5b9a1) "
-renamed = "[»${count}](bold #ffdbcd) "
+ahead = "[⇡${count}](bold #80d4d6) "
+modified = "[!${count}](bold #9cf1f3) "
+untracked = "[?${count}](bold #b0cccc) "
+renamed = "[»${count}](bold #cce8e8) "
 deleted = "[✘${count}](bold #ffb4ab) "
 
 # ─────────────────────────────
@@ -66,11 +66,11 @@ deleted = "[✘${count}](bold #ffb4ab) "
 # ─────────────────────────────
 [python]
 symbol = "🐍 "
-style = "bold #f99848"
+style = "bold #85a5db"
 
 [nodejs]
 symbol = " "
-style = "bold #f5b9a1"
+style = "bold #b0cccc"
 
 [rust]
 symbol = "🦀 "
@@ -78,27 +78,27 @@ style = "bold #ffb4ab"
 
 [golang]
 symbol = " "
-style = "bold #ffb3ac"
+style = "bold #80d4d6"
 
 # ─────────────────────────────
 # PACKAGE
 # ─────────────────────────────
 [package]
 symbol = "📦 "
-style = "bold #f5b9a1"
+style = "bold #b0cccc"
 
 # ─────────────────────────────
 # USERNAME
 # ─────────────────────────────
 [username]
 format = "[$user]($style) "
-style_user = "bold #f5b9a1"
+style_user = "bold #b0cccc"
 show_always = true
 
 # ─────────────────────────────
 # CHARACTER
 # ─────────────────────────────
 [character]
-success_symbol = "[❯](bold #ffdad6)"
+success_symbol = "[❯](bold #9cf1f3)"
 error_symbol = "[✗](bold #ffb4ab)"
-vimcmd_symbol = "[](bold #fbb983)"
+vimcmd_symbol = "[](bold #b4c8e9)"
