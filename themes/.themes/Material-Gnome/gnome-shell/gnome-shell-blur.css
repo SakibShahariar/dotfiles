@@ -1391,17 +1391,17 @@ StEntry StLabel.hint-text,
 }
 
 .lg-dialog .actor-link {
-  color: #cdc7a3;
+  color: #d2c972;
 }
 
 .lg-dialog .actor-link:hover {
-  color: #cdc7a3;
-  background-color: rgba(205, 199, 163, 0.08);
+  color: #d2c972;
+  background-color: rgba(210, 201, 114, 0.08);
 }
 
 .lg-dialog .actor-link:active {
-  color: #cdc7a3;
-  background-color: rgba(205, 199, 163, 0.12);
+  color: #d2c972;
+  background-color: rgba(210, 201, 114, 0.12);
 }
 
 .lg-dialog .actor-link StIcon {
@@ -1768,7 +1768,7 @@ StEntry StLabel.hint-text,
   font-weight: normal;
   border: none;
   box-shadow: none;
-  color: #4e4800 !important;
+  color: #efe58b !important;
   background-color: rgba(78, 72, 0, 0.3) !important;
   border-radius: 12px 12px 0 0 !important;
 }
@@ -1816,7 +1816,7 @@ StEntry StLabel.hint-text,
 .popup-menu .popup-sub-menu .popup-menu-item:focus,
 .popup-menu .popup-sub-menu .popup-menu-item:hover,
 .popup-menu .popup-sub-menu .popup-menu-item.selected {
-  color: #efe58b !important;
+  color: #d2c972 !important;
   background-color: rgba(210, 201, 114, 0.24) !important;
 }
 
@@ -1826,7 +1826,7 @@ StEntry StLabel.hint-text,
 
 .popup-menu .popup-sub-menu .popup-menu-item:active,
 .popup-menu .popup-sub-menu .popup-menu-item.selected:active {
-  color: #efe58b !important;
+  color: #d2c972 !important;
   background-color: rgba(210, 201, 114, 0.24) !important;
 }
 
@@ -4428,7 +4428,7 @@ StWidget.focused .app-grid-running-dot {
 #dashtodockContainer:overview #dash .app-well-app:active .overview-icon,
 #dashtodockContainer:overview #dash .app-well-app:checked .overview-icon {
   background-color: #d2c972;
-  color: #d2c972;
+  color: #363100;
 }
 
 #dashtodockContainer.opaque #dash .dash-background {
