@@ -2078,7 +2078,7 @@ StScrollBar StButton#hhandle:active {
 /* Slider */
 .slider {
   height: 20px;
-  color: {{colors.on_primary_container.default.hex}};
+  color: {{colors.on_primary.default.hex}};
   -slider-height: 16px;
   -slider-background-color: {{colors.surface_container_highest.default.hex}};
   -slider-border-color: transparent;
@@ -3207,7 +3207,6 @@ StWidget.focused .app-grid-running-dot {
 .message-media-control:active {
   background-color: {{colors.primary.default.hex}};
   color: {{colors.on_primary.default.hex}};
-  color: {{colors.primary.default.hex}};
 }
 
 .message-media-control:insensitive {
