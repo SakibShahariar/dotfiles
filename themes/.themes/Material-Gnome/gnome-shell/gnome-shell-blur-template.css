@@ -1387,17 +1387,17 @@ StEntry StLabel.hint-text,
 }
 
 .lg-dialog .actor-link {
-  color: {{colors.secondary.default.hex}};
+  color: {{colors.primary.default.hex}};
 }
 
 .lg-dialog .actor-link:hover {
-  color: {{colors.secondary.default.hex}};
-  background-color: rgba({{colors.secondary.default.red}}, {{colors.secondary.default.green}}, {{colors.secondary.default.blue}}, 0.08);
+  color: {{colors.primary.default.hex}};
+  background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.08);
 }
 
 .lg-dialog .actor-link:active {
-  color: {{colors.secondary.default.hex}};
-  background-color: rgba({{colors.secondary.default.red}}, {{colors.secondary.default.green}}, {{colors.secondary.default.blue}}, 0.12);
+  color: {{colors.primary.default.hex}};
+  background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.12);
 }
 
 .lg-dialog .actor-link StIcon {
@@ -1761,7 +1761,7 @@ StEntry StLabel.hint-text,
   font-weight: normal;
   border: none;
   box-shadow: none;
-  color: {{colors.primary_container.default.hex}} !important;
+  color: {{colors.on_primary_container.default.hex}} !important;
   background-color: rgba({{colors.primary_container.default.red}}, {{colors.primary_container.default.green}}, {{colors.primary_container.default.blue}}, 0.3) !important;
   border-radius: 12px 12px 0 0 !important;
 }
@@ -1809,7 +1809,7 @@ StEntry StLabel.hint-text,
 .popup-menu .popup-sub-menu .popup-menu-item:focus,
 .popup-menu .popup-sub-menu .popup-menu-item:hover,
 .popup-menu .popup-sub-menu .popup-menu-item.selected {
-  color: {{colors.primary_fixed.default.hex}} !important;
+  color: {{colors.primary.default.hex}} !important;
   background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.24) !important;
 }
 
@@ -1819,7 +1819,7 @@ StEntry StLabel.hint-text,
 
 .popup-menu .popup-sub-menu .popup-menu-item:active,
 .popup-menu .popup-sub-menu .popup-menu-item.selected:active {
-  color: {{colors.primary_fixed.default.hex}} !important;
+  color: {{colors.primary.default.hex}} !important;
   background-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.24) !important;
 }
 
@@ -4344,7 +4344,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.dashtodock #dash .dash-background {
-  background-color: rgba({{colors.on_background.default.red}}, {{colors.on_background.default.green}}, {{colors.on_background.default.blue}}, 0.6);
+  background-color: rgba({{colors.inverse_surface.default.red}}, {{colors.inverse_surface.default.green}}, {{colors.inverse_surface.default.blue}}, 0.6);
 }
 
 #dashtodockContainer #dash .dash-background,
@@ -4410,15 +4410,15 @@ StWidget.focused .app-grid-running-dot {
 #dashtodockContainer:overview #dash .app-well-app:active .overview-icon,
 #dashtodockContainer:overview #dash .app-well-app:checked .overview-icon {
   background-color: {{colors.primary.default.hex}};
-  color: {{colors.primary.default.hex}};
+  color: {{colors.on_primary.default.hex}};
 }
 
 #dashtodockContainer.opaque #dash .dash-background {
-  background-color: rgba({{colors.on_background.default.red}}, {{colors.on_background.default.green}}, {{colors.on_background.default.blue}}, 0.6);
+  background-color: rgba({{colors.inverse_surface.default.red}}, {{colors.inverse_surface.default.green}}, {{colors.inverse_surface.default.blue}}, 0.6);
 }
 
 #dashtodockContainer.transparent #dash .dash-background {
-  background-color: rgba({{colors.on_background.default.red}}, {{colors.on_background.default.green}}, {{colors.on_background.default.blue}}, 0.35);
+  background-color: rgba({{colors.inverse_surface.default.red}}, {{colors.inverse_surface.default.green}}, {{colors.inverse_surface.default.blue}}, 0.35);
 }
 
 #dashtodockContainer.opaque:overview #dash .dash-background,
@@ -4430,7 +4430,7 @@ StWidget.focused .app-grid-running-dot {
 #dashtodockContainer.extended:overview #dash .dash-background,
 #dashtodockContainer.opaque.extended:overview #dash .dash-background,
 #dashtodockContainer.transparent.extended:overview #dash .dash-background {
-  background-color: rgba({{colors.on_background.default.red}}, {{colors.on_background.default.green}}, {{colors.on_background.default.blue}}, 0.6);
+  background-color: rgba({{colors.inverse_surface.default.red}}, {{colors.inverse_surface.default.green}}, {{colors.inverse_surface.default.blue}}, 0.6);
 }
 
 #dashtodockContainer.running-dots .dash-item-container > StButton,
