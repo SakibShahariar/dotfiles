@@ -93,7 +93,9 @@
  ***************/
 .background {
   background-color: var(--background);
-  color: var(--primary);
+  /* default inherited text color: on_surface_variant instead of
+     primary (too much everywhere) or on_surface (too white) */
+  color: var(--on_surface_variant);
 }
 
 #desktopwindow.background {
