@@ -9812,3 +9812,18 @@ windowcontrols > button:hover > image {
   border-radius: 100%;
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 15%, transparent);
 }
+
+/* Amberol playback controls: the 24px button/image-button minimums
+   above (user-stylesheet priority) override libadwaita's 34px
+   circular minimum and Amberol's 48px .large play button, leaving
+   glyphs with only ~5px padding inside their circles. Restore the
+   intended sizes, scoped to the playback control bar. */
+playbackcontrol button.circular {
+  min-width: 34px;
+  min-height: 34px;
+}
+
+playbackcontrol button.circular.large {
+  min-width: 48px;
+  min-height: 48px;
+}
