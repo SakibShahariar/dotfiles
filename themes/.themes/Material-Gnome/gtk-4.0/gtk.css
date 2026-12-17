@@ -678,10 +678,14 @@ button:checked {
               color            0.2s cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Icons/labels in a checked button must follow the button's own color:
+   solid-primary contexts set --on_primary, tonal contexts (headerbar,
+   flat, list, pathbar...) set --primary. Forcing --on_primary here
+   made icons nearly invisible on tonal/dark backgrounds. */
 button:checked label,
 button:checked image,
 button:checked .icon {
-  color: var(--on_primary);
+  color: inherit;
 }
 
 button:checked:hover {
@@ -709,11 +713,15 @@ box.search box.horizontal button.toggle:focus label {
 
 dropdown button.toggle:hover label,
 dropdown button.toggle:checked label {
-  color: var(--on_primary);
+  color: inherit;
 }
 
+/* :checked excluded from the generic button rule below so the generic
+   checked style (button:checked above) applies; context rules with
+   higher specificity (headerbar, flat, list, pathbar, stackswitcher,
+   card...) still override it with their tonal/solid variants. */
 headerbar popover.background button.image-button:not(.suggested-action):not(.destructive-action):not(.flat),
-button:not(.destructive-action) {
+button:not(.destructive-action):not(:checked) {
   color: var(--primary);
   background-color: var(--surface_container_highest);
   outline-offset: 2px;
