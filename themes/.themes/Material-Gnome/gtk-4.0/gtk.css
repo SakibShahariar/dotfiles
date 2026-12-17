@@ -9817,13 +9817,26 @@ windowcontrols > button:hover > image {
    above (user-stylesheet priority) override libadwaita's 34px
    circular minimum and Amberol's 48px .large play button, leaving
    glyphs with only ~5px padding inside their circles. Restore the
-   intended sizes, scoped to the playback control bar. */
-playbackcontrol button.circular {
+   intended sizes, scoped to the playback control bar. The flat
+   volume button is excluded: it is glyph-only by design, matching
+   the adjacent high-volume image. */
+playbackcontrol button.circular:not(.flat) {
   min-width: 34px;
   min-height: 34px;
+  /* theme's 12px/16px button radius (above) would otherwise make
+     enlarged circular buttons look like rounded squares */
+  border-radius: 9999px;
 }
 
 playbackcontrol button.circular.large {
   min-width: 48px;
   min-height: 48px;
+  border-radius: 9999px;
+}
+
+playbackcontrol menubutton.circular,
+playbackcontrol menubutton > button {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 9999px;
 }
