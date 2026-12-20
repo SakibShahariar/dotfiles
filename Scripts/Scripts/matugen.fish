@@ -56,6 +56,9 @@ function run_folder_icons
     switch $theme
         case Material-Grad
             bash $HOME/Projects/materialicious/grad_icon.sh &>/dev/null &
+        # Before the Material-Solo '*' catch-all, or it would never match.
+        case ii-icon-pack
+            bash $script_dir/ii_icon.sh &>/dev/null &
         case Material-Solo '*'
             bash $script_dir/folder_icon.sh &>/dev/null &
     end
