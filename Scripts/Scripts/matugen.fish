@@ -54,6 +54,8 @@ function run_folder_icons
     set -g FOLDER_ICONS_PID ""
     set -l theme (gsettings get org.gnome.desktop.interface icon-theme | tr -d "'")
     switch $theme
+        # grad_icon.sh also regenerates the baked folder/mimetype icons
+        # in Solo/Grad via step 6b.
         case Material-Grad
             bash $HOME/Projects/materialicious/grad_icon.sh &>/dev/null &
         # Before the Material-Solo '*' catch-all, or it would never match.
@@ -61,6 +63,7 @@ function run_folder_icons
             bash $script_dir/ii_icon.sh &>/dev/null &
         case Material-Solo '*'
             bash $script_dir/folder_icon.sh &>/dev/null &
+            bash $HOME/Projects/materialicious/tools/material-folder/regenerate-from-matugen.sh &>/dev/null &
     end
     set -g FOLDER_ICONS_PID $last_pid
 end
