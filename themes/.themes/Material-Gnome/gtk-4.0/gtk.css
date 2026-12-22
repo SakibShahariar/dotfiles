@@ -170,6 +170,9 @@ preedit.compose-error {
 
 textview text {
   background-color: var(--surface_container_low);
+  /* .view sets color: var(--primary); Chromium uses this node's color for
+     selected text in the address bar, which is highlighted in primary too. */
+  color: var(--on_surface);
   transition: background-color 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
