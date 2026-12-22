@@ -3,7 +3,6 @@
   background-color: transparent;
   border: none;
   box-shadow: none;
-  width: calc(100% - 60px);
   height: 30px;
   transition: background-color 250ms ease-in-out;
   color: {{colors.on_surface.default.hex}};

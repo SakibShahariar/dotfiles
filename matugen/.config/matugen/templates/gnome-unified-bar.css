@@ -3,7 +3,6 @@
   background-color: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.75);
   border: none;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-  width: calc(100% - 60px);
   height: 32px;
   transition: background-color 250ms ease-in-out;
   color: {{colors.primary.default.hex}};
