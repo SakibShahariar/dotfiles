@@ -17,6 +17,13 @@ fi
     cat "$T/layouts/active-layout.css"
 } > "$T/gnome-shell.css"
 
+# Sync cursor/gtk/icon/shell themes to the greeter once per theme change.
+# This replaces cursor-watch.path, which fired on every single dconf write
+# (a burst of theme writes ran it dozens of times); systemd coalesces starts
+# while the oneshot is active, so a burst yields at most one extra (no-op)
+# run thanks to the script's up-to-date checks.
+systemctl --user start --no-block cursor-watch.service 2>/dev/null || true
+
 # Reload the merged stylesheet in the shell.
 #
 # The user-theme extension reloads the theme whenever its `name` setting
