@@ -176,6 +176,15 @@ textview text {
   transition: background-color 0.3s cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Chromium queries the selected-text color on a synthetic
+   "textview.view:focus:focus-within text:focus:focus-within" path, and the
+   highlight is primary - so use the dark on-primary there. A real text view
+   never puts :focus-within on its text node (only the textview itself has
+   focus), so ordinary text is unaffected. */
+textview text:focus-within {
+  color: var(--on_primary);
+}
+
 textview border {
   background-color: var(--surface_container);
   color: var(--outline_variant);
@@ -726,7 +735,7 @@ dropdown button.toggle:checked label {
    higher specificity (headerbar, flat, list, pathbar, stackswitcher,
    card...) still override it with their tonal/solid variants. */
 headerbar popover.background button.image-button:not(.suggested-action):not(.destructive-action):not(.flat),
-button:not(.destructive-action):not(:checked) {
+button:not(.destructive-action):not(:checked):not(.accent-button) {
   color: var(--primary);
   background-color: var(--surface_container_highest);
   outline-offset: 2px;
