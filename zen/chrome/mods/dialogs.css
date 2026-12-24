@@ -36,3 +36,11 @@ button[part="dialog-button"]:focus-visible {
 .dialog-button-box .button-spacer {
   display: none !important;
 }
+
+/* Firefox's native prompt dialogs use .dialogBox rather than Zen's
+   custom .dialogFrame. Keep both dialog families on the same overlay
+   shape without changing their layout or button behavior. */
+.dialogBox {
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+  box-sizing: border-box !important;
+}
