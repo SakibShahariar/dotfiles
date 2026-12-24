@@ -8,6 +8,7 @@
 @import url("compat.css");
 @import url("pip.css");
 @import url("ui.css");
+@import url("toasts.css");
 
 /* Geometry-only shape scale. Palette and color ownership remain in Matugen. */
 :root {
