@@ -63,10 +63,10 @@ toolbar .toolbarbutton-1 > .toolbarbutton-icon {
   fill: {{colors.primary.default.hex}} !important;
 }
 
-#contentAreaContextMenu menuitem[_focused="true"],
-#contentAreaContextMenu menu[_focused="true"],
-#contentAreaContextMenu menuitem:hover,
-#contentAreaContextMenu menu:hover {
+#contentAreaContextMenu menuitem[_focused="true"]:not([disabled]),
+#contentAreaContextMenu menu[_focused="true"]:not([disabled]),
+#contentAreaContextMenu menuitem:hover:not([disabled]),
+#contentAreaContextMenu menu:hover:not([disabled]) {
   background-color: {{colors.primary.default.hex}} !important;
   color: {{colors.on_primary.default.hex}} !important;
 }
