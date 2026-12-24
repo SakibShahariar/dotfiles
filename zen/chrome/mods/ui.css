@@ -23,6 +23,14 @@ tooltip {
   box-sizing: border-box !important;
 }
 
+/* Fullscreen and pointer-lock warning: compact pill geometry.
+   The Matugen template continues to own its background and text colours. */
+.pointerlockfswarning {
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  box-sizing: border-box !important;
+}
+
 /* Submenu chevrons on highlighted parents: full opacity
    (fill colour in template). */
 menupopup menu[aria-expanded="true"]::after,
