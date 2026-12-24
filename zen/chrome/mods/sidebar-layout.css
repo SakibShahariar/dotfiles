@@ -19,8 +19,8 @@
 #zen-workspaces-button,
 #zen-sidebar-top-buttons .toolbarbutton-1,
 #zen-sidebar-foot-buttons .toolbarbutton-1 {
-  min-width: 32px !important;
-  min-height: 32px !important;
+  min-width: var(--zen-control-height-compact, 32px) !important;
+  min-height: var(--zen-control-height-compact, 32px) !important;
   border-radius: var(--zen-shape-control, 8px) !important;
   box-sizing: border-box !important;
 }
