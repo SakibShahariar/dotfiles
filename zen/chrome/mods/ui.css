@@ -1,11 +1,26 @@
 /* Generic Zen UI layout extras (colours live in the Matugen
    template, zen-userchrome.css). */
 
-/* Tooltip frame: width/style/radius (colour in template). */
+/* Tooltip frame: consistent spacing and shape (colour in template). */
 tooltip {
+  padding: 6px 10px !important;
   border-width: 1px !important;
   border-style: solid !important;
   border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Link/loading status surface: give the label the same compact
+   surface treatment used by the other transient overlays. */
+#statuspanel {
+  padding: 4px !important;
+  box-sizing: border-box !important;
+}
+
+#statuspanel > #statuspanel-label {
+  padding: 4px 10px !important;
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
 }
 
 /* Submenu chevrons on highlighted parents: full opacity
