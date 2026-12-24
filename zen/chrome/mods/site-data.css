@@ -15,7 +15,7 @@
 
 /* Keep the panel's bottom actions aligned with the shared control shape. */
 #zen-site-data-footer > toolbarbutton {
-  min-height: 32px !important;
+  min-height: var(--zen-control-height-compact, 32px) !important;
   border-radius: var(--zen-shape-control, 8px) !important;
   box-sizing: border-box !important;
 }
