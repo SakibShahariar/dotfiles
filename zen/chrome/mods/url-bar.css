@@ -155,6 +155,15 @@
   animation-delay: 0.2s;
 }
 
+/* Reduced motion disables the entrance animation globally. Do not leave
+   result rows at the animation's initial opacity when that happens. */
+@media (prefers-reduced-motion: reduce) {
+  #urlbar-results .urlbarView-row {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Row hover glow (primary-tinted, softened) */
 #urlbar[open] #urlbar-results > * {
   position: relative;
