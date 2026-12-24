@@ -213,3 +213,18 @@
 }
 
 
+
+
+/* Tab rules use component-level !important transitions, so the global
+   reduced-motion rule alone cannot override them. */
+@media (prefers-reduced-motion: reduce) {
+  #tabbrowser-tabs *,
+  #tabbrowser-tabs *::before,
+  #tabbrowser-tabs *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
