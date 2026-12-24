@@ -12,13 +12,13 @@
 }
 
 .zen-library-search-top .zen-library-search-box {
-  min-height: var(--zen-content-control-height, 36px) !important;
+  min-height: var(--zen-control-height, 36px) !important;
   box-sizing: border-box !important;
 }
 
 .zen-library-search-top .zen-library-filter-button {
-  width: var(--zen-content-control-height, 36px) !important;
-  min-width: var(--zen-content-control-height, 36px) !important;
-  height: var(--zen-content-control-height, 36px) !important;
+  width: var(--zen-control-height, 36px) !important;
+  min-width: var(--zen-control-height, 36px) !important;
+  height: var(--zen-control-height, 36px) !important;
   box-sizing: border-box !important;
 }
