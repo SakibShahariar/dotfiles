@@ -1,0 +1,5 @@
+/* Browser notification geometry only. Palette remains owned by Matugen and Zen. */
+.notificationbox-stack[notificationside="top"] notification-message {
+  border-radius: var(--zen-shape-surface, 12px) !important;
+  box-sizing: border-box !important;
+}
