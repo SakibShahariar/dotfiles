@@ -28,8 +28,8 @@
     border-radius: 50% !important;
   }
 
-  input[type="checkbox"]:hover,
-  input[type="radio"]:hover {
+  input[type="checkbox"]:not(:disabled):hover,
+  input[type="radio"]:not(:disabled):hover {
     border-color: var(--primary) !important;
   }
 
