@@ -1,9 +1,26 @@
-/* Site-data panel geometry only. Palette and icon styling remain owned by Matugen/Zen. */
+/* Site-data panel geometry inspired by Zen GNOME's compact action layout.
+ * Palette and icon styling remain owned by Matugen/Zen. */
 
 /* Scope the overlay shape to Zen's dedicated site-data panel. */
 #zen-unified-site-data-panel::part(content) {
   border-radius: var(--zen-shape-overlay, 16px) !important;
   box-sizing: border-box !important;
+}
+
+/* Keep the panel's header and addon actions on the same compact control grid. */
+#zen-site-data-header toolbarbutton,
+#zen-site-data-addons toolbaritem,
+#zen-site-data-addons vbox > toolbarbutton,
+#zen-site-data-footer > toolbarbutton {
+  min-height: var(--zen-control-height-compact, 32px) !important;
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
+
+#zen-site-data-header toolbarbutton::before,
+#zen-site-data-addons toolbaritem::before,
+#zen-site-data-addons vbox > toolbarbutton::before {
+  border-radius: var(--zen-shape-control, 8px) !important;
 }
 
 /* Permission and Boost rows are interactive state controls. */
@@ -13,11 +30,17 @@
   box-sizing: border-box !important;
 }
 
-/* Keep the panel's bottom actions aligned with the shared control shape. */
-#zen-site-data-footer > toolbarbutton {
+.permission-popup-permission-item toolbarbutton,
+.permission-popup-boost-item toolbarbutton {
+  min-width: var(--zen-control-height-compact, 32px) !important;
   min-height: var(--zen-control-height-compact, 32px) !important;
   border-radius: var(--zen-shape-control, 8px) !important;
   box-sizing: border-box !important;
+}
+
+/* Keep the panel's bottom actions aligned with the shared control shape. */
+#zen-site-data-footer > toolbarbutton {
+  min-height: var(--zen-control-height-compact, 32px) !important;
 }
 
 /* Extension shortcuts are compact interactive tiles in the panel. */
@@ -27,11 +50,13 @@
   box-sizing: border-box !important;
 }
 
-
 /* Keep keyboard navigation visible across permission rows, extension
    shortcuts, and the panel's footer actions. */
 .permission-popup-permission-item:focus-visible,
 .permission-popup-boost-item:focus-visible,
+.permission-popup-permission-item toolbarbutton:focus-visible,
+.permission-popup-boost-item toolbarbutton:focus-visible,
+#zen-site-data-header toolbarbutton:focus-visible,
 #zen-site-data-footer > toolbarbutton:focus-visible,
 #zen-site-data-addons .unified-extensions-item:focus-visible,
 #zen-site-data-addons #zen-site-data-new-addon-button:focus-visible {
