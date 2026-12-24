@@ -26,3 +26,15 @@
   border-radius: var(--zen-shape-control, 8px) !important;
   box-sizing: border-box !important;
 }
+
+
+/* Keep keyboard navigation visible across permission rows, extension
+   shortcuts, and the panel's footer actions. */
+.permission-popup-permission-item:focus-visible,
+.permission-popup-boost-item:focus-visible,
+#zen-site-data-footer > toolbarbutton:focus-visible,
+#zen-site-data-addons .unified-extensions-item:focus-visible,
+#zen-site-data-addons #zen-site-data-new-addon-button:focus-visible {
+  outline: var(--focus-outline, 2px solid var(--primary)) !important;
+  outline-offset: -2px !important;
+}
