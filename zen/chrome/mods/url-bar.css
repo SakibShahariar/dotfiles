@@ -251,3 +251,31 @@
 #urlbar:not([searchmode]) #urlbar-search-mode-indicator {
   display: none !important;
 }
+
+/* Segmented, pill-shaped metadata and action affordances.
+   Inspired by GNOME's omnibox badges; Matugen retains ownership of fills
+   and text colours, while Zen retains the result-row layout. */
+#urlbar-search-mode-indicator,
+#urlbar-label-box,
+#zen-site-search-hint kbd,
+#urlbar-results .urlbarView-row[has-action] .urlbarView-action,
+#urlbar-results .urlbarView-prettyName,
+#urlbar-results .urlbarView-shortcutContent {
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep action labels compact without forcing a fixed result-row height. */
+#urlbar-results .urlbarView-row[has-action] .urlbarView-action,
+#urlbar-results .urlbarView-prettyName,
+#urlbar-results .urlbarView-shortcutContent {
+  min-height: 22px !important;
+  padding-inline: 8px !important;
+}
+
+/* The per-result overflow control is a discrete icon action, not a
+   full-width row button. Preserve its intrinsic layout and hit target. */
+#urlbar-results .urlbarView-button-result-menu {
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  box-sizing: border-box !important;
+}
