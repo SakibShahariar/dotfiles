@@ -18,7 +18,12 @@
   --zen-shape-control: 8px;
   --zen-shape-surface: 12px;
   --zen-shape-overlay: 16px;
+  --zen-shape-pill: 999px;
+
+  --zen-control-height-compact: 32px;
   --zen-control-height: 36px;
+  --zen-tab-height: 34px;
+  --zen-tab-gap: 2px;
 
   /* Shared motion durations, following GNOME's centralized timing approach. */
   --zen-motion-micro: 80ms;
