@@ -22,3 +22,17 @@ button[part="dialog-button"]:focus-visible {
   outline: var(--focus-outline, 2px solid var(--primary)) !important;
   outline-offset: -2px !important;
 }
+
+/* GNOME groups dialog actions as one compact action row. Keep Zen's
+   button styling and intrinsic sizing; normalize only the row rhythm. */
+.dialog-button-box {
+  gap: 10px !important;
+}
+
+.dialog-button-box > button {
+  margin-inline: 0 !important;
+}
+
+.dialog-button-box .button-spacer {
+  display: none !important;
+}
