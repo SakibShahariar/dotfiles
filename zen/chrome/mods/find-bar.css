@@ -16,7 +16,7 @@ findbar {
     border: none !important;
     background: color-mix(in srgb, var(--surface_container) 88%, transparent) !important;
     backdrop-filter: blur(20px) saturate(130%) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 
+    box-shadow: var(--zen-shadow-overlay, 0 8px 24px rgba(0, 0, 0, 0.35)),
                 0 0 16px color-mix(in srgb, var(--primary) 12%, transparent) !important;
     transition: box-shadow var(--zen-motion-standard) cubic-bezier(0.25, 1, 0.5, 1) !important;
 }
