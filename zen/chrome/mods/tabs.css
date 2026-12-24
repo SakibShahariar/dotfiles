@@ -1,4 +1,4 @@
-/* ============ Pill tabs (Nebula tab-styles, Material-You tint) ============ */
+/* ============ Pill tabs ============ */
 
 .tabbrowser-tab .tab-background {
   border-radius: var(--zen-shape-surface, 12px) !important;
