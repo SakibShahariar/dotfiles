@@ -35,3 +35,10 @@ toolbar .toolbarbutton-1:focus-visible {
   outline: var(--focus-outline, 2px solid var(--primary)) !important;
   outline-offset: -2px !important;
 }
+
+/* GNOME popup menus use softly shaped rows rather than square menu
+   targets. Preserve native menu spacing, separators, and state colours. */
+menupopup :is(menu, menuitem) {
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
