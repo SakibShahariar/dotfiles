@@ -25,6 +25,14 @@
   --zen-tab-height: 34px;
   --zen-tab-gap: 2px;
 
+  /* Shared depth and separator geometry. Shadow colours stay neutral or
+     derive from Matugen surfaces in the component rules. */
+  --zen-border-subtle: 1px;
+  --zen-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --zen-shadow-popup: 0 20px 40px color-mix(in srgb, var(--background) 40%, transparent);
+  --zen-shadow-pip-thumb: 0 1px 4px rgba(0, 0, 0, 0.45);
+  --zen-shadow-pip-tooltip: 0 4px 14px rgba(0, 0, 0, 0.35);
+
   /* Shared motion durations, following GNOME's centralized timing approach. */
   --zen-motion-micro: 80ms;
   --zen-motion-quick: 150ms;
