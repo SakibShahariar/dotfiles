@@ -5,7 +5,7 @@
 tooltip {
   border-width: 1px !important;
   border-style: solid !important;
-  border-radius: 8px !important;
+  border-radius: var(--zen-shape-control, 8px) !important;
 }
 
 /* Submenu chevrons on highlighted parents: full opacity
