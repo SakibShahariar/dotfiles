@@ -9,18 +9,16 @@
   --arrowpanel-background: {{colors.surface_container.default.hex}} !important;
   --panel-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --sidebar-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
-  --zen-main-browser-background: {{colors.background.default.hex}} !important;
-  --zen-main-browser-background-toolbar: {{colors.background.default.hex}} !important;
+  --zen-main-browser-background: color-mix(in srgb, {{colors.background.default.hex}} 70%, transparent) !important;
+  --zen-main-browser-background-toolbar: color-mix(in srgb, {{colors.background.default.hex}} 70%, transparent) !important;
 }
 
 #zen-browser-background {
-  --zen-main-browser-background: {{colors.background.default.hex}} !important;
-  --zen-background-opacity: 1 !important;
+  --zen-main-browser-background: color-mix(in srgb, {{colors.background.default.hex}} 70%, transparent) !important;
 }
 
 #zen-toolbar-background {
-  --zen-main-browser-background-toolbar: {{colors.background.default.hex}} !important;
-  --zen-background-opacity: 1 !important;
+  --zen-main-browser-background-toolbar: color-mix(in srgb, {{colors.background.default.hex}} 70%, transparent) !important;
 }
 
 #zen-workspaces-button {
