@@ -158,3 +158,15 @@ findbar {
 .findbar-find-status {
     display: none !important;
 }
+
+/* Disabled navigation/actions should not look interactive. */
+.findbar-find-previous:disabled,
+.findbar-find-next:disabled,
+.findbar-closebutton:disabled,
+.findbar-find-previous[disabled="true"],
+.findbar-find-next[disabled="true"],
+.findbar-closebutton[disabled="true"] {
+    opacity: 0.45 !important;
+    cursor: default !important;
+    transform: none !important;
+}
