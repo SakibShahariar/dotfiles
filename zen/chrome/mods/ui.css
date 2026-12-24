@@ -14,7 +14,7 @@ tooltip {
    The Matugen template continues to own its background and text colours. */
 .pointerlockfswarning {
   padding: 6px 12px !important;
-  border-radius: 999px !important;
+  border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
 
