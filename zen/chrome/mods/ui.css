@@ -67,3 +67,25 @@ menupopup menuseparator {
   padding-block: 4px !important;
   box-sizing: border-box !important;
 }
+
+/* Experimental frosted-glass surfaces: blur only the content behind the
+   popup surface. Keep the outer native popup shell and its shadow untouched.
+   Matugen remains the source of the underlying surface colour. */
+menupopup::part(content),
+#appMenu-popup::part(content) {
+  background-color: color-mix(
+    in srgb,
+    var(--panel-background-color, var(--arrowpanel-background)) 78%,
+    transparent
+  ) !important;
+  -moz-backdrop-filter: blur(16px) saturate(1.15) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+}
+
+/* Keep nested app-menu views transparent so the frosted panel remains
+   continuous instead of becoming a stack of opaque rectangular layers. */
+#appMenu-popup :is(panelview, .panel-viewstack, .panel-viewcontainer,
+  .PanelUI-subView, .panel-subview-body, .panel-header, .panel-footer) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
