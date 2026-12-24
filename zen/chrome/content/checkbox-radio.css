@@ -49,6 +49,24 @@
     transform: rotate(45deg) !important;
   }
 
+  /* Preserve the native mixed/indeterminate checkbox state after removing
+     platform appearance. */
+  input[type="checkbox"]:indeterminate {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+  }
+
+  input[type="checkbox"]:indeterminate::after {
+    content: "" !important;
+    display: block !important;
+    width: 8px !important;
+    height: 2px !important;
+    margin: 6px auto 0 !important;
+    border: 0 !important;
+    background-color: var(--on_primary) !important;
+    transform: none !important;
+  }
+
   input[type="radio"]:checked {
     background-color: var(--primary) !important;
     border-color: var(--primary) !important;
