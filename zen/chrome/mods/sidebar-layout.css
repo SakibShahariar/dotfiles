@@ -88,3 +88,31 @@
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
+
+/* Match the GNOME reference's workspace jump affordance: it behaves like
+   a compact popup action on hover/press, using browser-native state tokens. */
+.zen-workspace-scroll-to-tab {
+  transition: background-color var(--zen-motion-quick, 150ms) ease !important;
+}
+
+.zen-workspace-scroll-to-tab:hover {
+  background-color: var(--toolbarbutton-background-color-hover, transparent) !important;
+}
+
+.zen-workspace-scroll-to-tab:active {
+  background-color: var(--toolbarbutton-background-color-active, transparent) !important;
+}
+
+/* Sidebar icon surfaces receive the same quiet feedback as toolbar actions;
+   the outer button remains the hit target and keeps its existing geometry. */
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1 > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  transition: background-color var(--zen-motion-quick, 150ms) ease !important;
+}
+
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background-color: var(--toolbarbutton-background-color-hover, transparent) !important;
+}
+
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:active > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background-color: var(--toolbarbutton-background-color-active, transparent) !important;
+}
