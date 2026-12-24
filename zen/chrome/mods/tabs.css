@@ -1,7 +1,7 @@
 /* ============ Pill tabs (Nebula tab-styles, Material-You tint) ============ */
 
 .tabbrowser-tab .tab-background {
-  border-radius: 12px !important;
+  border-radius: var(--zen-shape-surface, 12px) !important;
   position: relative !important;
   box-shadow: 0 0 3px transparent !important;
   transition:
@@ -32,7 +32,7 @@
 .tabbrowser-tab {
   position: relative;
   overflow: hidden;
-  border-radius: 13px;
+  border-radius: var(--zen-shape-surface, 12px);
 }
 
 .tabbrowser-tab::before {
@@ -48,8 +48,8 @@
     color-mix(in srgb, var(--primary) 8%, transparent)
   );
   background-size: 200% 200%;
-  border-radius: 10px;
-  clip-path: inset(0 round 10px);
+  border-radius: var(--zen-shape-control, 8px);
+  clip-path: inset(0 round var(--zen-shape-control, 8px));
   animation: tab-hover-gradient 3.5s linear infinite paused;
   opacity: 0;
   filter: blur(10px);
@@ -138,18 +138,20 @@
 /* ============ Fade-in close button ============ */
 
 .tabbrowser-tab .tab-close-button {
-  border-radius: 10px !important;
+  border-radius: var(--zen-shape-control, 8px) !important;
   opacity: 0 !important;
   transition: opacity 0.25s ease-out !important;
 }
 
 .tabbrowser-tab[selected="true"] .tab-close-button,
 .tabbrowser-tab[visuallyselected="true"] .tab-close-button,
-.tabbrowser-tab:hover .tab-close-button {
+.tabbrowser-tab:hover .tab-close-button,
+.tabbrowser-tab:focus-within .tab-close-button {
   opacity: 0.5 !important;
 }
 
-.tabbrowser-tab .tab-close-button:hover {
+.tabbrowser-tab .tab-close-button:hover,
+.tabbrowser-tab .tab-close-button:focus-visible {
   background-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
   opacity: 1 !important;
 }
