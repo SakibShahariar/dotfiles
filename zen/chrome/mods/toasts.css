@@ -1,0 +1,9 @@
+/* Toast geometry only. Colours remain owned by Matugen and Sine. */
+.zen-toast,
+.sineToast {
+  border-radius: var(--zen-shape-surface, 12px) !important;
+}
+
+.sineToast button {
+  border-radius: var(--zen-shape-control, 8px) !important;
+}
