@@ -106,6 +106,7 @@ findbar {
     justify-content: center !important;
     width: 30px !important;
     height: 30px !important;
+    flex: 0 0 30px !important;
     padding: 0 !important;
     margin: 0 !important;
     border-radius: var(--zen-shape-control, 8px) !important;
