@@ -10,7 +10,7 @@
 }
 
 /* Hover state */
-.tabbrowser-tab:hover .tab-background {
+.tabbrowser-tab:hover:not([selected="true"]):not([visuallyselected="true"]) .tab-background {
   background-color: color-mix(in srgb, var(--primary) 12%, var(--background) 78%) !important;
   box-shadow: 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent) !important;
 }
@@ -160,6 +160,8 @@
 .tabbrowser-tab .tab-close-button:hover,
 .tabbrowser-tab .tab-close-button:focus-visible {
   background-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+  outline: var(--focus-outline, 2px solid var(--primary)) !important;
+  outline-offset: -2px !important;
   opacity: 1 !important;
 }
 
