@@ -1,0 +1,28 @@
+/* Site-data panel geometry only. Palette and icon styling remain owned by Matugen/Zen. */
+
+/* Scope the overlay shape to Zen's dedicated site-data panel. */
+#zen-unified-site-data-panel::part(content) {
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Permission and Boost rows are interactive state controls. */
+.permission-popup-permission-item,
+.permission-popup-boost-item {
+  border-radius: var(--zen-shape-surface, 12px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep the panel's bottom actions aligned with the shared control shape. */
+#zen-site-data-footer > toolbarbutton {
+  min-height: 32px !important;
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Extension shortcuts are compact interactive tiles in the panel. */
+#zen-site-data-addons .unified-extensions-item,
+#zen-site-data-addons #zen-site-data-new-addon-button {
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
