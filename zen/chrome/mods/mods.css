@@ -18,6 +18,7 @@
   --zen-shape-control: 8px;
   --zen-shape-surface: 12px;
   --zen-shape-overlay: 16px;
+  --zen-control-height: 36px;
 }
 
 /* Respect the operating system's reduced-motion preference across this theme. */
