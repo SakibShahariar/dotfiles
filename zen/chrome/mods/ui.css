@@ -28,3 +28,10 @@ menupopup menu[focused="true"]::after,
 menupopup menuitem[aria-expanded="true"] .menu-iconic-text::after {
   fill-opacity: 1 !important;
 }
+
+
+/* Preserve a clear keyboard focus indicator on browser toolbar actions. */
+toolbar .toolbarbutton-1:focus-visible {
+  outline: var(--focus-outline, 2px solid var(--primary)) !important;
+  outline-offset: -2px !important;
+}
