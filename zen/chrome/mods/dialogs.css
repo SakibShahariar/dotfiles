@@ -10,7 +10,7 @@
 /* Keep dialog actions consistently sized without overriding their
    existing background, foreground, default, hover, or active states. */
 button[part="dialog-button"] {
-  min-height: 36px !important;
+  min-height: var(--zen-control-height, 36px) !important;
   padding-inline: 1.2em !important;
   border-radius: var(--zen-shape-control, 8px) !important;
   box-sizing: border-box !important;
