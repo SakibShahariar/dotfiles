@@ -14,8 +14,8 @@
   box-sizing: border-box !important;
 }
 
-/* Keep workspace and sidebar action targets aligned with the control
-   shape scale while preserving Zen's intrinsic toolbar layout. */
+/* Keep workspace and sidebar action targets aligned with the compact
+   GNOME control grid while preserving Zen's intrinsic toolbar layout. */
 #zen-workspaces-button,
 #zen-sidebar-top-buttons .toolbarbutton-1,
 #zen-sidebar-foot-buttons .toolbarbutton-1 {
@@ -25,15 +25,28 @@
   box-sizing: border-box !important;
 }
 
+/* Material-style circular action surfaces sit inside the unchanged
+   rectangular hit targets. Keep the visual shape on the icon layer. */
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1 > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  box-sizing: border-box !important;
+}
+
+#zen-overflow-extensions-list .unified-extensions-item-action-button,
+#zen-overflow-extensions-list .unified-extensions-item-action-button > .toolbarbutton-badge-stack {
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  box-sizing: border-box !important;
+}
+
 /* Compact sidebar: do not impose fixed widths or dimensions here.
    Zen owns collapsed/expanded sizing and hover-reveal behavior. */
-
 
 /* Keyboard focus must remain visible on compact sidebar actions,
    including when the sidebar is collapsed. */
 #zen-workspaces-button:focus-visible,
 #zen-sidebar-top-buttons .toolbarbutton-1:focus-visible,
-#zen-sidebar-foot-buttons .toolbarbutton-1:focus-visible {
+#zen-sidebar-foot-buttons .toolbarbutton-1:focus-visible,
+#zen-overflow-extensions-list .unified-extensions-item-action-button:focus-visible {
   outline: var(--focus-outline, 2px solid var(--primary)) !important;
   outline-offset: -2px !important;
 }
