@@ -3,7 +3,7 @@
    with overflow:hidden — when the two radii differ (was 12px vs 15px),
    the container's clip arc slices the border's corner arcs flat. */
 :root {
-  --urlbar-popup-radius: 15px;
+  --urlbar-popup-radius: var(--zen-shape-overlay, 16px);
 }
 
 #urlbar:not([focused="true"]):not([open="true"]) .urlbar-background {
@@ -44,11 +44,12 @@
 
 /* Real frost: blur + dim the page behind the popup while it's open (no zoom) */
 .browserStack {
-  transition: all 0.3s cubic-bezier(0.175, 0.385, 0.12, 1) !important;
+  /* Avoid animating every property or blurring the entire page surface. */
+  transition: filter 0.2s cubic-bezier(0.175, 0.385, 0.12, 1) !important;
 }
 
 #browser:has(#urlbar[open]) .browserStack {
-  filter: brightness(70%) blur(16px) saturate(140%) !important;
+  filter: brightness(70%) saturate(140%) !important;
 }
 
 /* Rounded open popup */
@@ -149,6 +150,11 @@
   animation-delay: 0.2s;
 }
 
+/* Keep every result visible; rows after the first five share the final stagger. */
+#urlbar-results .urlbarView-row:nth-child(n + 6) {
+  animation-delay: 0.2s;
+}
+
 /* Row hover glow (primary-tinted, softened) */
 #urlbar[open] #urlbar-results > * {
   position: relative;
@@ -169,7 +175,7 @@
   );
   background-size: 300% 100%;
   background-repeat: repeat-x;
-  animation: urlbar-gradient 8s linear infinite;
+  animation: urlbar-gradient 8s linear infinite paused;
   opacity: 0;
   filter: blur(20px);
   transition: opacity 0.5s ease-in-out;
@@ -179,6 +185,7 @@
 
 #urlbar[open] #urlbar-results > *:hover::before {
   opacity: 0.5;
+  animation-play-state: running;
 }
 
 @keyframes urlbar-gradient {
@@ -206,7 +213,7 @@
 #statuspanel > #statuspanel-label {
   border-width: 1px !important;
   border-style: solid !important;
-  border-radius: 12px !important;
+  border-radius: var(--zen-shape-surface, 12px) !important;
   corner-shape: superellipse(1.7) !important;
   padding: 4px 8px 5px !important;
   font-weight: 600 !important;
