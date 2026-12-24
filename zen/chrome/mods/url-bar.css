@@ -82,7 +82,7 @@
   }
 }
 
-/* ---------- Nebula-inspired touches (Material-You tint) ---------- */
+/* ---------- URL bar hover and result styling ---------- */
 
 /* Pill hover state */
 #urlbar:hover:not([open]):not([focused="true"]) .urlbar-background {
