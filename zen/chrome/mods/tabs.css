@@ -27,6 +27,13 @@
   outline: 1px solid color-mix(in srgb, var(--primary) 45%, transparent) !important;
 }
 
+/* Keyboard navigation: keep the focused tab visibly identifiable.
+   Use Zen/Matugen's existing focus token so the palette stays centralized. */
+.tabbrowser-tab:focus-visible .tab-background {
+  outline: var(--focus-outline, 2px solid var(--primary)) !important;
+  outline-offset: -2px !important;
+}
+
 /* ============ Tab hover gradient glow ============ */
 
 .tabbrowser-tab {
