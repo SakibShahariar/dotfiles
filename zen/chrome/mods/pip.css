@@ -31,6 +31,15 @@
     font-variant-numeric: tabular-nums !important;
   }
 
+  /* Use the same Matugen focus token as the browser chrome instead of
+     PiP's hard-coded platform-blue focus ring. */
+  #controls button:focus-visible,
+  #controls input:focus-visible,
+  .switch > input:focus-visible + .slider {
+    outline: var(--focus-outline, 2px solid var(--primary)) !important;
+    outline-offset: 2px !important;
+  }
+
   .control-item:hover::after,
   .control-item:focus-visible::after {
     border-radius: var(--zen-shape-control, 8px) !important;
