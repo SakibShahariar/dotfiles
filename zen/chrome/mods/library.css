@@ -1,0 +1,24 @@
+/* Zen Library geometry inspired by Zen Material and Zen GNOME.
+ * Geometry only: Matugen owns all colours; Zen owns icons and behaviour. */
+
+.zen-library-row,
+.zen-library-download-list-download {
+  border-radius: var(--zen-shape-surface, 12px) !important;
+  box-sizing: border-box !important;
+}
+
+.zen-library-tab::before {
+  border-radius: var(--zen-shape-surface, 12px) !important;
+}
+
+.zen-library-search-top .zen-library-search-box {
+  min-height: var(--zen-content-control-height, 36px) !important;
+  box-sizing: border-box !important;
+}
+
+.zen-library-search-top .zen-library-filter-button {
+  width: var(--zen-content-control-height, 36px) !important;
+  min-width: var(--zen-content-control-height, 36px) !important;
+  height: var(--zen-content-control-height, 36px) !important;
+  box-sizing: border-box !important;
+}
