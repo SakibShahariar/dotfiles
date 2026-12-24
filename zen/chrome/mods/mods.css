@@ -19,6 +19,14 @@
   --zen-shape-surface: 12px;
   --zen-shape-overlay: 16px;
   --zen-control-height: 36px;
+
+  /* Shared motion durations, following GNOME's centralized timing approach. */
+  --zen-motion-micro: 80ms;
+  --zen-motion-quick: 150ms;
+  --zen-motion-standard: 200ms;
+  --zen-motion-250: 250ms;
+  --zen-motion-medium: 300ms;
+  --zen-motion-emphasis: 500ms;
 }
 
 /* Respect the operating system's reduced-motion preference across this theme. */
