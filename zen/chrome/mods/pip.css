@@ -20,7 +20,7 @@
   #scrubber::-moz-range-thumb {
     width: 12px !important;
     height: 12px !important;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+    box-shadow: var(--zen-shadow-pip-thumb, 0 1px 4px rgba(0, 0, 0, 0.45)) !important;
   }
 
   #audio-scrubber {
@@ -35,6 +35,6 @@
   .control-item:focus-visible::after {
     border-radius: var(--zen-shape-control, 8px) !important;
     padding: 0.45em 0.7em !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+    box-shadow: var(--zen-shadow-pip-tooltip, 0 4px 14px rgba(0, 0, 0, 0.35)) !important;
   }
 }
