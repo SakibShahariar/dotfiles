@@ -234,6 +234,7 @@
   .category,
   [role="tab"] {
     border-radius: var(--zen-content-control-radius) !important;
+    box-sizing: border-box !important;
   }
 }
 
