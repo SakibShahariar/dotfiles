@@ -84,7 +84,7 @@
 
   input[type="checkbox"]:focus-visible,
   input[type="radio"]:focus-visible {
-    outline: 2px solid var(--primary) !important;
+    outline: var(--focus-outline, 2px solid var(--primary)) !important;
     outline-offset: 2px !important;
   }
 
