@@ -27,3 +27,13 @@
 
 /* Compact sidebar: do not impose fixed widths or dimensions here.
    Zen owns collapsed/expanded sizing and hover-reveal behavior. */
+
+
+/* Keyboard focus must remain visible on compact sidebar actions,
+   including when the sidebar is collapsed. */
+#zen-workspaces-button:focus-visible,
+#zen-sidebar-top-buttons .toolbarbutton-1:focus-visible,
+#zen-sidebar-foot-buttons .toolbarbutton-1:focus-visible {
+  outline: var(--focus-outline, 2px solid var(--primary)) !important;
+  outline-offset: -2px !important;
+}
