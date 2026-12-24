@@ -23,3 +23,9 @@
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
+/* Keep the split toolbar's unsplit action visually distinct from adjacent
+   controls, following GNOME's compact trailing gap without changing its
+   intrinsic hit target or toolbar layout. */
+.zen-browser-toolbar[split] .zen-browser-toolbar-unsplit {
+  margin-inline-end: 4px !important;
+}
