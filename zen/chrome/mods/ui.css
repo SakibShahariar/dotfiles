@@ -51,3 +51,21 @@ menupopup {
   border-radius: var(--zen-shape-overlay, 16px) !important;
   background-clip: padding-box !important;
 }
+
+/* GNOME-style popup rhythm: give menu surfaces consistent breathing room
+   and use the shared overlay depth. Keep native menu layout and submenu
+   overflow untouched; these are sizing tokens, not a custom popup shell. */
+menupopup {
+  --panel-menuitem-padding-block: 4px !important;
+  --panel-menuitem-padding-inline: 12px !important;
+  --panel-padding-block: 8px !important;
+  --panel-box-shadow: var(--zen-shadow-popup, 0 20px 40px color-mix(in srgb, var(--background) 40%, transparent)) !important;
+}
+
+/* Separate menu groups without turning separators into visible rules or
+   changing their native color treatment. */
+menupopup menuseparator {
+  margin-inline: 8px !important;
+  padding-block: 4px !important;
+  box-sizing: border-box !important;
+}
