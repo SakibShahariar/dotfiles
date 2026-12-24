@@ -65,6 +65,23 @@
   box-sizing: border-box !important;
 }
 
+/* Iconless workspaces use a compact status dot rather than an empty
+   icon frame. The active state is communicated by scale and opacity only;
+   the current theme's inherited icon color remains the source of color. */
+#zen-workspaces-button .zen-workspace-icon[no-icon="true"] {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  background-color: currentColor !important;
+  opacity: 0.55 !important;
+  box-sizing: border-box !important;
+}
+
+#zen-workspaces-button toolbarbutton[active="true"] .zen-workspace-icon[no-icon="true"] {
+  opacity: 0.9 !important;
+  scale: 1.2 !important;
+}
+
 /* Media-card transport actions use circular image surfaces in the GNOME
    reference. Restrict the shape to the action images, not the whole card. */
 #zen-media-controls-toolbar :is(.zen-media-pip-button, .zen-media-close-button) image {
