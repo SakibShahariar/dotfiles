@@ -110,9 +110,9 @@
     background-color: var(--in-content-primary-button-background) !important;
     color: var(--in-content-primary-button-text-color) !important;
   }
-  button[primary]:hover,
-  button.primary:hover,
-  .primary-button:hover {
+  button[primary]:hover:not(:disabled),
+  button.primary:hover:not(:disabled),
+  .primary-button:hover:not(:disabled) {
     opacity: 0.9;
   }
 
@@ -143,6 +143,16 @@
   input[type="checkbox"],
   input[type="radio"] {
     accent-color: var(--in-content-focus-outline-color) !important;
+  }
+
+  /* Keep keyboard focus explicit on controls and navigable page items. */
+  button:focus-visible,
+  .primary-button:focus-visible,
+  a:focus-visible,
+  .category:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 2px solid var(--in-content-focus-outline-color) !important;
+    outline-offset: 2px !important;
   }
 
   table {
