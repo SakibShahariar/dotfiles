@@ -228,3 +228,10 @@
     transition-delay: 0s !important;
   }
 }
+
+/* GNOME treats tab close/reset affordances as compact circular actions.
+   Keep their existing hit targets and interaction states unchanged. */
+.tabbrowser-tab :is(.tab-close-button, .tab-reset-button) {
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  box-sizing: border-box !important;
+}
