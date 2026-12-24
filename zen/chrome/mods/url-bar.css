@@ -45,7 +45,7 @@
 /* Dim the page behind the popup while it is open; avoid whole-page blur. */
 .browserStack {
   /* Avoid animating every property or blurring the entire page surface. */
-  transition: filter 0.2s cubic-bezier(0.175, 0.385, 0.12, 1) !important;
+  transition: filter var(--zen-motion-standard) cubic-bezier(0.175, 0.385, 0.12, 1) !important;
 }
 
 #browser:has(#urlbar[open]) .browserStack {
@@ -57,7 +57,7 @@
   border-radius: var(--urlbar-popup-radius) !important;
   overflow: hidden !important;
   box-shadow: 0 20px 40px color-mix(in srgb, var(--background) 40%, transparent) !important;
-  animation: urlbar-fade-in 0.2s ease-in !important;
+  animation: urlbar-fade-in var(--zen-motion-standard) ease-in !important;
 }
 
 /* Zen lets .urlbar-background overhang #urlbar while the popover is
@@ -127,7 +127,7 @@
 
 #urlbar-results .urlbarView-row {
   opacity: 0;
-  animation: url-links-appear 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: url-links-appear var(--zen-motion-emphasis) cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 #urlbar-results .urlbarView-row:nth-child(1) {
@@ -187,7 +187,7 @@
   animation: urlbar-gradient 8s linear infinite paused;
   opacity: 0;
   filter: blur(20px);
-  transition: opacity 0.5s ease-in-out;
+  transition: opacity var(--zen-motion-emphasis) ease-in-out;
   pointer-events: none;
   z-index: -1;
 }
