@@ -1,0 +1,29 @@
+/* Sidebar and vertical-tab geometry.
+   Keep this file color- and icon-neutral; palette and icon styling live elsewhere. */
+
+/* Give the vertical tab list a little breathing room without changing
+   Zen's own sidebar width, collapse behavior, or scroll container. */
+#zen-tabs-wrapper {
+  padding-block: 4px !important;
+  box-sizing: border-box !important;
+}
+
+#zen-tabs-wrapper .tabbrowser-tab {
+  min-height: 34px !important;
+  margin-block: 2px !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep workspace and sidebar action targets aligned with the control
+   shape scale while preserving Zen's intrinsic toolbar layout. */
+#zen-workspaces-button,
+#zen-sidebar-top-buttons .toolbarbutton-1,
+#zen-sidebar-foot-buttons .toolbarbutton-1 {
+  min-width: 32px !important;
+  min-height: 32px !important;
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Compact sidebar: do not impose fixed widths or dimensions here.
+   Zen owns collapsed/expanded sizing and hover-reveal behavior. */
