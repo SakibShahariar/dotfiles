@@ -205,6 +205,11 @@
     color: var(--text-color) !important;
   }
 
+  .addon-description,
+  .addon-detail {
+    overflow-wrap: anywhere !important;
+  }
+
   /* Consistent control geometry across the internal content pages. */
   button,
   .primary-button {
@@ -231,6 +236,7 @@
   }
 
   textarea {
+    min-inline-size: 0 !important;
     max-inline-size: 100% !important;
     border-radius: var(--zen-content-control-radius) !important;
     box-sizing: border-box !important;
@@ -241,6 +247,8 @@
   .subview-body,
   setting-group,
   groupbox {
+    min-inline-size: 0 !important;
+    max-inline-size: 100% !important;
     border-radius: var(--zen-content-surface-radius) !important;
     box-sizing: border-box !important;
   }
