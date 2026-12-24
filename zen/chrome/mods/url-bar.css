@@ -42,7 +42,7 @@
     --identity-box-chrome-color: var(--primary) !important;
 }
 
-/* Real frost: blur + dim the page behind the popup while it's open (no zoom) */
+/* Dim the page behind the popup while it is open; avoid whole-page blur. */
 .browserStack {
   /* Avoid animating every property or blurring the entire page surface. */
   transition: filter 0.2s cubic-bezier(0.175, 0.385, 0.12, 1) !important;
