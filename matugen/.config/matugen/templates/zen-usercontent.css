@@ -1,6 +1,10 @@
 @import url("content/checkbox-radio.css");
 
 :root {
+  /* Content-page geometry; deliberately independent of Matugen colors. */
+  --zen-content-control-radius: 8px;
+  --zen-content-surface-radius: 12px;
+  --zen-content-control-height: 36px;
 
   --text-color: {{colors.on_surface.default.hex}} !important;
   --background-color-canvas: {{colors.surface.default.hex}} !important;
@@ -189,6 +193,47 @@
   .addon-description,
   .addon-detail {
     color: var(--text-color) !important;
+  }
+
+  /* Consistent control geometry across the internal content pages. */
+  button,
+  .primary-button {
+    min-height: var(--zen-content-control-height) !important;
+    padding-inline: 12px !important;
+    border-radius: var(--zen-content-control-radius) !important;
+    box-sizing: border-box !important;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="url"],
+  input[type="search"],
+  input[type="number"],
+  select {
+    min-height: var(--zen-content-control-height) !important;
+    padding-inline: 10px !important;
+    border-radius: var(--zen-content-control-radius) !important;
+    box-sizing: border-box !important;
+  }
+
+  textarea {
+    border-radius: var(--zen-content-control-radius) !important;
+    box-sizing: border-box !important;
+  }
+
+  .card,
+  .panel,
+  .subview-body,
+  setting-group,
+  groupbox {
+    border-radius: var(--zen-content-surface-radius) !important;
+    box-sizing: border-box !important;
+  }
+
+  .category,
+  [role="tab"] {
+    border-radius: var(--zen-content-control-radius) !important;
   }
 }
 
