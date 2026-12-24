@@ -90,6 +90,18 @@ panelmultiview,
   box-shadow: none !important;
 }
 
+/* Keep app-menu subviews compact and make the panel header read as one
+   intentional navigation row instead of adding excess vertical chrome. */
+#appMenu-popup .panel-viewcontainer,
+#appMenu-popup .panel-viewstack,
+#appMenu-popup .PanelUI-subView {
+  min-height: 0 !important;
+}
+
+#appMenu-popup panelmultiview .panel-header {
+  padding-bottom: 0 !important;
+}
+
 /* GNOME-style popup rhythm: give menu surfaces consistent breathing room.
    Preserve the browser's native popup shadow and layering. */
 menupopup {
