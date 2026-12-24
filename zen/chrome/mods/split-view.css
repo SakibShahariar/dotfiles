@@ -23,6 +23,29 @@
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
+/* The split toolbar's unsplit control follows the same quiet tonal
+   interaction states as other toolbar actions, without changing its hit box. */
+.zen-browser-toolbar[split] .zen-browser-toolbar-unsplit:hover {
+  background-color: var(--toolbarbutton-background-color-hover, transparent) !important;
+}
+
+.zen-browser-toolbar[split] .zen-browser-toolbar-unsplit:active {
+  background-color: var(--toolbarbutton-background-color-active, transparent) !important;
+}
+
+/* In Zen's compact little-window mode, the open-in-space action is a
+   connected two-part control. Shape the adjoining ends without imposing
+   dimensions or changing its intrinsic flex behavior. */
+#main-window[zen-little-window="true"] #zen-little-window-open-button {
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+
+#main-window[zen-little-window="true"] #zen-little-window-spaces-button {
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+}
+
 /* Keep the split toolbar's unsplit action visually distinct from adjacent
    controls, following GNOME's compact trailing gap without changing its
    intrinsic hit target or toolbar layout. */
