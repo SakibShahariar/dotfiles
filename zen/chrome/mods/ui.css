@@ -63,9 +63,8 @@ panel {
 menupopup::part(content),
 panel::part(content),
 .menupopup-arrowscrollbox {
-  /* Zen Material's default glass-menu opacity is 74%. Keep the Matugen
-     surface hue, but let the page show through the popup. */
-  background: color-mix(in srgb, var(--panel-background-color, var(--arrowpanel-background)) 74%, transparent) !important;
+  /* Keep popup surfaces fully opaque; Matugen remains the source of colour. */
+  background: var(--panel-background-color, var(--arrowpanel-background)) !important;
   background-image: none !important;
   border: 1px solid var(--panel-border-color, var(--arrowpanel-border-color, transparent)) !important;
   border-radius: var(--zen-shape-overlay, 16px) !important;
