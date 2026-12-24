@@ -9,8 +9,8 @@
 }
 
 #zen-tabs-wrapper .tabbrowser-tab {
-  min-height: 34px !important;
-  margin-block: 2px !important;
+  min-height: var(--zen-tab-height, 34px) !important;
+  margin-block: var(--zen-tab-gap, 2px) !important;
   box-sizing: border-box !important;
 }
 
