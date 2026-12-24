@@ -42,3 +42,12 @@ menupopup :is(menu, menuitem) {
   border-radius: var(--zen-shape-control, 8px) !important;
   box-sizing: border-box !important;
 }
+
+/* Round the popup surface itself, not only its menu rows. This covers
+   page, tab, toolbar, and extension context menus through their shared
+   XUL menupopup root. Leave overflow and native popup layering intact. */
+menupopup {
+  --panel-border-radius: var(--zen-shape-overlay, 16px) !important;
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+  background-clip: padding-box !important;
+}
