@@ -241,3 +241,20 @@
   border-radius: var(--zen-shape-surface, 12px) !important;
   box-sizing: border-box !important;
 }
+
+/* GNOME's tab-group surface responds as a single container while the
+   individual tabs retain their own selected/hover treatment. Reuse Zen's
+   tab state variables so this adds hierarchy without importing a palette. */
+.tab-group-container {
+  transition:
+    background-color var(--zen-motion-quick, 150ms) ease,
+    border-radius var(--zen-motion-quick, 150ms) ease !important;
+}
+
+.tab-group-container:hover {
+  background-color: var(--tab-background-color-hover, transparent) !important;
+}
+
+.tab-group-container:has(> .tabbrowser-tab:is([selected="true"], [visuallyselected="true"])) {
+  background-color: var(--tab-background-color-selected, transparent) !important;
+}
