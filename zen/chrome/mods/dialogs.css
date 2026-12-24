@@ -15,3 +15,10 @@ button[part="dialog-button"] {
   border-radius: var(--zen-shape-control, 8px) !important;
   box-sizing: border-box !important;
 }
+
+
+/* Dialog actions need the same keyboard-focus visibility as browser controls. */
+button[part="dialog-button"]:focus-visible {
+  outline: var(--focus-outline, 2px solid var(--primary)) !important;
+  outline-offset: -2px !important;
+}
