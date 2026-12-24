@@ -152,6 +152,14 @@ findbar {
     fill: var(--on_primary_container) !important;
 }
 
+/* Keyboard users need the same clear action affordance as pointer users. */
+.findbar-find-previous:focus-visible,
+.findbar-find-next:focus-visible,
+.findbar-closebutton:focus-visible {
+    outline: var(--focus-outline, 2px solid var(--primary)) !important;
+    outline-offset: -2px !important;
+}
+
 .findbar-highlight,
 .findbar-case-sensitive,
 .findbar-match-diacritics,
