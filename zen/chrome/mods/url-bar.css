@@ -279,3 +279,16 @@
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
+
+/* GNOME-style omnibox badges stay legible as compact, stable affordances.
+   Reuse Matugen's existing field surface; do not introduce new colours. */
+#urlbar-results .urlbarView-row[has-action] .urlbarView-action,
+#urlbar-results .urlbarView-prettyName,
+#urlbar-results .urlbarView-shortcutContent {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: var(--urlbar-box-hover-bgcolor, var(--toolbar-field-background-color)) !important;
+  opacity: 1 !important;
+  scale: none !important;
+}
