@@ -50,3 +50,24 @@
   outline: var(--focus-outline, 2px solid var(--primary)) !important;
   outline-offset: -2px !important;
 }
+
+/* GNOME's Glance actions are compact toolbar controls. Borrow their
+   restrained control shape without importing their palette or shadows. */
+.zen-glance-sidebar-container toolbarbutton {
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
+
+/* The workspace scroll-to-tab affordance is a standalone sidebar action;
+   keep its shape consistent with adjacent compact controls. */
+.zen-workspace-scroll-to-tab {
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Media-card transport actions use circular image surfaces in the GNOME
+   reference. Restrict the shape to the action images, not the whole card. */
+#zen-media-controls-toolbar :is(.zen-media-pip-button, .zen-media-close-button) image {
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  box-sizing: border-box !important;
+}
