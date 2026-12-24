@@ -43,13 +43,49 @@ menupopup :is(menu, menuitem) {
   box-sizing: border-box !important;
 }
 
-/* Round the popup surface itself, not only its menu rows. This covers
-   page, tab, toolbar, and extension context menus through their shared
-   XUL menupopup root. Leave overflow and native popup layering intact. */
-menupopup {
+/* Zen Material-style popup construction:
+   keep the XUL popup shell visually empty, and paint one continuous,
+   rounded surface on its content part. Matugen owns all surface colours.
+   The native popup shadow/layering is deliberately left untouched. */
+:root,
+menupopup,
+panel {
   --panel-border-radius: var(--zen-shape-overlay, 16px) !important;
+}
+
+menupopup,
+panel {
+  background: transparent !important;
+  border: 0 !important;
+  appearance: none !important;
+}
+
+menupopup::part(content),
+panel::part(content),
+.menupopup-arrowscrollbox {
+  background: var(--panel-background-color, var(--arrowpanel-background)) !important;
+  background-image: none !important;
+  border: 1px solid var(--panel-border-color, var(--arrowpanel-border-color, transparent)) !important;
   border-radius: var(--zen-shape-overlay, 16px) !important;
-  background-clip: padding-box !important;
+  box-sizing: border-box !important;
+}
+
+/* Nested panel views must not paint opaque rectangles over the shared
+   app-menu surface. Keep their layout and native interactions unchanged. */
+.menupopup-arrowscrollbox scrollbox,
+.arrowscrollbox-scrollbox,
+panelview,
+panelmultiview,
+.panel-viewstack,
+.panel-viewcontainer,
+.panel-subview-body,
+.panel-header,
+.panel-subview-footer,
+.panel-footer {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 /* GNOME-style popup rhythm: give menu surfaces consistent breathing room.
