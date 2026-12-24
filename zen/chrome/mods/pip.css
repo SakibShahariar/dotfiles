@@ -33,7 +33,7 @@
 
   .control-item:hover::after,
   .control-item:focus-visible::after {
-    border-radius: 8px !important;
+    border-radius: var(--zen-shape-control, 8px) !important;
     padding: 0.45em 0.7em !important;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
   }
