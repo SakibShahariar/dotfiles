@@ -22,3 +22,13 @@
   height: var(--zen-control-height, 36px) !important;
   box-sizing: border-box !important;
 }
+
+
+/* Make Library keyboard focus as discoverable as pointer hover. */
+.zen-library-tab:focus-visible,
+.zen-library-row:focus-visible,
+.zen-library-download-list-download:focus-visible,
+.zen-library-search-top .zen-library-filter-button:focus-visible {
+  outline: var(--focus-outline, 2px solid var(--primary)) !important;
+  outline-offset: -2px !important;
+}
