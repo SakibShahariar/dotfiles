@@ -18,7 +18,7 @@ findbar {
     backdrop-filter: blur(20px) saturate(130%) !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 
                 0 0 16px color-mix(in srgb, var(--primary) 12%, transparent) !important;
-    transition: box-shadow 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    transition: box-shadow var(--zen-motion-standard) cubic-bezier(0.25, 1, 0.5, 1) !important;
 }
 
 .findbar-container {
@@ -42,7 +42,7 @@ findbar {
     color: var(--on_surface) !important;
     font-size: 13px !important;
     font-weight: 500 !important;
-    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+    transition: background-color var(--zen-motion-quick) ease-in-out, box-shadow var(--zen-motion-quick) ease-in-out !important;
 
     & .textbox-input-box,
     & .input-container,
@@ -114,7 +114,7 @@ findbar {
     color: var(--on_surface) !important;
     fill: var(--on_surface) !important;
     cursor: pointer !important;
-    transition: background 0.15s ease-in-out, color 0.15s ease, transform 0.08s ease !important;
+    transition: background var(--zen-motion-quick) ease-in-out, color var(--zen-motion-quick) ease, transform var(--zen-motion-micro) ease !important;
 
     .toolbarbutton-icon {
         position: absolute !important;
