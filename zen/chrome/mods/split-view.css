@@ -3,7 +3,7 @@
 
 /* Each split pane should read as an independent surface without changing
    Zen's pane sizing, separator, or drag/resize behavior. */
-#tabbrowser-tabpanels[zen-split-view="true"] .browserSidebarContainer {
+#tabbrowser-tabpanels[zen-split-view="true"] .browserSidebarContainer[is-zen-split="true"][zen-split="true"] {
   border-radius: var(--zen-shape-surface, 12px) !important;
   box-sizing: border-box !important;
 }
