@@ -135,17 +135,17 @@ findbar {
     margin-left: 6px !important;
 }
 
-.findbar-find-previous:hover,
-.findbar-find-next:hover,
-.findbar-closebutton:hover {
+.findbar-find-previous:hover:not(:disabled):not([disabled="true"]),
+.findbar-find-next:hover:not(:disabled):not([disabled="true"]),
+.findbar-closebutton:hover:not(:disabled):not([disabled="true"]) {
     background: color-mix(in srgb, var(--primary) 20%, var(--surface_container_high)) !important;
     color: var(--primary) !important;
     fill: var(--primary) !important;
 }
 
-.findbar-find-previous:active,
-.findbar-find-next:active,
-.findbar-closebutton:active {
+.findbar-find-previous:active:not(:disabled):not([disabled="true"]),
+.findbar-find-next:active:not(:disabled):not([disabled="true"]),
+.findbar-closebutton:active:not(:disabled):not([disabled="true"]) {
     transform: scale(0.92) !important;
     background: var(--primary_container) !important;
     color: var(--on_primary_container) !important;
@@ -178,4 +178,20 @@ findbar {
     opacity: 0.45 !important;
     cursor: default !important;
     transform: none !important;
+}
+
+
+/* The find bar's own important transitions need an equally explicit
+   reduced-motion override (the global rule cannot out-specificity them). */
+@media (prefers-reduced-motion: reduce) {
+  :root:root findbar,
+  :root:root findbar *,
+  :root:root findbar *::before,
+  :root:root findbar *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
