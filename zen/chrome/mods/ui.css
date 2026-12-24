@@ -10,19 +10,6 @@ tooltip {
   box-sizing: border-box !important;
 }
 
-/* Link/loading status surface: give the label the same compact
-   surface treatment used by the other transient overlays. */
-#statuspanel {
-  padding: 4px !important;
-  box-sizing: border-box !important;
-}
-
-#statuspanel > #statuspanel-label {
-  padding: 4px 10px !important;
-  border-radius: var(--zen-shape-control, 8px) !important;
-  box-sizing: border-box !important;
-}
-
 /* Fullscreen and pointer-lock warning: compact pill geometry.
    The Matugen template continues to own its background and text colours. */
 .pointerlockfswarning {
