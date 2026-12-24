@@ -12,13 +12,13 @@ findbar {
     min-width: min(560px, 92vw) !important;
     max-width: min(92vw, 820px) !important;
     padding: 6px 10px !important;
-    border-radius: 12px !important;
+    border-radius: var(--zen-shape-surface, 12px) !important;
     border: none !important;
     background: color-mix(in srgb, var(--surface_container) 88%, transparent) !important;
     backdrop-filter: blur(20px) saturate(130%) !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 
                 0 0 16px color-mix(in srgb, var(--primary) 12%, transparent) !important;
-    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    transition: box-shadow 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
 }
 
 .findbar-container {
@@ -34,7 +34,7 @@ findbar {
     width: 260px !important;
     min-width: 0 !important;
     flex: 1 1 260px !important;
-    border-radius: 8px !important;
+    border-radius: var(--zen-shape-control, 8px) !important;
     padding: 6px 12px !important;
     border: none !important;
     outline: none !important;
@@ -42,7 +42,7 @@ findbar {
     color: var(--on_surface) !important;
     font-size: 13px !important;
     font-weight: 500 !important;
-    transition: all 0.15s ease-in-out !important;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
 
     & .textbox-input-box,
     & .input-container,
@@ -87,7 +87,7 @@ findbar {
     margin: 0 4px 0 8px !important;
     padding: 4px 10px !important;
     min-width: max-content !important;
-    border-radius: 6px !important;
+    border-radius: var(--zen-shape-control, 8px) !important;
     border: none !important;
     background: var(--primary_container) !important;
     color: var(--on_primary_container) !important;
@@ -108,7 +108,7 @@ findbar {
     height: 30px !important;
     padding: 0 !important;
     margin: 0 !important;
-    border-radius: 6px !important;
+    border-radius: var(--zen-shape-control, 8px) !important;
     border: none !important;
     background: transparent !important;
     color: var(--on_surface) !important;
