@@ -158,9 +158,24 @@
 /* Reduced motion disables the entrance animation globally. Do not leave
    result rows at the animation's initial opacity when that happens. */
 @media (prefers-reduced-motion: reduce) {
+  /* Match the specificity of the URL bar's important animation rules. */
+  #urlbar[open] {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+
   #urlbar-results .urlbarView-row {
     opacity: 1;
     transform: none;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  #browser:has(#urlbar[open]) .browserStack {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
