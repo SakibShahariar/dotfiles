@@ -1,0 +1,17 @@
+/* Dialog surface and action geometry.
+ * Colours remain owned by Matugen; no palette or icon rules belong here. */
+
+/* Zen's dialog container is the shared surface used by its custom dialogs. */
+.dialogFrame {
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep dialog actions consistently sized without overriding their
+   existing background, foreground, default, hover, or active states. */
+button[part="dialog-button"] {
+  min-height: 36px !important;
+  padding-inline: 1.2em !important;
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
