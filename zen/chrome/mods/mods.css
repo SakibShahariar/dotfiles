@@ -5,3 +5,21 @@
 @import url("compat.css");
 @import url("pip.css");
 @import url("ui.css");
+
+/* Geometry-only shape scale. Palette and color ownership remain in Matugen. */
+:root {
+  --zen-shape-control: 8px;
+  --zen-shape-surface: 12px;
+  --zen-shape-overlay: 16px;
+}
+
+/* Respect the operating system's reduced-motion preference across this theme. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
