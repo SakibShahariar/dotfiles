@@ -92,7 +92,7 @@
 
 /* Rounded result rows */
 .urlbarView-row {
-  border-radius: 12px !important;
+  border-radius: var(--zen-shape-surface, 12px) !important;
 }
 
 /* Selected row colour is owned by the Matugen theme
