@@ -13,7 +13,7 @@
 .urlbar-background {
   background: color-mix(in srgb, var(--background) 65%, transparent) !important;
   backdrop-filter: blur(25px) saturate(150%) !important;
-  border: 1px solid var(--outline_variant) !important;
+  border: var(--zen-border-subtle, 1px) solid var(--outline_variant) !important;
   border-radius: var(--urlbar-popup-radius) !important;
   color: var(--primary) !important;
 }
@@ -56,7 +56,7 @@
 #urlbar[open] {
   border-radius: var(--urlbar-popup-radius) !important;
   overflow: hidden !important;
-  box-shadow: 0 20px 40px color-mix(in srgb, var(--background) 40%, transparent) !important;
+  box-shadow: var(--zen-shadow-popup, 0 20px 40px color-mix(in srgb, var(--background) 40%, transparent)) !important;
   animation: urlbar-fade-in var(--zen-motion-standard) ease-in !important;
 }
 
@@ -220,7 +220,7 @@
 }
 
 #statuspanel > #statuspanel-label {
-  border-width: 1px !important;
+  border-width: var(--zen-border-subtle, 1px) !important;
   border-style: solid !important;
   border-radius: var(--zen-shape-surface, 12px) !important;
   corner-shape: superellipse(1.7) !important;
