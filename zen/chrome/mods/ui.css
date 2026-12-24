@@ -116,3 +116,20 @@ menupopup menuseparator {
   padding-block: 4px !important;
   box-sizing: border-box !important;
 }
+
+/* GNOME popup composition: list-backed panel sections share the popup
+   surface, while individual rows keep a compact, rounded interaction shape. */
+panel-list {
+  --panel-list-background-color: var(--panel-background-color, var(--arrowpanel-background)) !important;
+  padding: 8px !important;
+  border: 0 !important;
+}
+
+.panel-subview-footer-button {
+  padding-block: var(--panel-padding-block, 8px) !important;
+}
+
+.row-item {
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
