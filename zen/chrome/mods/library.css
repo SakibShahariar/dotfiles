@@ -7,8 +7,28 @@
   box-sizing: border-box !important;
 }
 
+.zen-library-tab {
+  min-height: var(--zen-control-height, 36px) !important;
+  padding-inline: 12px !important;
+  border-radius: var(--zen-shape-surface, 12px) !important;
+  box-sizing: border-box !important;
+}
+
 .zen-library-tab::before {
   border-radius: var(--zen-shape-surface, 12px) !important;
+}
+
+.zen-library-row-actions .toolbarbutton-icon {
+  border-radius: var(--zen-shape-pill, 999px) !important;
+}
+
+.zen-library-media-grid {
+  gap: 0 !important;
+}
+
+.zen-library-media-grid .zen-library-media-item {
+  border-radius: var(--zen-shape-surface, 12px) !important;
+  box-sizing: border-box !important;
 }
 
 .zen-library-search-top .zen-library-search-box {
@@ -23,12 +43,27 @@
   box-sizing: border-box !important;
 }
 
+.zen-library-search-top .zen-library-filter-chip {
+  min-height: var(--zen-control-height-compact, 32px) !important;
+  padding-inline: 12px !important;
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  box-sizing: border-box !important;
+}
+
+.zen-library-search-top .zen-library-filter-done {
+  min-height: var(--zen-control-height, 36px) !important;
+  box-sizing: border-box !important;
+}
 
 /* Make Library keyboard focus as discoverable as pointer hover. */
 .zen-library-tab:focus-visible,
 .zen-library-row:focus-visible,
 .zen-library-download-list-download:focus-visible,
-.zen-library-search-top .zen-library-filter-button:focus-visible {
+.zen-library-search-top .zen-library-filter-button:focus-visible,
+.zen-library-search-top .zen-library-filter-chip:focus-visible,
+.zen-library-search-top .zen-library-filter-done:focus-visible,
+.zen-library-row-actions .toolbarbutton-icon:focus-visible,
+.zen-library-media-grid .zen-library-media-item:focus-visible {
   outline: var(--focus-outline, 2px solid var(--primary)) !important;
   outline-offset: -2px !important;
 }
