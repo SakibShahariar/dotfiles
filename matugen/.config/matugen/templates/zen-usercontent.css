@@ -280,10 +280,6 @@
      internal button part untouched so its native track/thumb geometry,
      radius, and positioning remain intact. */
   moz-toggle {
-    --toggle-width: 32px !important;
-    --toggle-height: 16px !important;
-    --toggle-border-radius: 9999px !important;
-    --toggle-dot-margin: 1px !important;
     --toggle-background-color: {{colors.surface_container_high.default.hex}} !important;
     --toggle-background-color-pressed: {{colors.primary.default.hex}} !important;
     --toggle-background-color-pressed-hover: {{colors.primary.default.hex}} !important;
