@@ -11,8 +11,10 @@
 }
 
 .urlbar-background {
-  background: color-mix(in srgb, var(--background) 65%, transparent) !important;
-  backdrop-filter: blur(25px) saturate(150%) !important;
+  /* Use the Matugen URL-bar surface instead of a translucent browser-background
+     mix, so this field follows the active palette in both toolbar layouts. */
+  background: var(--zen-urlbar-background, var(--toolbar-field-background-color)) !important;
+  backdrop-filter: none !important;
   border: var(--zen-border-subtle, 1px) solid var(--outline_variant) !important;
   border-radius: var(--urlbar-popup-radius) !important;
   color: var(--primary) !important;
@@ -86,7 +88,7 @@
 
 /* Pill hover state */
 #urlbar:hover:not([open]):not([focused="true"]) .urlbar-background {
-  background-color: color-mix(in srgb, var(--primary) 12%, var(--background) 78%) !important;
+  background-color: color-mix(in srgb, var(--primary) 12%, var(--zen-urlbar-background, var(--toolbar-field-background-color))) !important;
   box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 35%, transparent) !important;
 }
 
