@@ -186,11 +186,17 @@
     border-color: var(--border-color) !important;
   }
 
-  /* Preference navigation is a list, not a stack of cards. Keep inactive
-     categories transparent; the selected state is styled above. */
-  #categories > .category:not(.selected):not([selected="true"]) {
-    background-color: transparent !important;
-    border-color: transparent !important;
+  /* Firefox's modern preferences navigation uses moz-page-nav-button
+     hosts with a shadow-root button. Style its component tokens on the host;
+     selectors such as .category and [role="tab"] cannot reach that button. */
+  moz-page-nav-button {
+    --page-nav-button-background-color: transparent !important;
+    --page-nav-button-background-color-hover: var(--background-color-box) !important;
+    --page-nav-button-background-color-active: var(--in-content-bg-active) !important;
+    --page-nav-button-background-color-selected: var(--background-color-box) !important;
+    --page-nav-button-border-color: transparent !important;
+    --page-nav-button-border-color-hover: transparent !important;
+    --page-nav-button-border-color-active: transparent !important;
   }
   .card:hover,
   .panel:hover {
