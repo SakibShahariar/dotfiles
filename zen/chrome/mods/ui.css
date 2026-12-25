@@ -1,13 +1,17 @@
 /* Generic Zen UI layout extras (colours live in the Matugen
    template, zen-userchrome.css). */
 
-/* Tooltip: use the same floating-surface geometry as the rest of the
-   theme. Matugen continues to own the opaque background, text, and border
-   colours in zen-userchrome.css. */
-tooltip {
+/* Browser toolbar tooltips use the shared HTML tooltip popup. Target its
+   concrete popup IDs as well as the tooltip element so the browser's popup
+   styling cannot leave it with the stock grey surface. Reuse theme tokens. */
+tooltip,
+#aHTMLTooltip,
+#remoteBrowserTooltip {
+  appearance: none !important;
+  background: var(--background) !important;
+  color: var(--primary) !important;
   padding: 7px 11px !important;
-  border-width: 1px !important;
-  border-style: solid !important;
+  border: 1px solid var(--outline_variant) !important;
   border-radius: var(--zen-shape-overlay, 16px) !important;
   box-shadow: var(--zen-shadow-overlay, 0 8px 24px rgba(0, 0, 0, 0.35)) !important;
   box-sizing: border-box !important;
