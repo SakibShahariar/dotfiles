@@ -177,15 +177,6 @@
     color: var(--text-color) !important;
   }
 
-  .card,
-  .panel,
-  .subview-body,
-  [role="tab"] {
-    background-color: var(--background-color-box) !important;
-    color: var(--text-color) !important;
-    border-color: var(--border-color) !important;
-  }
-
   /* Preference navigation is a list, not a stack of cards. Keep inactive
      categories transparent; the selected state is styled above. */
   #categories > .category:not(.selected):not([selected="true"]) {
