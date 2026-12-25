@@ -292,3 +292,8 @@
   opacity: 1 !important;
   scale: none !important;
 }
+
+/* Match GNOME Zen's omnibox: keep Copy URL as the leading URL-bar action. */
+#zen-copy-url-button {
+  order: -1 !important;
+}
