@@ -134,6 +134,14 @@ panel-list {
   box-sizing: border-box !important;
 }
 
+/* Emoji picker actions are compact popup controls. Borrow the GNOME
+   reference's rounded targets and restrained hover/press motion only. */
+#PanelUI-zen-emojis-picker toolbarbutton {
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+  transition: background-color var(--zen-motion-quick, 150ms) ease !important;
+}
+
 /* GNOME-style motion consistency: animate only the tonal response of
    popup rows and footer actions, leaving native state colours and geometry
    untouched. Reduced-motion users are covered by the global motion rule. */
