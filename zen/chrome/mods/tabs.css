@@ -241,6 +241,14 @@
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
+/* Folder headers use a separate pseudo-element for their surface.
+   Normalize its corner geometry explicitly so selected/hovered states do
+   not fall back to Zen's larger native pill radius. */
+zen-folder > .tab-group-label-container::before {
+  border-radius: var(--zen-shape-surface, 12px) !important;
+  box-sizing: border-box !important;
+}
+
 /* Tab group containers use a shared surface shape, while Zen retains
    ownership of their spacing, nesting, and drag/drop behavior. */
 .tab-group-container {
