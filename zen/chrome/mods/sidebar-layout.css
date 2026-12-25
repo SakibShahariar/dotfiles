@@ -55,7 +55,7 @@ zen-workspace .zen-workspace-scroll-to-tab {
 
 /* Material-style circular action surfaces sit inside the unchanged
    rectangular hit targets. Keep the visual shape on the icon layer. */
-:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1 > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:not(#zen-library-button) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
@@ -133,14 +133,28 @@ zen-workspace .zen-workspace-scroll-to-tab {
 
 /* Sidebar icon surfaces receive the same quiet feedback as toolbar actions;
    the outer button remains the hit target and keeps its existing geometry. */
-:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1 > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:not(#zen-library-button) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
   transition: background-color var(--zen-motion-quick, 150ms) ease !important;
 }
 
-:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:not(#zen-library-button):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
   background-color: var(--toolbarbutton-background-color-hover, transparent) !important;
 }
 
-:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:active > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+:is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:not(#zen-library-button):active > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+  background-color: var(--toolbarbutton-background-color-active, transparent) !important;
+}
+
+/* The Sine Library widget uses an oversized sprite inside its toolbar icon.
+   Put feedback on the compact 32px button hit target, not the sprite layer. */
+#zen-sidebar-foot-buttons #zen-library-button {
+  transition: background-color var(--zen-motion-quick, 150ms) ease !important;
+}
+
+#zen-sidebar-foot-buttons #zen-library-button:hover {
+  background-color: var(--toolbarbutton-background-color-hover, transparent) !important;
+}
+
+#zen-sidebar-foot-buttons #zen-library-button:active {
   background-color: var(--toolbarbutton-background-color-active, transparent) !important;
 }
