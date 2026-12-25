@@ -210,9 +210,10 @@
     overflow-wrap: anywhere !important;
   }
 
-  /* Consistent control geometry across the internal content pages. */
-  button,
-  .primary-button {
+  /* Apply action-button geometry without distorting switch controls,
+     which may be implemented as buttons with switch/pressed semantics. */
+  button:not([role="switch"]):not([aria-pressed]),
+  .primary-button:not([role="switch"]):not([aria-pressed]) {
     min-height: var(--zen-content-control-height) !important;
     max-inline-size: 100% !important;
     padding-inline: 12px !important;
