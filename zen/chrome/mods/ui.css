@@ -133,3 +133,25 @@ panel-list {
   border-radius: var(--zen-shape-control, 8px) !important;
   box-sizing: border-box !important;
 }
+
+/* GNOME-inspired contextual surfaces: keep Ctrl-Tab previews and download
+   rows visually grouped without replacing their native colours or behavior. */
+#ctrlTab-panel .ctrlTab-preview-inner {
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+  box-sizing: border-box !important;
+}
+
+#ctrlTab-panel .ctrlTab-canvas :is(img, canvas) {
+  border-radius: var(--zen-shape-control, 8px) !important;
+}
+
+#ctrlTab-panel #ctrlTab-showAll {
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
+
+#downloadsListBox richlistitem {
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-sizing: border-box !important;
+}
+
