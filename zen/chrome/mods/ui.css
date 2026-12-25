@@ -1,20 +1,26 @@
 /* Generic Zen UI layout extras (colours live in the Matugen
    template, zen-userchrome.css). */
 
-/* Browser toolbar tooltips use the shared HTML tooltip popup. Target its
-   concrete popup IDs as well as the tooltip element so the browser's popup
-   styling cannot leave it with the stock grey surface. Reuse theme tokens. */
+/* GNOME-style browser tooltips: use the same opaque Adwaita surface
+   and foreground as native popovers, with the compact button-radius shape. */
 tooltip,
 #aHTMLTooltip,
 #remoteBrowserTooltip {
   appearance: none !important;
-  background: var(--background) !important;
-  color: var(--primary) !important;
-  padding: 7px 11px !important;
-  border: 1px solid var(--outline_variant) !important;
-  border-radius: var(--zen-shape-overlay, 16px) !important;
-  box-shadow: var(--zen-shadow-overlay, 0 8px 24px rgba(0, 0, 0, 0.35)) !important;
+  background-color: var(--panel-background-color, var(--arrowpanel-background)) !important;
+  background-image: none !important;
+  color: var(--panel-color, var(--arrowpanel-color)) !important;
+  padding: 6px 10px !important;
+  border: 0.5px solid var(--arrowpanel-border-color, var(--outline_variant)) !important;
+  border-radius: var(--zen-shape-control, 8px) !important;
+  box-shadow: none !important;
   box-sizing: border-box !important;
+}
+
+tooltip label,
+#aHTMLTooltip label,
+#remoteBrowserTooltip label {
+  color: inherit !important;
 }
 
 /* Fullscreen and pointer-lock warning: compact pill geometry.
