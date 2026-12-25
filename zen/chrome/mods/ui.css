@@ -134,6 +134,15 @@ panel-list {
   box-sizing: border-box !important;
 }
 
+/* GNOME customization popover: give the toolbar customization surface
+   its own inset spacing and overlay shape without changing its palette. */
+#customization-panelWrapper .panel-arrowcontent {
+  --panel-border-radius: var(--zen-shape-overlay, 16px) !important;
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+}
+
 /* GNOME-inspired contextual surfaces: keep Ctrl-Tab previews and download
    rows visually grouped without replacing their native colours or behavior. */
 #ctrlTab-panel .ctrlTab-preview-inner {
