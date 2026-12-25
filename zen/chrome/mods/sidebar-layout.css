@@ -13,6 +13,22 @@
   border-radius: var(--zen-shape-overlay, 16px) !important;
 }
 
+/* GNOME's sidebar keeps vertical tabs steady instead of applying Zen's
+   active-tab scale or angled-tab treatment. Preserve our own Matugen-backed
+   tab surfaces while adopting that calmer, aligned presentation. */
+#navigator-toolbox {
+  --zen-active-tab-scale: none !important;
+  --tab-box-shadow-selected: none !important;
+}
+
+zen-workspace .tabbrowser-tab {
+  rotate: none !important;
+}
+
+zen-workspace .zen-workspace-scroll-to-tab {
+  scale: none !important;
+}
+
 /* Give the vertical tab list a little breathing room without changing
    Zen's own sidebar width, collapse behavior, or scroll container. */
 #zen-tabs-wrapper {
