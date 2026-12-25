@@ -15,6 +15,11 @@
   #scrubber::-moz-range-track,
   #scrubber::-moz-range-progress {
     height: 6px !important;
+    border-radius: var(--zen-shape-pill, 999px) !important;
+  }
+
+  #scrubber::-moz-range-thumb {
+    border-radius: var(--zen-shape-pill, 999px) !important;
   }
 
   #scrubber::-moz-range-thumb {
