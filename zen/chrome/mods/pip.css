@@ -3,6 +3,11 @@
    buttons are already square by construction (width and height
    both derive from 10vmax capped at 32px), so circles are safe. */
 @-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+  /* Use the GNOME symbolic PiP-in glyph for Firefox's return-to-tab action. */
+  #unpip {
+    background-image: url("icons/gnome-icon-pip-in-symbolic.svg") !important;
+  }
+
   #close,
   #unpip,
   #minimize,
