@@ -478,6 +478,23 @@ dialog[open] {
   align-items: center;
 }
 
+/* Keep Sine's moz-toggle controls at Firefox's native switch geometry.
+   Explicit component tokens prevent inherited theme values from stretching
+   the track into a square. */
+moz-toggle.sineItemPreferenceToggle,
+moz-toggle.sinePreferenceToggle {
+  --toggle-width: 32px !important;
+  --toggle-height: 16px !important;
+  --toggle-border-radius: 9999px !important;
+  --toggle-dot-margin: 1px !important;
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  padding: 0 !important;
+}
+
 .sineItem:not(:has(moz-toggle[pressed])) {
   .sineItemConfigureButton {
     display: none;
