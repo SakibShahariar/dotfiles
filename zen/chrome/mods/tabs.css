@@ -248,19 +248,21 @@
   box-sizing: border-box !important;
 }
 
-/* GNOME's tab-group surface responds as a single container while the
-   individual tabs retain their own selected/hover treatment. Reuse Zen's
-   tab state variables so this adds hierarchy without importing a palette. */
-.tab-group-container {
+/* Split-view groups are distinct from ordinary folders. Scope the
+   shared container interaction to Zen's native split-group state so
+   folder hover/selection remains under Zen's own styling. */
+tab-group[split-view-group] > .tab-group-container {
   transition:
     background-color var(--zen-motion-quick, 150ms) ease,
     border-radius var(--zen-motion-quick, 150ms) ease !important;
 }
 
-.tab-group-container:hover {
+tab-group[split-view-group]:hover > .tab-group-container {
   background-color: var(--tab-background-color-hover, transparent) !important;
 }
 
-.tab-group-container:has(> .tabbrowser-tab:is([selected="true"], [visuallyselected="true"])) {
+/* Zen maintains this attribute as the authoritative active-tab state for
+   split groups; avoid reconstructing it from child-tab selectors. */
+tab-group[split-view-group][hasactivetab] > .tab-group-container {
   background-color: var(--tab-background-color-selected, transparent) !important;
 }
