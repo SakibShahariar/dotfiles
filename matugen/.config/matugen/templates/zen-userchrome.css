@@ -443,10 +443,6 @@ tooltip {
   /* Color switches through component tokens; leave Firefox's internal
      button part in control of track/thumb geometry and positioning. */
   moz-toggle {
-    --toggle-width: 32px !important;
-    --toggle-height: 16px !important;
-    --toggle-border-radius: 9999px !important;
-    --toggle-dot-margin: 1px !important;
     --toggle-background-color: {{colors.surface_container_high.default.hex}} !important;
     --toggle-background-color-pressed: {{colors.primary.default.hex}} !important;
     --toggle-background-color-pressed-hover: {{colors.primary.default.hex}} !important;
