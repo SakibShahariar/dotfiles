@@ -157,9 +157,15 @@
   opacity: 0.5 !important;
 }
 
-.tabbrowser-tab .tab-close-button:hover,
-.tabbrowser-tab .tab-close-button:focus-visible {
+.tabbrowser-tab .tab-close-button:hover {
   background-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+  outline: none !important;
+  opacity: 1 !important;
+}
+
+/* Keep a visible indicator for keyboard users without showing a ring
+   during ordinary pointer hover. */
+.tabbrowser-tab .tab-close-button:focus-visible {
   outline: var(--focus-outline, 2px solid var(--primary)) !important;
   outline-offset: -2px !important;
   opacity: 1 !important;
