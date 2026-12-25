@@ -1,14 +1,19 @@
+/* Match Zen GNOME's media-controls PiP icon target. Keep the floating
+   PiP player's own Return to Tab control native. */
+:root {
+  --gnome-icon-pip-in-symbolic: url("icons/gnome-icon-pip-in-symbolic.svg");
+}
+
+.zen-media-pip-button {
+  list-style-image: var(--gnome-icon-pip-in-symbolic) !important;
+}
+
 /* Picture-in-Picture player look (layout only; colours live in
    the Matugen template's PiP @-moz-document block). The player
    buttons are already square by construction (width and height
    both derive from 10vmax capped at 32px), so circles are safe. */
 @-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
-  /* Use the GNOME symbolic PiP-in glyph for Firefox's return-to-tab action. */
-  #unpip {
-    background-image: url("icons/gnome-icon-pip-in-symbolic.svg") !important;
-  }
-
-  #close,
+    #close,
   #unpip,
   #minimize,
   .control-button {
