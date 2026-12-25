@@ -104,8 +104,7 @@ panel {
   --zen-toolbar-element-bg: {{colors.surface_container.default.hex}} !important;
   --zen-toolbar-element-bg-hover: {{colors.surface_container_high.default.hex}} !important;
   --zen-accent-button-background: {{colors.primary.default.hex}} !important;
-
-  --toolbarbutton-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
+  --zen-matugen-hover-surface: {{colors.surface_container_high.default.hex}} !important;
   --toolbarbutton-background-color-active: {{colors.surface_container_highest.default.hex}} !important;
   --urlbarview-background-color-hover: {{colors.surface_container_high.default.hex}} !important;
 
