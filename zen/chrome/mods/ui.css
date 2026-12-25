@@ -1,12 +1,15 @@
 /* Generic Zen UI layout extras (colours live in the Matugen
    template, zen-userchrome.css). */
 
-/* Tooltip frame: consistent spacing and shape (colour in template). */
+/* Tooltip: use the same floating-surface geometry as the rest of the
+   theme. Matugen continues to own the opaque background, text, and border
+   colours in zen-userchrome.css. */
 tooltip {
-  padding: 6px 10px !important;
+  padding: 7px 11px !important;
   border-width: 1px !important;
   border-style: solid !important;
-  border-radius: var(--zen-shape-control, 8px) !important;
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+  box-shadow: var(--zen-shadow-overlay, 0 8px 24px rgba(0, 0, 0, 0.35)) !important;
   box-sizing: border-box !important;
 }
 
