@@ -124,7 +124,7 @@ zen-workspace .zen-workspace-scroll-to-tab {
 }
 
 .zen-workspace-scroll-to-tab:hover {
-  background-color: var(--toolbarbutton-background-color-hover, transparent) !important;
+  background-color: var(--zen-matugen-hover-surface, var(--toolbarbutton-background-color-hover, transparent)) !important;
 }
 
 .zen-workspace-scroll-to-tab:active {
@@ -138,7 +138,7 @@ zen-workspace .zen-workspace-scroll-to-tab {
 }
 
 :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:not(#zen-library-button):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
-  background-color: var(--toolbarbutton-background-color-hover, transparent) !important;
+  background-color: var(--zen-matugen-hover-surface, var(--toolbarbutton-background-color-hover, transparent)) !important;
 }
 
 :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) .toolbarbutton-1:not(#zen-library-button):active > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
@@ -152,7 +152,7 @@ zen-workspace .zen-workspace-scroll-to-tab {
 }
 
 #zen-sidebar-foot-buttons #zen-library-button:hover {
-  background-color: var(--toolbarbutton-background-color-hover, transparent) !important;
+  background-color: var(--zen-matugen-hover-surface, var(--toolbarbutton-background-color-hover, transparent)) !important;
 }
 
 #zen-sidebar-foot-buttons #zen-library-button:active {
