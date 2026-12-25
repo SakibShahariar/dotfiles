@@ -180,24 +180,13 @@
   .card,
   .panel,
   .subview-body,
+  .category,
   [role="tab"] {
     background-color: var(--background-color-box) !important;
     color: var(--text-color) !important;
     border-color: var(--border-color) !important;
   }
 
-  /* Firefox's modern preferences navigation uses moz-page-nav-button
-     hosts with a shadow-root button. Style its component tokens on the host;
-     selectors such as .category and [role="tab"] cannot reach that button. */
-  moz-page-nav-button {
-    --page-nav-button-background-color: transparent !important;
-    --page-nav-button-background-color-hover: var(--background-color-box) !important;
-    --page-nav-button-background-color-active: var(--in-content-bg-active) !important;
-    --page-nav-button-background-color-selected: var(--background-color-box) !important;
-    --page-nav-button-border-color: transparent !important;
-    --page-nav-button-border-color-hover: transparent !important;
-    --page-nav-button-border-color-active: transparent !important;
-  }
   .card:hover,
   .panel:hover {
     background-color: var(--in-content-bg-active) !important;
@@ -222,9 +211,8 @@
     overflow-wrap: anywhere !important;
   }
 
-  /* Size explicitly designated primary action buttons only.
-     Do not apply generic button geometry to native controls such as switches. */
-  .primary-button {
+  button:not([role="switch"]):not([aria-pressed]),
+  .primary-button:not([role="switch"]):not([aria-pressed]) {
     min-height: var(--zen-content-control-height) !important;
     max-inline-size: 100% !important;
     padding-inline: 12px !important;
@@ -236,6 +224,7 @@
   input[type="password"],
   input[type="email"],
   input[type="url"],
+  input[type="search"],
   input[type="number"],
   select {
     min-height: var(--zen-content-control-height) !important;
