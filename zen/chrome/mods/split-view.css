@@ -1,6 +1,15 @@
 /* Split-view and Glance surface geometry.
  * Keep palette ownership in Matugen; this file changes shape only. */
 
+/* Inset the active page viewport with rounded inner corners, following
+   Zen's own padded-window container boundary. Leave fullscreen, popup
+   windows, no-padding mode, and Glance overlays under Zen's native rules. */
+:root:not([inDOMFullscreen="true"]):not([popup-window]):not([zen-no-padding="true"])
+  #tabbrowser-tabbox #tabbrowser-tabpanels
+  .browserSidebarContainer:not(.zen-glance-overlay) {
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+}
+
 /* Each split pane should read as an independent surface without changing
    Zen's pane sizing, separator, or drag/resize behavior. */
 #tabbrowser-tabpanels[zen-split-view="true"] .browserSidebarContainer[is-zen-split="true"][zen-split="true"] {
