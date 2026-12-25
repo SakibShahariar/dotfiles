@@ -13,11 +13,6 @@
      width/height here leaves inherited dot-size/translation tokens based
      on the original dimensions, producing the oversized detached thumb. */
   moz-toggle {
-    --toggle-width: 32px !important;
-    --toggle-height: 16px !important;
-    --toggle-border-radius: 9999px !important;
-    --toggle-border-width: 1px !important;
-    --toggle-dot-margin: 1px !important;
     --toggle-background-color: var(--surface_container) !important;
     --toggle-background-color-hover: var(--surface_container_high) !important;
     --toggle-background-color-active: var(--surface_container_highest) !important;
