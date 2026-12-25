@@ -258,7 +258,7 @@ tab-group[split-view-group] > .tab-group-container {
 }
 
 tab-group[split-view-group]:hover > .tab-group-container {
-  background-color: var(--tab-background-color-hover, transparent) !important;
+  background-color: var(--zen-matugen-hover-surface, var(--tab-background-color-hover, transparent)) !important;
 }
 
 /* Zen maintains this attribute as the authoritative active-tab state for
