@@ -1,6 +1,18 @@
 /* Sidebar and vertical-tab geometry.
    Keep this file color- and icon-neutral; palette and icon styling live elsewhere. */
 
+/* Give the sidebar's own frame the same rounded overlay silhouette
+   used by Zen Material. Keep the shape on the frame layers only: tabs,
+   controls, width, and collapsed-mode behavior remain Zen-owned. */
+#navigator-toolbox .zen-toolbar-background {
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+}
+
+#navigator-toolbox .zen-toolbar-background::before,
+#navigator-toolbox .zen-toolbar-background::after {
+  border-radius: var(--zen-shape-overlay, 16px) !important;
+}
+
 /* Give the vertical tab list a little breathing room without changing
    Zen's own sidebar width, collapse behavior, or scroll container. */
 #zen-tabs-wrapper {
