@@ -180,13 +180,18 @@
   .card,
   .panel,
   .subview-body,
-  .category,
   [role="tab"] {
     background-color: var(--background-color-box) !important;
     color: var(--text-color) !important;
     border-color: var(--border-color) !important;
   }
 
+  /* Preference navigation is a list, not a stack of cards. Keep inactive
+     categories transparent; the selected state is styled above. */
+  #categories > .category:not(.selected):not([selected="true"]) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
   .card:hover,
   .panel:hover {
     background-color: var(--in-content-bg-active) !important;
@@ -211,8 +216,9 @@
     overflow-wrap: anywhere !important;
   }
 
-  button:not([role="switch"]):not([aria-pressed]),
-  .primary-button:not([role="switch"]):not([aria-pressed]) {
+  /* Size explicitly designated primary action buttons only.
+     Do not apply generic button geometry to native controls such as switches. */
+  .primary-button {
     min-height: var(--zen-content-control-height) !important;
     max-inline-size: 100% !important;
     padding-inline: 12px !important;
@@ -224,7 +230,6 @@
   input[type="password"],
   input[type="email"],
   input[type="url"],
-  input[type="search"],
   input[type="number"],
   select {
     min-height: var(--zen-content-control-height) !important;
