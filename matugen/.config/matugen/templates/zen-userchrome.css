@@ -73,6 +73,8 @@ menupopup,
 panel {
   --panel-text-color: color-mix(in srgb, {{colors.on_background.default.hex}} 65%, {{colors.primary.default.hex}} 10%, {{colors.background.default.hex}} 25%) !important;
   --panel-background-color: {{colors.surface_container.default.hex}} !important;
+  --panel-border-color: transparent !important;
+  --arrowpanel-border-color: transparent !important;
 }
 
 .zen-toast,
@@ -100,7 +102,7 @@ panel {
   --zen-urlbar-background: {{colors.surface_container.default.hex}} !important;
   --zen-urlbar-view-url-color: color-mix(in srgb, {{colors.on_surface_variant.default.hex}} 80%, {{colors.background.default.hex}} 20%) !important;
   --zen-urlbar-selected-favicon-background: transparent !important;
-  --zen-urlbar-floating-outline-color: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.35) !important;
+  --zen-urlbar-floating-outline-color: transparent !important;
   --zen-toolbar-element-bg: {{colors.surface_container.default.hex}} !important;
   --zen-toolbar-element-bg-hover: {{colors.surface_container_high.default.hex}} !important;
   --zen-accent-button-background: {{colors.primary.default.hex}} !important;
