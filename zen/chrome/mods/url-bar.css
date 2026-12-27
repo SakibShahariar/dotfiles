@@ -21,12 +21,20 @@
   color: var(--primary) !important;
 }
 
-/* Frosted surface only while the URL bar is floating on the page.
-   Keep the opened results popup solid so its rows remain crisp. */
-#urlbar:not([open]) .urlbar-background {
-  background-color: color-mix(in srgb, var(--toolbar-field-background-color) 82%, transparent) !important;
-  -moz-backdrop-filter: blur(20px) saturate(150%) !important;
-  backdrop-filter: blur(20px) saturate(150%) !important;
+/* Firefox 150+ removed the stacking context that allowed backdrop
+   filters on browser-chrome descendants to sample page content. Restore
+   it without visibly filtering the browser itself. */
+#browser {
+  backdrop-filter: blur(0) !important;
+}
+
+/* Zen's floating URL bar is identified by breakout-extend, not [open].
+   Apply the glass only to that floating surface; keep the normal toolbar
+   field and the results content solid. */
+#urlbar[breakout-extend="true"] .urlbar-background {
+  background-color: color-mix(in srgb, var(--toolbar-field-background-color) 78%, transparent) !important;
+  -moz-backdrop-filter: blur(24px) saturate(160%) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
 }
 
 #urlbar-input {
