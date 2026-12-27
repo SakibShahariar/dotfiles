@@ -25,11 +25,11 @@
    toolbar field. The translucent popup surface lets its backdrop filter
    sample the dimmed page behind the floating results panel. */
 #urlbar[open] .urlbar-background {
-  background-color: color-mix(in srgb, var(--toolbar-field-background-color) 62%, transparent) !important;
+  background-color: color-mix(in srgb, var(--toolbar-field-background-color) 72%, transparent) !important;
 }
 
 #urlbar[open] {
-  -moz-backdrop-filter: blur(32px) saturate(180%) !important;
+  -moz-backdrop-filter: blur(16px) saturate(145%) !important;
   backdrop-filter: blur(24px) saturate(160%) !important;
 }
 
