@@ -79,7 +79,7 @@ panel::part(content),
   /* Keep popup surfaces fully opaque; Matugen remains the source of colour. */
   background: var(--panel-background-color, var(--arrowpanel-background)) !important;
   background-image: none !important;
-  border: 1px solid var(--panel-border-color, var(--arrowpanel-border-color, transparent)) !important;
+  border: 0 !important;
   border-radius: var(--zen-shape-overlay, 16px) !important;
   box-sizing: border-box !important;
 }
