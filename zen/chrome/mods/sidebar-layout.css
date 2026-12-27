@@ -13,6 +13,19 @@
   border-radius: var(--zen-shape-overlay, 16px) !important;
 }
 
+/* Frosted-glass treatment for the left sidebar only.
+   Keep the Matugen toolbar colour as the source surface, but let the
+   browser content show through enough for the compositor blur to read. */
+#zen-toolbar-background {
+  background-color: color-mix(
+    in srgb,
+    var(--zen-main-browser-background-toolbar) 72%,
+    transparent
+  ) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+}
+
 /* GNOME's sidebar keeps vertical tabs steady instead of applying Zen's
    active-tab scale or angled-tab treatment. Preserve our own Matugen-backed
    tab surfaces while adopting that calmer, aligned presentation. */
