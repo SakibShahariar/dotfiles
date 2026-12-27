@@ -21,6 +21,14 @@
   color: var(--primary) !important;
 }
 
+/* Frosted surface only while the URL bar is floating on the page.
+   Keep the opened results popup solid so its rows remain crisp. */
+#urlbar:not([open]) .urlbar-background {
+  background-color: color-mix(in srgb, var(--toolbar-field-background-color) 82%, transparent) !important;
+  -moz-backdrop-filter: blur(20px) saturate(150%) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+}
+
 #urlbar-input {
     color: var(--primary) !important;
     font-weight: 500 !important;
@@ -89,7 +97,7 @@
 
 /* Pill hover state */
 #urlbar:hover:not([open]):not([focused="true"]) .urlbar-background {
-  background-color: color-mix(in srgb, var(--primary) 12%, var(--toolbar-field-background-color)) !important;
+  background-color: color-mix(in srgb, var(--primary) 12%, color-mix(in srgb, var(--toolbar-field-background-color) 82%, transparent)) !important;
   box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 35%, transparent) !important;
 }
 
