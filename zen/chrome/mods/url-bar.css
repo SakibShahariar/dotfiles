@@ -16,7 +16,7 @@
   background-color: var(--toolbar-field-background-color) !important;
   background-image: none !important;
   backdrop-filter: none !important;
-  border: var(--zen-border-subtle, 1px) solid var(--outline_variant) !important;
+  border: 0 !important;
   border-radius: var(--urlbar-popup-radius) !important;
   color: var(--primary) !important;
 }
