@@ -141,9 +141,9 @@ panel {
   color: {{colors.on_primary.default.hex}} !important;
 }
 
-/* The Switch to Tab pill has its own dark surface, so it must not inherit
-   the selected row's on-primary foreground. */
-#urlbar-results .urlbarView-row[selected]:is([type="switchtab"], [type="remotetab"]) .urlbarView-action:last-child {
+/* Keep compact URL-bar action labels legible on selected rows.
+   Search-in-Google uses the same pill treatment as Switch to Tab. */
+#urlbar-results .urlbarView-row[selected]:is([type="switchtab"], [type="remotetab"], [type="searchengine"]) .urlbarView-action:last-child {
   background-color: color-mix(in srgb, {{colors.on_primary.default.hex}} 16%, {{colors.primary.default.hex}}) !important;
   color: {{colors.on_primary.default.hex}} !important;
 }
