@@ -76,9 +76,13 @@ panel {
 menupopup::part(content),
 panel::part(content),
 .menupopup-arrowscrollbox {
-  /* Keep popup surfaces fully opaque; Matugen remains the source of colour. */
-  background: var(--panel-background-color, var(--arrowpanel-background)) !important;
+  /* Reuse the URL bar's restrained glass treatment on floating menus
+     and panels. Keep Matugen's surface colour, but let the page show
+     through softly; no blur is applied to the browser content itself. */
+  background: color-mix(in srgb, var(--panel-background-color, var(--arrowpanel-background)) 72%, transparent) !important;
   background-image: none !important;
+  -moz-backdrop-filter: blur(16px) saturate(145%) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
   border: 0 !important;
   border-radius: var(--zen-shape-overlay, 16px) !important;
   box-sizing: border-box !important;
