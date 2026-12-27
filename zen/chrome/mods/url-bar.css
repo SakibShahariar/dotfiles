@@ -21,18 +21,14 @@
   color: var(--primary) !important;
 }
 
-/* Firefox 150+ removed the stacking context that allowed backdrop
-   filters on browser-chrome descendants to sample page content. Restore
-   it without visibly filtering the browser itself. */
-#browser {
-  backdrop-filter: blur(0) !important;
+/* Nebula-style glass is applied to the OPEN popover, not the idle
+   toolbar field. The translucent popup surface lets its backdrop filter
+   sample the dimmed page behind the floating results panel. */
+#urlbar[open] .urlbar-background {
+  background-color: color-mix(in srgb, var(--toolbar-field-background-color) 78%, transparent) !important;
 }
 
-/* Zen's floating URL bar is identified by breakout-extend, not [open].
-   Apply the glass only to that floating surface; keep the normal toolbar
-   field and the results content solid. */
-#urlbar[breakout-extend="true"] .urlbar-background {
-  background-color: color-mix(in srgb, var(--toolbar-field-background-color) 78%, transparent) !important;
+#urlbar[open] {
   -moz-backdrop-filter: blur(24px) saturate(160%) !important;
   backdrop-filter: blur(24px) saturate(160%) !important;
 }
@@ -68,7 +64,7 @@
 }
 
 #browser:has(#urlbar[open]) .browserStack {
-  filter: brightness(70%) saturate(140%) !important;
+  filter: brightness(70%) blur(16px) saturate(140%) !important;
 }
 
 /* Rounded open popup */
