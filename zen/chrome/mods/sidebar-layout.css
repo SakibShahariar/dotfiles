@@ -13,11 +13,11 @@
   border-radius: var(--zen-shape-overlay, 16px) !important;
 }
 
-/* Frosted-glass treatment for the left sidebar only.
-   Keep the Matugen toolbar colour as the source surface, but let the
-   browser content show through enough for the compositor blur to read. */
-#zen-toolbar-background {
-  background-color: color-mix(
+/* Frosted glass belongs on Zen's titlebar background layer, not the
+   outer toolbar wrapper. Keep the toolbar's pseudo overlays transparent so
+   they cannot cover the backdrop-filtered surface. */
+#navigator-toolbox #titlebar > .zen-browser-generic-background {
+  background: color-mix(
     in srgb,
     var(--zen-main-browser-background-toolbar) 72%,
     transparent
@@ -26,6 +26,10 @@
   -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
 }
 
+#navigator-toolbox .zen-toolbar-background::before,
+#navigator-toolbox .zen-toolbar-background::after {
+  background-color: transparent !important;
+}
 /* GNOME's sidebar keeps vertical tabs steady instead of applying Zen's
    active-tab scale or angled-tab treatment. Preserve our own Matugen-backed
    tab surfaces while adopting that calmer, aligned presentation. */
