@@ -57,15 +57,8 @@
     --identity-box-chrome-color: var(--primary) !important;
 }
 
-/* Dim the page behind the popup while it is open; avoid whole-page blur. */
-.browserStack {
-  /* Avoid animating every property or blurring the entire page surface. */
-  transition: filter var(--zen-motion-standard) cubic-bezier(0.175, 0.385, 0.12, 1) !important;
-}
-
-#browser:has(#urlbar[open]) .browserStack {
-  filter: brightness(70%) blur(16px) saturate(140%) !important;
-}
+/* Keep the webpage untouched while the URL bar popup is open.
+   Glass blur is confined to #urlbar[open] above. */
 
 /* Rounded open popup */
 #urlbar[open] {
@@ -188,10 +181,6 @@
     animation-iteration-count: 1 !important;
   }
 
-  #browser:has(#urlbar[open]) .browserStack {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
-  }
 }
 
 /* Row hover glow (primary-tinted, softened) */
