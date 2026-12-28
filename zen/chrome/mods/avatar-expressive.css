@@ -1,21 +1,27 @@
-/* Expressive treatment for the account avatar in Zen's three-dot menu.
- * Keep the avatar image/initials owned by Zen; style the avatar element itself. */
+/* Expressive treatment for the account avatar in Zen's app menu.
+ * Current Firefox/Zen markup exposes the signed-in avatar as
+ * #fxa-avatar-image; older markup used the fxa avatar class. */
+#fxa-avatar-image,
 .fxa-menu-manage-account-avatar {
+  box-sizing: border-box !important;
   border: 2px solid color-mix(in srgb, var(--primary) 82%, var(--tertiary)) !important;
   border-radius: 50% !important;
   box-shadow:
     0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent),
-    0 3px 10px rgba(0, 0, 0, 0.28) !important;
+    0 3px 10px rgba(0, 0, 0, 0.3) !important;
   transition:
     border-color var(--zen-motion-quick, 150ms) ease,
     box-shadow var(--zen-motion-quick, 150ms) ease,
     transform var(--zen-motion-quick, 150ms) ease !important;
 }
 
-#PanelUI-fxa-menu-manage-account-button:hover .fxa-menu-manage-account-avatar {
+#PanelUI-fxa-menu-manage-account-button:hover #fxa-avatar-image,
+#fxa-manage-account-button:hover #fxa-avatar-image,
+#PanelUI-fxa-menu-manage-account-button:hover .fxa-menu-manage-account-avatar,
+#fxa-manage-account-button:hover .fxa-menu-manage-account-avatar {
   border-color: var(--tertiary) !important;
   box-shadow:
     0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent),
-    0 5px 14px rgba(0, 0, 0, 0.34) !important;
+    0 5px 14px rgba(0, 0, 0, 0.36) !important;
   transform: scale(1.05);
 }
