@@ -40,6 +40,8 @@
   width: var(--zen-control-height, 36px) !important;
   min-width: var(--zen-control-height, 36px) !important;
   height: var(--zen-control-height, 36px) !important;
+  padding-inline: 0 !important;
+  justify-content: center !important;
   box-sizing: border-box !important;
 }
 
