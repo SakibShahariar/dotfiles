@@ -290,33 +290,13 @@
   padding: 0 !important;
 }
 
-/* Selected-row shortcut hint: Zen applies its own selected-row
-   colors with a more specific selector. Use the selected row's readable
-   foreground and a translucent matching frame instead of the dark default. */
+/* Shortcut hints: keep the pill shape and surface, without an outline
+   in either the normal or selected result state. */
+#urlbar-results .urlbarView-shortcutContent,
 #urlbar-results .urlbarView-row[selected] .urlbarView-shortcutContent {
-  color: var(--on_primary) !important;
-  background-color: color-mix(in srgb, var(--on_primary) 10%, transparent) !important;
-  border-color: color-mix(in srgb, var(--on_primary) 38%, transparent) !important;
+  border: 0 !important;
+  outline: 0 !important;
   box-shadow: none !important;
-}
-
-/* Keyboard shortcut hints: keep Zen's right-aligned placement,
-   but give populated hints a Matugen surface and accent outline. */
-#urlbar-results .urlbarView-shortcutContent {
-  margin-left: auto !important;
-  margin-right: 8px !important;
-  padding: 5px 8px !important;
-  min-height: 0 !important;
-  border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent) !important;
-  border-radius: var(--zen-shape-pill, 999px) !important;
-  background: color-mix(in srgb, var(--primary) 10%, var(--toolbar-field-background-color)) !important;
-  color: var(--primary) !important;
-  box-shadow: none !important;
-  font-size: 10px !important;
-}
-
-#urlbar-results .urlbarView-shortcutContent:empty {
-  display: none !important;
 }
 
 /* Switch-to-tab is a result action, not a shortcut hint. Zen deliberately
