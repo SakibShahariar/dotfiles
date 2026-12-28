@@ -2,8 +2,9 @@
 
 /* Dropdown container for Settings and other about: pages. Zoom, font family
    and font size selects otherwise render as bare text on a surface_container
-   card, so give them a raised fill and border. Colours come from the
-   matugen-colors vars; geometry mirrors the other content controls. */
+   card, so give them a raised fill. No visible border: the fill alone
+   separates them from the card. Colours come from the matugen-colors vars;
+   geometry mirrors the other content controls. */
 @-moz-document url-prefix("about:preferences"),
                url-prefix("about:addons"),
                url-prefix("about:config") {
@@ -13,7 +14,7 @@
     appearance: none !important;
     background-color: var(--surface_container_high) !important;
     color: var(--on_surface) !important;
-    border: 1px solid var(--surface_container_highest) !important;
+    border: 1px solid transparent !important;
     border-radius: var(--zen-content-control-radius, 8px) !important;
     min-height: var(--zen-content-control-height, 36px) !important;
     padding-inline: 10px !important;
@@ -30,7 +31,7 @@
   menulist[open],
   select:focus-visible,
   moz-select::part(select):focus-visible {
-    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px var(--primary) !important;
     outline: none !important;
   }
 
