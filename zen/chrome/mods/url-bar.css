@@ -269,11 +269,16 @@
   box-sizing: border-box !important;
 }
 
-/* Keep non-action metadata badges compact. Do not restyle
-   .urlbarView-action: Firefox positions that label as part of the result
-   title, and forcing it into a padded flex pill can make it overlap text. */
-#urlbar-results .urlbarView-prettyName,
-#urlbar-results .urlbarView-shortcutContent {
+/* Empty metadata slots can be emitted for command results. Hide them
+   before applying badge geometry so they cannot become blank capsules. */
+#urlbar-results .urlbarView-prettyName:empty,
+#urlbar-results .urlbarView-shortcutContent:empty {
+  display: none !important;
+}
+
+/* Keep populated metadata badges compact. */
+#urlbar-results .urlbarView-prettyName:not(:empty),
+#urlbar-results .urlbarView-shortcutContent:not(:empty) {
   min-height: 22px !important;
   padding-inline: 8px !important;
   display: inline-flex !important;
