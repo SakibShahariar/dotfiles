@@ -32,9 +32,6 @@
   outline: var(--focus-outline, 2px solid var(--primary)) !important;
   outline-offset: -2px !important;
 }
-#fxa-manage-account-button {
-  background-image: none !important;
-}
 .subviewbutton > .toolbarbutton-icon {
   fill: currentColor !important;
 }
