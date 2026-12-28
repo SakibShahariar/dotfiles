@@ -98,8 +98,8 @@ output_path = '~/.config/yazi/theme.toml'
 
 [templates.zen-userchrome]
 input_path = '~/.config/hellwal/templates/zen-userchrome.css'
-output_path = '~/.zen/ke09ovgb.myuser/chrome/zen-userChrome.css'
+output_path = '~/.zen/test/chrome/zen-userChrome.css'
 
 [templates.zen-usercontent]
 input_path = '~/.config/hellwal/templates/zen-usercontent.css'
-output_path = '~/.zen/ke09ovgb.myuser/chrome/zen-userContent.css'
+output_path = '~/.zen/test/chrome/zen-userContent.css'
