@@ -64,7 +64,9 @@
 #urlbar[open] {
   border-radius: var(--urlbar-popup-radius) !important;
   overflow: hidden !important;
-  box-shadow: var(--zen-shadow-popup, 0 20px 40px color-mix(in srgb, var(--background) 40%, transparent)) !important;
+  box-shadow:
+    var(--zen-shadow-popup, 0 20px 40px color-mix(in srgb, var(--background) 40%, transparent)),
+    inset 0 0 0 1px color-mix(in srgb, var(--primary) 32%, transparent) !important;
   animation: urlbar-fade-in var(--zen-motion-standard) ease-in !important;
 }
 
@@ -260,9 +262,21 @@
    Keep result-row actions under native Zen layout rules. */
 #urlbar-search-mode-indicator,
 #urlbar-label-box,
+#zen-site-search-hint {
+  color: var(--primary) !important;
+}
+
+#zen-site-search-hint-label {
+  color: var(--primary) !important;
+}
+
 #zen-site-search-hint kbd {
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
+  background-color: var(--urlbar-box-hover-bgcolor, var(--toolbar-field-background-color)) !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent) !important;
+  box-shadow: none !important;
+  color: var(--primary) !important;
 }
 
 /* Leave result metadata and shortcut containers to Firefox/Zen.
