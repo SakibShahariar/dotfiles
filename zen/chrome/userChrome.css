@@ -1,0 +1,4 @@
+/* Zen profile entry point.
+ * Keep generated palette rules separate from hand-maintained UI mods. */
+@import url("zen-userChrome.css");
+@import url("mods/mods.css");
