@@ -1,27 +1,21 @@
-/* Expressive avatar treatment.
- * A stronger accent ring and depth; the account image/initials remain Zen-owned. */
-#fxa-manage-account-button {
-  border: 2px solid color-mix(in srgb, var(--primary) 78%, var(--tertiary)) !important;
+/* Expressive treatment for the account avatar in Zen's three-dot menu.
+ * Keep the avatar image/initials owned by Zen; style the avatar element itself. */
+.fxa-menu-manage-account-avatar {
+  border: 2px solid color-mix(in srgb, var(--primary) 82%, var(--tertiary)) !important;
   border-radius: 50% !important;
-  background-color: transparent !important;
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--primary) 16%, transparent),
-    0 3px 10px rgba(0, 0, 0, 0.24) !important;
+    0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent),
+    0 3px 10px rgba(0, 0, 0, 0.28) !important;
   transition:
     border-color var(--zen-motion-quick, 150ms) ease,
     box-shadow var(--zen-motion-quick, 150ms) ease,
     transform var(--zen-motion-quick, 150ms) ease !important;
 }
 
-#fxa-manage-account-button:hover {
+#PanelUI-fxa-menu-manage-account-button:hover .fxa-menu-manage-account-avatar {
   border-color: var(--tertiary) !important;
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--primary) 24%, transparent),
-    0 5px 14px rgba(0, 0, 0, 0.3) !important;
-  transform: scale(1.04);
-}
-
-#fxa-manage-account-button:focus-visible {
-  outline: 2px solid var(--primary) !important;
-  outline-offset: 4px !important;
+    0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent),
+    0 5px 14px rgba(0, 0, 0, 0.34) !important;
+  transform: scale(1.05);
 }
