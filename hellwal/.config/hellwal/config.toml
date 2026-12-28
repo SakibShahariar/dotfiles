@@ -1,8 +1,8 @@
 [config]
 
 # hellwal config: maps each template (matched by input_path basename) to its
-# destination. Mirrors matugen's config.toml output set so running the hellwal
-# pipeline themes the same apps as matugen's (last run wins).
+# destination. Mirrors matugen's config.toml output set so running hellwal
+# themes the same apps as matugen's (last run wins).
 
 [templates.btop]
 input_path = '~/.config/hellwal/templates/btop.theme'
@@ -98,8 +98,8 @@ output_path = '~/.config/yazi/theme.toml'
 
 [templates.zen-userchrome]
 input_path = '~/.config/hellwal/templates/zen-userchrome.css'
-output_path = '~/.zen/test/chrome/zen-userChrome.css'
+output_path = '~/.zen/profile/chrome/zen-userChrome.css'
 
 [templates.zen-usercontent]
 input_path = '~/.config/hellwal/templates/zen-usercontent.css'
-output_path = '~/.zen/test/chrome/zen-userContent.css'
+output_path = '~/.zen/profile/chrome/zen-userContent.css'
