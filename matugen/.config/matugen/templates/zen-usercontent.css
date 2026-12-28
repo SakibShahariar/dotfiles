@@ -721,3 +721,93 @@ dialog textarea {
     --codec-text-unsupported: {{colors.on_error_container.default.hex}} !important;
   }
 }
+
+
+/* Cosine / Sine settings UI.
+   Keep these rules scoped to the mod manager; do not restyle generic
+   about:preferences buttons, cards, or groups. */
+@-moz-document url-prefix("about:preferences") {
+  #sineInstallationGroup,
+  #sineInstalledGroup {
+    color: {{colors.on_surface.default.hex}} !important;
+  }
+
+  #sineInstallationList .sineInstallationItem,
+  #sineInstalledGroup .sineItem {
+    background: {{colors.surface_container.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
+    border: 1px solid {{colors.outline_variant.default.hex}} !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+
+  #sineInstallationGroup .sineMarketplaceItemTitle,
+  #sineInstalledGroup .sineItemTitle,
+  #sineInstalledGroup #sineItemContentHeader,
+  #sineInstallationGroup .sineMarketplaceItemDescription,
+  #sineInstalledGroup description {
+    color: {{colors.on_surface.default.hex}} !important;
+  }
+
+  #sineInstallationGroup .sineCKSOption-input,
+  #sineInstalledGroup .sineCKSOption-input {
+    background: {{colors.surface_container_high.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
+    border: 1px solid {{colors.outline_variant.default.hex}} !important;
+    border-radius: 8px !important;
+  }
+
+  #sineInstallationGroup .sineCKSOption-input:focus,
+  #sineInstalledGroup .sineCKSOption-input:focus {
+    border-color: {{colors.primary.default.hex}} !important;
+    box-shadow: 0 0 0 1px {{colors.primary.default.hex}} !important;
+  }
+
+  #sineInstallationGroup .sineMarketplaceItemButton,
+  #sineInstalledGroup .auto-update-toggle[enabled] {
+    background: {{colors.primary.default.hex}} !important;
+    color: {{colors.on_primary.default.hex}} !important;
+    border: 0 !important;
+  }
+
+  #sineInstallationGroup #sineMarketplaceRefreshButton,
+  #sineInstallationGroup .sineMarketplaceOpenButton,
+  #sineInstalledGroup .sineItemActions button,
+  #sineInstalledGroup #sineModImport,
+  #sineInstalledGroup #sineModExport,
+  #sineInstalledGroup .auto-update-toggle:not([enabled]),
+  #sineInstalledGroup .manual-update {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
+    border: 1px solid {{colors.outline_variant.default.hex}} !important;
+    border-radius: 8px !important;
+  }
+
+  #sineInstallationGroup #navigation-container button {
+    background-color: {{colors.surface_container_high.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+  }
+
+  #sineInstallationGroup #navigation-container button:disabled {
+    color: {{colors.on_surface_variant.default.hex}} !important;
+    opacity: 0.55 !important;
+  }
+
+  #sineInstallationGroup .sineItemPreferenceDialog,
+  #sineInstallationGroup .sineItemPreferenceDialogContent {
+    background: {{colors.surface_container.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
+    border-color: {{colors.outline_variant.default.hex}} !important;
+  }
+
+  #sineInstallationGroup .sineItemPreferenceDialogTopBar {
+    border-color: {{colors.outline_variant.default.hex}} !important;
+  }
+
+  #sineInstallationGroup .sineMarketplaceItemButton:hover:not(:disabled),
+  #sineInstalledGroup .auto-update-toggle[enabled]:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+}
