@@ -256,21 +256,17 @@
   display: none !important;
 }
 
-/* Segmented, pill-shaped metadata and action affordances.
-   Inspired by GNOME's omnibox badges; Matugen retains ownership of fills
-   and text colours, while Zen retains the result-row layout. */
+/* Segmented, pill-shaped URL-bar controls.
+   Keep result-row actions under native Zen layout rules. */
 #urlbar-search-mode-indicator,
 #urlbar-label-box,
-#zen-site-search-hint kbd,
-#urlbar-results .urlbarView-row[has-action] .urlbarView-action {
+#zen-site-search-hint kbd {
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
 
-/* Empty metadata slots can be emitted for command results. Hide them
-   before apply/* Leave result metadata and shortcut containers to Firefox/Zen.
-   Their content can be visually hidden while the element is not :empty,
-   so styling them as pills creates the blank capsules seen on command rows. */
+/* Leave result metadata and shortcut containers to Firefox/Zen.
+   Their contents and visibility are managed by the native result renderer. */
 #urlbar-results .urlbarView-prettyName,
 #urlbar-results .urlbarView-shortcutContent {
   background: transparent !important;
@@ -279,17 +275,6 @@
   box-shadow: none !important;
   min-height: 0 !important;
   padding: 0 !important;
-  display: revert !important;
-}
-
- .urlbarView-row .urlbarView-action {
-  display: inline !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  margin-inline-start: 8px !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
 }
 
 /* The per-result overflow control is a discrete icon action, not a
