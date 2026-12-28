@@ -43,6 +43,11 @@
   box-sizing: border-box !important;
 }
 
+/* The Library filter control is icon-only; hide its redundant localized label. */
+.zen-library-search-top .zen-library-filter-button > span {
+  display: none !important;
+}
+
 .zen-library-search-top .zen-library-filter-chip {
   min-height: var(--zen-control-height-compact, 32px) !important;
   padding-inline: 12px !important;
