@@ -281,14 +281,32 @@
 
 /* Leave result metadata and shortcut containers to Firefox/Zen.
    Their contents and visibility are managed by the native result renderer. */
-#urlbar-results .urlbarView-prettyName,
-#urlbar-results .urlbarView-shortcutContent {
+#urlbar-results .urlbarView-prettyName {
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   min-height: 0 !important;
   padding: 0 !important;
+}
+
+/* Keyboard shortcut hints: keep Zen's right-aligned placement,
+   but give populated hints a Matugen surface and accent outline. */
+#urlbar-results .urlbarView-shortcutContent {
+  margin-left: auto !important;
+  margin-right: 8px !important;
+  padding: 5px 8px !important;
+  min-height: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent) !important;
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  background: color-mix(in srgb, var(--primary) 10%, var(--toolbar-field-background-color)) !important;
+  color: var(--primary) !important;
+  box-shadow: none !important;
+  font-size: 10px !important;
+}
+
+#urlbar-results .urlbarView-shortcutContent:empty {
+  display: none !important;
 }
 
 /* The per-result overflow control is a discrete icon action, not a
