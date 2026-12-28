@@ -2,9 +2,9 @@
 
 /* Dropdown container for Settings and other about: pages. Zoom, font family
    and font size selects otherwise render as bare text on a surface_container
-   card, so give them a raised fill. No visible border: the fill alone
-   separates them from the card. Colours come from the matugen-colors vars;
-   geometry mirrors the other content controls. */
+   card, so give them a raised fill. No border or ring anywhere: the fill
+   alone separates them from the card. Colours come from the matugen-colors
+   vars; geometry mirrors the other content controls. */
 @-moz-document url-prefix("about:preferences"),
                url-prefix("about:addons"),
                url-prefix("about:config") {
@@ -14,7 +14,8 @@
     appearance: none !important;
     background-color: var(--surface_container_high) !important;
     color: var(--on_surface) !important;
-    border: 1px solid transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
     border-radius: var(--zen-content-control-radius, 8px) !important;
     min-height: var(--zen-content-control-height, 36px) !important;
     padding-inline: 10px !important;
@@ -22,16 +23,13 @@
   }
 
   menulist:not([disabled]):hover,
-  select:not(:disabled):hover,
-  moz-select:not([disabled])::part(select):hover {
-    background-color: var(--surface_container_highest) !important;
-  }
-
   menulist:focus-visible,
   menulist[open],
+  select:not(:disabled):hover,
   select:focus-visible,
+  moz-select:not([disabled])::part(select):hover,
   moz-select::part(select):focus-visible {
-    box-shadow: 0 0 0 2px var(--primary) !important;
+    background-color: var(--surface_container_highest) !important;
     outline: none !important;
   }
 
