@@ -97,11 +97,11 @@ templates:
     enabled: true
   - name: zen-userchrome
     template_path: ~/.config/tinct/templates/zen-userchrome.css.tmpl
-    output_path: ~/.zen/test/chrome/zen-userChrome.css
+    output_path: ~/.zen/profile/chrome/zen-userChrome.css
     enabled: true
   - name: zen-usercontent
     template_path: ~/.config/tinct/templates/zen-usercontent.css.tmpl
-    output_path: ~/.zen/test/chrome/zen-userContent.css
+    output_path: ~/.zen/profile/chrome/zen-userContent.css
     enabled: true
 
 settings:
