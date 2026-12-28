@@ -290,6 +290,16 @@
   padding: 0 !important;
 }
 
+/* Selected-row shortcut hint: Zen applies its own selected-row
+   colors with a more specific selector. Use the selected row's readable
+   foreground and a translucent matching frame instead of the dark default. */
+#urlbar-results .urlbarView-row[selected] .urlbarView-shortcutContent {
+  color: var(--on_primary) !important;
+  background-color: color-mix(in srgb, var(--on_primary) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--on_primary) 38%, transparent) !important;
+  box-shadow: none !important;
+}
+
 /* Keyboard shortcut hints: keep Zen's right-aligned placement,
    but give populated hints a Matugen surface and accent outline. */
 #urlbar-results .urlbarView-shortcutContent {
