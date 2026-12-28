@@ -102,7 +102,15 @@
   }
 
   button {
+    background-color: var(--in-content-button-background) !important;
+    color: var(--in-content-button-text-color) !important;
     border-color: var(--in-content-button-border-color) !important;
+  }
+  button:hover:not(:disabled) {
+    background-color: var(--in-content-button-background-hover) !important;
+  }
+  button:active:not(:disabled) {
+    background-color: var(--in-content-button-background-active) !important;
   }
   button[primary],
   button.primary,
@@ -245,6 +253,9 @@
   groupbox {
     min-inline-size: 0 !important;
     max-inline-size: 100% !important;
+    background-color: var(--background-color-box) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
     border-radius: var(--zen-content-surface-radius) !important;
     box-sizing: border-box !important;
   }
