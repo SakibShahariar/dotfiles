@@ -1,8 +1,6 @@
-/* Material treatment for the account avatar in Zen's app menu.
- * Current Firefox/Zen markup exposes the signed-in avatar as
- * #fxa-avatar-image; older markup used the fxa avatar class. */
-#fxa-avatar-image,
-.fxa-menu-manage-account-avatar {
+/* Material treatment for the signed-in Firefox Account avatar.
+ * Zen renders this avatar as the ::before pseudo-element of #appMenu-fxa-label2. */
+#appMenu-fxa-label2::before {
   box-sizing: border-box !important;
   border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent) !important;
   border-radius: 50% !important;
@@ -12,10 +10,7 @@
     box-shadow var(--zen-motion-quick, 150ms) ease !important;
 }
 
-#PanelUI-fxa-menu-manage-account-button:hover #fxa-avatar-image,
-#fxa-manage-account-button:hover #fxa-avatar-image,
-#PanelUI-fxa-menu-manage-account-button:hover .fxa-menu-manage-account-avatar,
-#fxa-manage-account-button:hover .fxa-menu-manage-account-avatar {
+#appMenu-fxa-label2:hover::before {
   border-color: color-mix(in srgb, var(--primary) 75%, var(--outline)) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
 }
