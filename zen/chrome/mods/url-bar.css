@@ -325,7 +325,7 @@
   display: inline-flex !important;
   align-items: center !important;
   padding: 4px 9px !important;
-  border: 1px solid color-mix(in srgb, currentColor 18%, transparent) !important;
+  border: 0 !important;
   border-radius: var(--zen-shape-pill, 999px) !important;
   background-color: color-mix(in srgb, var(--primary) 10%, var(--toolbar-field-background-color)) !important;
   color: var(--primary) !important;
@@ -334,7 +334,7 @@
 
 /* Keep the action chip legible when its result row is selected. */
 #urlbar-results .urlbarView-row[type="switchtab"][selected] .urlbarView-action:last-child {
-  border-color: color-mix(in srgb, currentColor 22%, transparent) !important;
+  border: 0 !important;
   background-color: color-mix(in srgb, var(--on_primary) 12%, transparent) !important;
   color: var(--on_primary) !important;
 }
