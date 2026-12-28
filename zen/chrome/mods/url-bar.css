@@ -269,12 +269,32 @@
   box-sizing: border-box !important;
 }
 
-/* Keep action labels compact without forcing a fixed result-row height. */
-#urlbar-results .urlbarView-row[has-action] .urlbarView-action,
+/* Keep non-action metadata badges compact. Do not restyle
+   .urlbarView-action: Firefox positions that label as part of the result
+   title, and forcing it into a padded flex pill can make it overlap text. */
 #urlbar-results .urlbarView-prettyName,
 #urlbar-results .urlbarView-shortcutContent {
   min-height: 22px !important;
   padding-inline: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: var(--urlbar-box-hover-bgcolor, var(--toolbar-field-background-color)) !important;
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  box-sizing: border-box !important;
+  opacity: 1 !important;
+  scale: none !important;
+}
+
+/* Search-with-engine is inline result text, not a floating badge. */
+#urlbar-results .urlbarView-row .urlbarView-action {
+  display: inline !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin-inline-start: 8px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 /* The per-result overflow control is a discrete icon action, not a
@@ -282,19 +302,6 @@
 #urlbar-results .urlbarView-button-result-menu {
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
-}
-
-/* GNOME-style omnibox badges stay legible as compact, stable affordances.
-   Reuse Matugen's existing field surface; do not introduce new colours. */
-#urlbar-results .urlbarView-row[has-action] .urlbarView-action,
-#urlbar-results .urlbarView-prettyName,
-#urlbar-results .urlbarView-shortcutContent {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background-color: var(--urlbar-box-hover-bgcolor, var(--toolbar-field-background-color)) !important;
-  opacity: 1 !important;
-  scale: none !important;
 }
 
 /* Match GNOME Zen's omnibox: keep Copy URL as the leading URL-bar action. */
