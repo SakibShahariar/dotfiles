@@ -1,7 +1,3 @@
-/* Account avatar style: enable exactly one option. */
-@import url("avatar-material.css");
-/* @import url("avatar-expressive.css"); */
-
 @import url("url-bar.css");
 @import url("hide-back-fwd.css");
 @import url("tabs.css");
