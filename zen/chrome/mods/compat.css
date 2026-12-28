@@ -32,26 +32,6 @@
   outline: var(--focus-outline, 2px solid var(--primary)) !important;
   outline-offset: -2px !important;
 }
-/* CMI adds its own avatar badge (initials on a fixed accent background)
- * before the profile name; Zen's current default shows no badge. Recreate
- * the initials badge as styled text so its colours follow the theme
- * (circle = on_surface, letter = panel background) instead of the fixed
- * baked-in accent of Zen's generated avatar image. Letter is this
- * profile's initial. */
-#appMenu-mainView #appMenu-fxa-label2::before {
-  content: "S" !important;
-  display: inline-block !important;
-  width: 20px !important;
-  height: 20px !important;
-  margin-inline-end: 8px !important;
-  background: var(--on_surface, var(--panel-color)) !important;
-  color: var(--arrowpanel-background, #1c1c1c) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-  line-height: 20px !important;
-  text-align: center !important;
-  border-radius: 99px;
-}
 #fxa-manage-account-button {
   background-image: none !important;
 }
