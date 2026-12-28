@@ -1,0 +1,42 @@
+@import url("../../../../.config/matugen/matugen-colors.css");
+
+/* Dropdown container for Settings and other about: pages. Zoom, font family
+   and font size selects otherwise render as bare text on a surface_container
+   card, so give them a raised fill and border. Colours come from the
+   matugen-colors vars; geometry mirrors the other content controls. */
+@-moz-document url-prefix("about:preferences"),
+               url-prefix("about:addons"),
+               url-prefix("about:config") {
+  menulist,
+  select,
+  moz-select::part(select) {
+    appearance: none !important;
+    background-color: var(--surface_container_high) !important;
+    color: var(--on_surface) !important;
+    border: 1px solid var(--surface_container_highest) !important;
+    border-radius: var(--zen-content-control-radius, 8px) !important;
+    min-height: var(--zen-content-control-height, 36px) !important;
+    padding-inline: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  menulist:not([disabled]):hover,
+  select:not(:disabled):hover,
+  moz-select:not([disabled])::part(select):hover {
+    background-color: var(--surface_container_highest) !important;
+  }
+
+  menulist:focus-visible,
+  menulist[open],
+  select:focus-visible,
+  moz-select::part(select):focus-visible {
+    border-color: var(--primary) !important;
+    outline: none !important;
+  }
+
+  menulist[disabled],
+  select:disabled,
+  moz-select[disabled]::part(select) {
+    opacity: 0.55 !important;
+  }
+}
