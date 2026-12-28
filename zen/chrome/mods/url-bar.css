@@ -290,12 +290,22 @@
   padding: 0 !important;
 }
 
-/* Shortcut hints: keep the pill shape and surface, without an outline
-   in either the normal or selected result state. */
-#urlbar-results .urlbarView-shortcutContent,
+/* Shortcut hints: match the Switch to Tab chip treatment without an outline. */
+#urlbar-results .urlbarView-shortcutContent {
+  padding: 4px 9px !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: var(--zen-shape-pill, 999px) !important;
+  background-color: color-mix(in srgb, var(--primary) 10%, var(--toolbar-field-background-color)) !important;
+  color: var(--primary) !important;
+  box-shadow: none !important;
+}
+
 #urlbar-results .urlbarView-row[selected] .urlbarView-shortcutContent {
   border: 0 !important;
   outline: 0 !important;
+  background-color: color-mix(in srgb, var(--on_primary) 12%, transparent) !important;
+  color: var(--on_primary) !important;
   box-shadow: none !important;
 }
 
