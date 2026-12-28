@@ -262,37 +262,27 @@
 #urlbar-search-mode-indicator,
 #urlbar-label-box,
 #zen-site-search-hint kbd,
-#urlbar-results .urlbarView-row[has-action] .urlbarView-action,
-#urlbar-results .urlbarView-prettyName,
-#urlbar-results .urlbarView-shortcutContent {
+#urlbar-results .urlbarView-row[has-action] .urlbarView-action {
   border-radius: var(--zen-shape-pill, 999px) !important;
   box-sizing: border-box !important;
 }
 
 /* Empty metadata slots can be emitted for command results. Hide them
-   before applying badge geometry so they cannot become blank capsules. */
-#urlbar-results .urlbarView-prettyName:empty,
-#urlbar-results .urlbarView-shortcutContent:empty {
-  display: none !important;
+   before apply/* Leave result metadata and shortcut containers to Firefox/Zen.
+   Their content can be visually hidden while the element is not :empty,
+   so styling them as pills creates the blank capsules seen on command rows. */
+#urlbar-results .urlbarView-prettyName,
+#urlbar-results .urlbarView-shortcutContent {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  display: revert !important;
 }
 
-/* Keep populated metadata badges compact. */
-#urlbar-results .urlbarView-prettyName:not(:empty),
-#urlbar-results .urlbarView-shortcutContent:not(:empty) {
-  min-height: 22px !important;
-  padding-inline: 8px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background-color: var(--urlbar-box-hover-bgcolor, var(--toolbar-field-background-color)) !important;
-  border-radius: var(--zen-shape-pill, 999px) !important;
-  box-sizing: border-box !important;
-  opacity: 1 !important;
-  scale: none !important;
-}
-
-/* Search-with-engine is inline result text, not a floating badge. */
-#urlbar-results .urlbarView-row .urlbarView-action {
+ .urlbarView-row .urlbarView-action {
   display: inline !important;
   min-height: 0 !important;
   padding: 0 !important;
