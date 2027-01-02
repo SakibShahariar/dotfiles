@@ -104,10 +104,10 @@ function run_gnome_settings
     # PIDs so we pay one dconf startup instead of eight serial forks.
     set -l pids
 
-    # --- O-Tiling ---
+    # --- O-Tiling Matugen ---
     set -l color (mc_rgba primary 0.5)
     if test -n "$color"
-        dconf write /org/gnome/shell/extensions/o-tiling/hint-color-rgba "'$color'" &
+        dconf write /org/gnome/shell/extensions/o-tiling-matugen/hint-color-rgba "'$color'" &
         set pids $pids $last_pid
     end
 
